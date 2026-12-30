@@ -29,7 +29,7 @@ export default function FirstLight() {
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [hint, setHint] = useState("Launching 1 November 2026 · Sydney first");
+  const [hint, setHint] = useState("Launching soon · Sydney first");
   const [hintTone, setHintTone] = useState<"muted" | "ox">("muted");
   const [position, setPosition] = useState<number | null>(null);
   const [shareHint, setShareHint] = useState("");
@@ -134,7 +134,7 @@ export default function FirstLight() {
     setRole(next);
     setErrors({});
     setTouched({});
-    setHint("Launching 1 November 2026 · Sydney first");
+    setHint("Launching soon · Sydney first");
     setHintTone("muted");
   }
 
@@ -433,7 +433,7 @@ export default function FirstLight() {
               <strong>{confirmed?.email}</strong> when On Tour Live opens. Nothing else to do for now.
             </p>
             <p className="cl-sub cl-sub-quiet">
-              Launching 1 November 2026 · Sydney first.
+              Launching soon · Sydney first.
               <br />
               Watch{" "}
               <a href={socialLinks.instagram.url} target="_blank" rel="noopener noreferrer" className="cl-link">
