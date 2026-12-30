@@ -26,7 +26,7 @@ const VenueDashboardStub = () => {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('payment') === 'success') {
-      toast({ title: 'Payment successful!', description: 'The artist has been notified.' });
+      toast({ title: 'Checkout completed', description: 'The booking will show Paid once payment is confirmed.' });
     } else if (params.get('payment') === 'cancelled') {
       toast({
         title: 'Payment cancelled',
@@ -77,8 +77,8 @@ describe('Stripe booking payment success_url/cancel_url end-to-end', () => {
     expect(screen.queryByText('Page Not Found')).not.toBeInTheDocument();
     expect(toastMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        title: 'Payment successful!',
-        description: expect.stringMatching(/artist has been notified/i),
+        title: 'Checkout completed',
+        description: expect.stringMatching(/show Paid once payment is confirmed/i),
       }),
     );
   });

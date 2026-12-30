@@ -26,11 +26,12 @@ const renderBanner = (mode: 'venue' | 'artist', url: string) =>
   );
 
 describe('StripeReturnBanner — venue', () => {
-  it('shows a success banner for ?payment=success and mentions the booking', () => {
+  it('does not claim payment is confirmed before the webhook updates the booking', () => {
     renderBanner('venue', '/venue/dashboard?payment=success&booking=bk_abcdef1234');
     expect(screen.getByTestId('stripe-return-banner-success')).toBeInTheDocument();
-    expect(screen.getByText(/Payment successful/i)).toBeInTheDocument();
-    expect(screen.getByText(/artist has been notified/i)).toBeInTheDocument();
+    expect(screen.getByText(/Checkout completed/i)).toBeInTheDocument();
+    expect(screen.getByText(/show Paid once payment is confirmed/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Payment successful|payment cleared|artist has been notified/i)).not.toBeInTheDocument();
     expect(screen.getByText(/booking bk_abcde/i)).toBeInTheDocument();
   });
 

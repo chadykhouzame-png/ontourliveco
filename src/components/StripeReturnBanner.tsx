@@ -25,8 +25,8 @@ const buildConfig = (mode: Mode, params: URLSearchParams): BannerConfig | null =
     if (payment === 'success') {
       return {
         variant: 'success',
-        title: 'Payment successful',
-        description: `Your payment cleared and the artist has been notified${bookingSuffix}.`,
+        title: 'Checkout completed',
+        description: `Stripe has completed checkout. The booking will show Paid once payment is confirmed${bookingSuffix}.`,
         cleanupKeys: ['payment', 'booking'],
       };
     }
