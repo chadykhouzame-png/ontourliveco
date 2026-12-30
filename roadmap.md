@@ -6,4 +6,4 @@
 - [x] Review refinements: simplified homepage, travel/city/date lead message, logo on all pages, violet primary buttons, First/Last name on venue waitlist, international phone format, branded app previews, working/testing/planned feature status, landing page no longer waits on account start-up.
 - [ ] Publish the refinements to the live site (waiting on the user's go-ahead).
 - [x] Set booking checkout, payment labels, notifications and examples to AUD/A$; deployed the payment and notification functions and verified representative desktop/mobile labels.
-- [ ] Calendars: monthly calendar on artist and venue dashboards, start/end times on bookings, overlap prevention, booked times on artist profiles.
+- [x] Calendars: monthly calendar on artist and venue dashboards, start/end times on bookings, overlap prevention in the database, booked times on artist profiles; verified with temporary bookings that were removed.
