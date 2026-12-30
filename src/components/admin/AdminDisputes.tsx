@@ -466,10 +466,10 @@ const AdminDisputes = () => {
                           {selectedDispute.booking_request.offer_amount ? (
                             <p className="font-medium flex items-center gap-1">
                               <DollarSign className="h-3 w-3" />
-                              {selectedDispute.booking_request.offer_amount.toLocaleString()}
+                              A${selectedDispute.booking_request.offer_amount.toLocaleString()}
                               {selectedDispute.booking_request.counter_offer && (
                                 <span className="text-muted-foreground text-xs ml-1">
-                                  (Counter: ${selectedDispute.booking_request.counter_offer.toLocaleString()})
+                                  (Counter: A${selectedDispute.booking_request.counter_offer.toLocaleString()})
                                 </span>
                               )}
                             </p>

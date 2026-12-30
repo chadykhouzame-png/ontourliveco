@@ -595,7 +595,7 @@ const SearchVenues = () => {
                               {idx > 0 && ' • '}
                               {format(new Date(req.requested_date), 'MMM d')}
                               {req.budget_min && req.budget_max && (
-                                <span> (${req.budget_min}-${req.budget_max})</span>
+                                <span> (A${req.budget_min}–A${req.budget_max})</span>
                               )}
                             </span>
                           ))}

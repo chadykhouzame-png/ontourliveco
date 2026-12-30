@@ -37,7 +37,7 @@ export default function RunStripeTestCheckout() {
           Run Stripe test checkout
         </CardTitle>
         <CardDescription>
-          Creates a $1 Stripe Checkout session in Test mode. Completing it triggers a real
+          Creates an A$1 Stripe Checkout session in Test mode. Completing it triggers a real
           <span className="font-mono"> checkout.session.completed </span>
           event to your webhook endpoint. Requires <span className="font-mono">STRIPE_SECRET_KEY</span> to be a test key (<span className="font-mono">sk_test_…</span>).
         </CardDescription>

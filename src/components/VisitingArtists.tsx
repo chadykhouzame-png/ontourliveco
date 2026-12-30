@@ -202,7 +202,7 @@ const VisitingArtists = ({ venueCity }: VisitingArtistsProps) => {
                   {(visit.artist.fee_range_min || visit.artist.fee_range_max) && (
                     <p className="text-sm font-medium text-primary">
                       {visit.artist.show_fee_range 
-                        ? `From $${visit.artist.fee_range_min?.toLocaleString() || visit.artist.fee_range_max?.toLocaleString()}`
+                        ? `From A$${visit.artist.fee_range_min?.toLocaleString() || visit.artist.fee_range_max?.toLocaleString()}`
                         : 'Contact for rates'
                       }
                     </p>

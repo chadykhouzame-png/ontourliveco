@@ -53,9 +53,9 @@ serve(async (req) => {
       line_items: [
         {
           price_data: {
-            currency: "usd",
+            currency: "aud",
             product_data: { name: "Webhook Test Charge" },
-            unit_amount: 100, // $1.00 test
+            unit_amount: 100, // A$1.00 test
           },
           quantity: 1,
         },

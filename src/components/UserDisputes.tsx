@@ -252,7 +252,7 @@ const UserDisputes = () => {
                   <div className="text-sm bg-secondary/30 p-3 rounded-lg">
                     <p>Date: {format(new Date(selectedDispute.booking_request.requested_date), 'MMMM d, yyyy')}</p>
                     {selectedDispute.booking_request.offer_amount && (
-                      <p>Amount: ${selectedDispute.booking_request.offer_amount.toLocaleString()}</p>
+                      <p>Amount: A${selectedDispute.booking_request.offer_amount.toLocaleString()}</p>
                     )}
                   </div>
                 </div>

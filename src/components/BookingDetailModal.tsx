@@ -139,7 +139,7 @@ export default function BookingDetailModal({
                     <DollarSign className="w-4 h-4 text-venue" />
                     <div>
                       <p className="text-xs text-muted-foreground">Venue Offer</p>
-                      <p className="text-sm font-semibold text-venue">${booking.offer_amount.toLocaleString()}</p>
+                      <p className="text-sm font-semibold text-venue">A${booking.offer_amount.toLocaleString()}</p>
                     </div>
                   </div>
                 )}
@@ -148,7 +148,7 @@ export default function BookingDetailModal({
                     <DollarSign className="w-4 h-4 text-artist" />
                     <div>
                       <p className="text-xs text-muted-foreground">Artist Counter</p>
-                      <p className="text-sm font-semibold text-artist">${booking.counter_offer.toLocaleString()}</p>
+                      <p className="text-sm font-semibold text-artist">A${booking.counter_offer.toLocaleString()}</p>
                     </div>
                   </div>
                 )}
@@ -158,7 +158,7 @@ export default function BookingDetailModal({
                   <CheckCircle className="w-4 h-4 text-primary" />
                   <div>
                     <p className="text-xs text-muted-foreground">Agreed Fee</p>
-                    <p className="text-sm font-bold text-primary">${agreedAmount.toLocaleString()}</p>
+                    <p className="text-sm font-bold text-primary">A${agreedAmount.toLocaleString()}</p>
                   </div>
                 </div>
               )}

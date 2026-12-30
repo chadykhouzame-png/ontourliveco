@@ -165,8 +165,8 @@ function PreviewFrame({ title, description, children }: { title: string; descrip
 /** Branded, simplified drawings of two real app screens. */
 export function AppPreviewSection() {
   const artists = [
-    { initials: "EA", name: "Example Artist", city: "Sydney, Australia", town: "In town: 12 – 18 Mar", genres: ["House", "Disco"], fee: "$400 – $900" },
-    { initials: "SD", name: "Sample DJ", city: "Melbourne, Australia", town: "In town: 13 – 15 Mar", genres: ["Hip-Hop", "R&B"], fee: "$600 – $1,200" },
+    { initials: "EA", name: "Example Artist", city: "Sydney, Australia", town: "In town: 12 – 18 Mar", genres: ["House", "Disco"], fee: "A$400 – A$900" },
+    { initials: "SD", name: "Sample DJ", city: "Melbourne, Australia", town: "In town: 13 – 15 Mar", genres: ["Hip-Hop", "R&B"], fee: "A$600 – A$1,200" },
   ];
   const trips = [
     { city: "Sydney, Australia", dates: "12 Mar – 18 Mar" },

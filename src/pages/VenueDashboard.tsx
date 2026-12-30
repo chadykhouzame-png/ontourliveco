@@ -437,7 +437,7 @@ const VenueDashboard = () => {
       
       toast({
         title: "Counter-offer accepted!",
-        description: `You've agreed to $${booking.counter_offer?.toLocaleString()}. The artist has been notified.`,
+        description: `You've agreed to A$${booking.counter_offer?.toLocaleString()}. The artist has been notified.`,
       });
     } catch (error: unknown) {
       showErrorWithTitle(error, "Error accepting counter-offer", 'accept-counter');
@@ -529,7 +529,7 @@ const VenueDashboard = () => {
             offer_amount: selectedBooking.offer_amount,
             counter_offer: parseInt(newOfferAmount),
             message: selectedBooking.counter_offer 
-              ? `Counter-offer in response to your $${selectedBooking.counter_offer?.toLocaleString()} request`
+              ? `Counter-offer in response to your A$${selectedBooking.counter_offer?.toLocaleString()} request`
               : undefined,
           },
         });
@@ -553,7 +553,7 @@ const VenueDashboard = () => {
       
       toast({
         title: "Offer updated!",
-        description: `Your new offer of $${parseInt(newOfferAmount).toLocaleString()} has been sent to the artist.`,
+        description: `Your new offer of A$${parseInt(newOfferAmount).toLocaleString()} has been sent to the artist.`,
       });
       
       setUpdateOfferDialogOpen(false);
@@ -820,7 +820,7 @@ const VenueDashboard = () => {
                           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-venue/10 border border-venue/20">
                             <DollarSign className="w-4 h-4 text-venue" />
                             <span className="text-sm font-medium text-venue">
-                              Offer: ${request.offer_amount.toLocaleString()}
+                              Offer: A${request.offer_amount.toLocaleString()}
                             </span>
                           </div>
                         )}
@@ -828,7 +828,7 @@ const VenueDashboard = () => {
                           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-artist/10 border border-artist/20">
                             <DollarSign className="w-4 h-4 text-artist" />
                             <span className="text-sm font-medium text-artist">
-                              Counter: ${request.counter_offer.toLocaleString()}
+                              Counter: A${request.counter_offer.toLocaleString()}
                             </span>
                           </div>
                         )}
@@ -844,7 +844,7 @@ const VenueDashboard = () => {
                                 onClick={() => handleAcceptCounterOffer(request)}
                               >
                                 <CheckCircle className="w-4 h-4 mr-1" />
-                                Accept ${request.counter_offer.toLocaleString()}
+                                Accept A${request.counter_offer.toLocaleString()}
                               </Button>
                               <Button 
                                 size="sm"
@@ -1066,7 +1066,7 @@ const VenueDashboard = () => {
                   <div className="flex-1 p-3 rounded-xl bg-venue/10 border border-venue/20">
                     <p className="text-xs text-muted-foreground">Your offer</p>
                     <p className="text-lg font-semibold text-venue">
-                      ${selectedBooking.offer_amount.toLocaleString()}
+                      A${selectedBooking.offer_amount.toLocaleString()}
                     </p>
                   </div>
                 )}
@@ -1074,7 +1074,7 @@ const VenueDashboard = () => {
                   <div className="flex-1 p-3 rounded-xl bg-artist/10 border border-artist/20">
                     <p className="text-xs text-muted-foreground">Their counter</p>
                     <p className="text-lg font-semibold text-artist">
-                      ${selectedBooking.counter_offer.toLocaleString()}
+                      A${selectedBooking.counter_offer.toLocaleString()}
                     </p>
                   </div>
                 )}
@@ -1101,7 +1101,7 @@ const VenueDashboard = () => {
                   )}
                   
                   <div className="space-y-2">
-                    <Label htmlFor="newOffer">Your new offer ($)</Label>
+                    <Label htmlFor="newOffer">Your new offer (AUD)</Label>
                     <Input
                       id="newOffer"
                       type="number"

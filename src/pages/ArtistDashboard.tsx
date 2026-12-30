@@ -501,7 +501,7 @@ const ArtistDashboard = () => {
       
       toast({
         title: "Counter-offer sent!",
-        description: `You've proposed $${parseInt(counterOfferAmount).toLocaleString()} to the venue.`,
+        description: `You've proposed A$${parseInt(counterOfferAmount).toLocaleString()} to the venue.`,
       });
       
       setCounterOfferDialogOpen(false);
@@ -784,7 +784,7 @@ const ArtistDashboard = () => {
                           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-venue/10 border border-venue/20">
                             <DollarSign className="w-4 h-4 text-venue" />
                             <span className="text-sm font-medium text-venue">
-                              Venue offer: ${request.offer_amount.toLocaleString()}
+                              Venue offer: A${request.offer_amount.toLocaleString()}
                             </span>
                           </div>
                         )}
@@ -792,7 +792,7 @@ const ArtistDashboard = () => {
                           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-artist/10 border border-artist/20">
                             <DollarSign className="w-4 h-4 text-artist" />
                             <span className="text-sm font-medium text-artist">
-                              Your counter: ${request.counter_offer.toLocaleString()}
+                              Your counter: A${request.counter_offer.toLocaleString()}
                             </span>
                           </div>
                         )}
@@ -972,7 +972,7 @@ const ArtistDashboard = () => {
                 <div className="p-4 rounded-xl bg-venue/10 border border-venue/20">
                   <p className="text-sm text-muted-foreground">Current venue offer</p>
                   <p className="text-xl font-bold text-venue">
-                    ${selectedBooking.offer_amount.toLocaleString()}
+                    A${selectedBooking.offer_amount.toLocaleString()}
                   </p>
                 </div>
               )}
@@ -983,10 +983,10 @@ const ArtistDashboard = () => {
                   <p className="text-sm text-muted-foreground">Your listed rate</p>
                   <p className="text-lg font-semibold">
                     {artist.fee_range_min && artist.fee_range_max 
-                      ? `$${artist.fee_range_min.toLocaleString()} - $${artist.fee_range_max.toLocaleString()}`
+                      ? `A$${artist.fee_range_min.toLocaleString()} - A$${artist.fee_range_max.toLocaleString()}`
                       : artist.fee_range_min 
-                        ? `From $${artist.fee_range_min.toLocaleString()}`
-                        : `Up to $${artist.fee_range_max?.toLocaleString()}`
+                        ? `From A$${artist.fee_range_min.toLocaleString()}`
+                        : `Up to A$${artist.fee_range_max?.toLocaleString()}`
                     }
                   </p>
                 </div>
@@ -1013,7 +1013,7 @@ const ArtistDashboard = () => {
                   )}
                   
                   <div className="space-y-2">
-                    <Label htmlFor="counterOffer">Your counter-offer ($)</Label>
+                    <Label htmlFor="counterOffer">Your counter-offer (AUD)</Label>
                     <Input
                       id="counterOffer"
                       type="number"

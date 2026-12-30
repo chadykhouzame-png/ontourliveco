@@ -328,7 +328,7 @@ const Analytics = () => {
                       <TableCell className="font-medium">{booking.other_party_name}</TableCell>
                       <TableCell>{format(new Date(booking.requested_date), 'MMM d, yyyy')}</TableCell>
                       <TableCell>
-                        {booking.offer_amount ? `$${booking.offer_amount}` : '-'}
+                        {booking.offer_amount ? `A$${booking.offer_amount.toLocaleString()}` : '-'}
                       </TableCell>
                       <TableCell>
                         <Badge className={`${statusColors[booking.status]} text-primary-foreground`}>

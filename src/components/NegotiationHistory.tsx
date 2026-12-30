@@ -152,7 +152,7 @@ export function NegotiationHistory({
                       ? 'text-success' 
                       : `text-${color}`
                   }`}>
-                    ${event.amount.toLocaleString()}
+                    A${event.amount.toLocaleString()}
                   </p>
                 )}
                 

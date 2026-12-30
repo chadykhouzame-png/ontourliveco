@@ -90,7 +90,7 @@ serve(async (req) => {
       line_items: [
         {
           price_data: {
-            currency: "gbp",
+            currency: "aud",
             tax_behavior: "exclusive",
             product_data: {
               name: `Booking: ${artist.artist_name}`,

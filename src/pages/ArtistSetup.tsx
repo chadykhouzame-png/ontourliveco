@@ -360,7 +360,7 @@ const ArtistSetup = () => {
             <CardContent className="space-y-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="feeMin">Minimum Fee ($)</Label>
+                  <Label htmlFor="feeMin">Minimum Fee (AUD)</Label>
                   <Input
                     id="feeMin"
                     type="number"
@@ -371,7 +371,7 @@ const ArtistSetup = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="feeMax">Maximum Fee ($)</Label>
+                  <Label htmlFor="feeMax">Maximum Fee (AUD)</Label>
                   <Input
                     id="feeMax"
                     type="number"

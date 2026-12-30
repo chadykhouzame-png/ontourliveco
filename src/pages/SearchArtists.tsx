@@ -429,8 +429,8 @@ const SearchArtists = () => {
                       className="w-full"
                     />
                     <div className="flex justify-between text-sm text-muted-foreground">
-                      <span>${feeRange[0].toLocaleString()}</span>
-                      <span>${feeRange[1].toLocaleString()}{feeRange[1] >= 10000 ? '+' : ''}</span>
+                      <span>A${feeRange[0].toLocaleString()}</span>
+                      <span>A${feeRange[1].toLocaleString()}{feeRange[1] >= 10000 ? '+' : ''}</span>
                     </div>
                   </div>
                 )}
@@ -569,7 +569,7 @@ const SearchArtists = () => {
               ))}
               {filterByFee && (
                 <Badge variant="secondary" className="gap-1">
-                  ${feeRange[0].toLocaleString()} - ${feeRange[1].toLocaleString()}{feeRange[1] >= 10000 ? '+' : ''}
+                  A${feeRange[0].toLocaleString()} - A${feeRange[1].toLocaleString()}{feeRange[1] >= 10000 ? '+' : ''}
                   <X className="w-3 h-3 cursor-pointer" onClick={() => setFilterByFee(false)} />
                 </Badge>
               )}
@@ -678,10 +678,10 @@ const SearchArtists = () => {
                       <span className="text-sm font-medium">
                         {artist.show_fee_range 
                           ? (artist.fee_range_min && artist.fee_range_max 
-                              ? `$${artist.fee_range_min.toLocaleString()} - $${artist.fee_range_max.toLocaleString()}`
+                              ? `A$${artist.fee_range_min.toLocaleString()} - A$${artist.fee_range_max.toLocaleString()}`
                               : artist.fee_range_min 
-                                ? `From $${artist.fee_range_min.toLocaleString()}`
-                                : `Up to $${artist.fee_range_max?.toLocaleString()}`
+                                ? `From A$${artist.fee_range_min.toLocaleString()}`
+                                : `Up to A$${artist.fee_range_max?.toLocaleString()}`
                             )
                           : 'Contact for rates'
                         }

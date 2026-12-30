@@ -10,8 +10,19 @@ const reconciliationSource = readFileSync(
   path.resolve(__dirname, '../../supabase/functions/reconcile-payments/index.ts'),
   'utf8',
 );
+const testCheckoutSource = readFileSync(
+  path.resolve(__dirname, '../../supabase/functions/create-test-checkout/index.ts'),
+  'utf8',
+);
 
 describe('booking checkout GST rules', () => {
+  it('creates the booking checkout in Australian dollars', () => {
+    expect(checkoutSource).toContain('currency: "aud"');
+    expect(checkoutSource).not.toContain('currency: "gbp"');
+    expect(testCheckoutSource).toContain('currency: "aud"');
+    expect(testCheckoutSource).not.toContain('currency: "usd"');
+  });
+
   it('adds GST through Stripe Tax using the confirmed Professional Services category', () => {
     expect(checkoutSource).toContain('automatic_tax: { enabled: true }');
     expect(checkoutSource).toContain('tax_behavior: "exclusive"');

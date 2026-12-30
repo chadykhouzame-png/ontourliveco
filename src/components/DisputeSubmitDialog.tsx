@@ -130,7 +130,7 @@ const DisputeSubmitDialog = ({ targetType, targetId, targetName, userId }: Dispu
 
   const formatBookingLabel = (booking: BookingRequest) => {
     const date = format(new Date(booking.requested_date), 'MMM d, yyyy');
-    const amount = booking.offer_amount ? ` - $${booking.offer_amount}` : '';
+    const amount = booking.offer_amount ? ` - A$${booking.offer_amount}` : '';
     const status = booking.status.charAt(0).toUpperCase() + booking.status.slice(1);
     return `${date}${amount} (${status})`;
   };

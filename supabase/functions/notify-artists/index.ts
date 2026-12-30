@@ -197,11 +197,11 @@ serve(async (req: Request) => {
     // Format budget
     let budgetText = '';
     if (budget_min && budget_max) {
-      budgetText = `$${budget_min} - $${budget_max}`;
+      budgetText = `A$${budget_min} - A$${budget_max}`;
     } else if (budget_min) {
-      budgetText = `From $${budget_min}`;
+      budgetText = `From A$${budget_min}`;
     } else if (budget_max) {
-      budgetText = `Up to $${budget_max}`;
+      budgetText = `Up to A$${budget_max}`;
     }
 
     // Get all artists with matching genres

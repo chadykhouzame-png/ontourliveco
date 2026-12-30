@@ -259,7 +259,7 @@ export default function EntertainmentRequestDialog({
                   <FormItem>
                     <FormLabel className="flex items-center gap-1">
                       <DollarSign className="w-3 h-3" />
-                      Min Budget
+                      Min Budget (AUD)
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -279,7 +279,7 @@ export default function EntertainmentRequestDialog({
                 name="budget_max"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Max Budget</FormLabel>
+                    <FormLabel>Max Budget (AUD)</FormLabel>
                     <FormControl>
                       <Input
                         type="number"

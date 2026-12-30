@@ -61,7 +61,7 @@ export const PayBookingButton = ({ bookingId, amount, paymentStatus, disabled }:
       ) : (
         <CreditCard className="w-4 h-4 mr-1" />
       )}
-      Pay £{amount.toLocaleString()} + GST
+      Pay A${amount.toLocaleString()} + GST
     </Button>
   );
 };

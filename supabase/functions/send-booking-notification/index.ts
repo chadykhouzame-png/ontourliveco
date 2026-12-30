@@ -84,7 +84,7 @@ function ctaButton(text: string, url: string, color: string = brand.primary): st
 function amountBadge(label: string, amount: number, color: string): string {
   return `<div style="background-color: ${color}15; border: 1px solid ${color}30; border-radius: 14px; padding: 16px 20px; margin: 16px 0; text-align: center;">
     <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: ${brand.muted}; margin-bottom: 6px;">${label}</div>
-    <div style="font-size: 28px; font-weight: 800; color: ${color}; letter-spacing: -0.02em;">$${amount.toLocaleString()}</div>
+    <div style="font-size: 28px; font-weight: 800; color: ${color}; letter-spacing: -0.02em;">A$${amount.toLocaleString()}</div>
   </div>`;
 }
 
@@ -142,11 +142,11 @@ function generateBookingEmailContent(
         <div style="display: flex; gap: 12px; margin: 16px 0;">
           ${offerAmount ? `<div style="flex: 1; background-color: #1a1a1e; border-radius: 14px; padding: 14px; text-align: center;">
             <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: ${brand.muted}; margin-bottom: 4px;">Your Offer</div>
-            <div style="font-size: 20px; font-weight: 700; color: ${brand.muted}; text-decoration: line-through;">$${offerAmount.toLocaleString()}</div>
+            <div style="font-size: 20px; font-weight: 700; color: ${brand.muted}; text-decoration: line-through;">A$${offerAmount.toLocaleString()}</div>
           </div>` : ''}
           ${counterOffer ? `<div style="flex: 1; background-color: ${brand.warning}12; border: 1px solid ${brand.warning}30; border-radius: 14px; padding: 14px; text-align: center;">
             <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: ${brand.warning}; margin-bottom: 4px;">Counter-Offer</div>
-            <div style="font-size: 20px; font-weight: 700; color: ${brand.warning};">$${counterOffer.toLocaleString()}</div>
+            <div style="font-size: 20px; font-weight: 700; color: ${brand.warning};">A$${counterOffer.toLocaleString()}</div>
           </div>` : ''}
         </div>
         
@@ -217,7 +217,7 @@ function generateBookingEmailContent(
             </div>
             <div>
               <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: ${brand.muted}; margin-bottom: 2px;">Agreed Fee</div>
-              <div style="font-size: 20px; font-weight: 800; color: ${brand.success}; letter-spacing: -0.02em;">$${agreed.toLocaleString()}</div>
+              <div style="font-size: 20px; font-weight: 800; color: ${brand.success}; letter-spacing: -0.02em;">A$${agreed.toLocaleString()}</div>
             </div>
           </div>` : ''}
         </div>
@@ -566,9 +566,9 @@ serve(async (req: Request) => {
             : `${sender_name} declined your booking`;
 
     const notificationMessage = (type === 'new_offer' || type === 'artist_offer')
-      ? `${sender_name} wants to book for ${formattedDate}${offer_amount ? ` • Offer: $${offer_amount.toLocaleString()}` : ''}`
+      ? `${sender_name} wants to book for ${formattedDate}${offer_amount ? ` • Offer: A$${offer_amount.toLocaleString()}` : ''}`
       : type === 'counter_offer'
-        ? `Counter-offer of $${counter_offer?.toLocaleString()} for ${formattedDate}`
+        ? `Counter-offer of A$${counter_offer?.toLocaleString()} for ${formattedDate}`
         : type === 'accepted'
           ? `Your booking for ${formattedDate} has been confirmed!`
           : type === 'cancelled'

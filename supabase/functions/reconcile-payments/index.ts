@@ -171,7 +171,7 @@ serve(async (req) => {
           ...base,
           severity: "info",
           reason:
-            `Pre-tax amount mismatch: Stripe's subtotal was ${s.amount_subtotal} cents, the booking records ${booking.payment_amount} dollars.`,
+            `Pre-tax amount mismatch: Stripe's subtotal was ${s.amount_subtotal} cents, the booking records A$${booking.payment_amount}.`,
         });
       }
     }

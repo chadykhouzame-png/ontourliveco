@@ -317,10 +317,10 @@ const ArtistProfile = () => {
                     <span className="font-semibold text-primary">
                       {artist.show_fee_range 
                         ? (artist.fee_range_min && artist.fee_range_max 
-                            ? `$${artist.fee_range_min.toLocaleString()} - $${artist.fee_range_max.toLocaleString()}`
+                            ? `A$${artist.fee_range_min.toLocaleString()} - A$${artist.fee_range_max.toLocaleString()}`
                             : artist.fee_range_min 
-                              ? `From $${artist.fee_range_min.toLocaleString()}`
-                              : `Up to $${artist.fee_range_max?.toLocaleString()}`
+                              ? `From A$${artist.fee_range_min.toLocaleString()}`
+                              : `Up to A$${artist.fee_range_max?.toLocaleString()}`
                           )
                         : 'Contact for rates'
                       }
@@ -568,15 +568,15 @@ const ArtistProfile = () => {
                     </div>
                     
                     <div className="space-y-2">
-                      <Label>Offer Amount (optional)</Label>
+                      <Label>Offer Amount (AUD, optional)</Label>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">A$</span>
                         <Input 
                           type="number"
                           placeholder="0"
                           value={offerAmount}
                           onChange={(e) => setOfferAmount(e.target.value)}
-                          className="pl-7"
+                          className="pl-9"
                         />
                       </div>
                     </div>
