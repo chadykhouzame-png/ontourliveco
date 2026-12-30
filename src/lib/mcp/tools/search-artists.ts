@@ -13,10 +13,13 @@ export default defineTool({
     limit: z.number().int().min(1).max(50).default(10),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ city, genre, limit }) => {
+  handler: async ({ city, genre, limit }, ctx) => {
+    // Profiles are readable by signed-in members only, so query as the caller.
+    const token = ctx.getToken();
     const supabase = createClient(
       process.env.SUPABASE_URL!,
       process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY!,
+      token ? { global: { headers: { Authorization: `Bearer ${token}` } } } : undefined,
     );
     let q = supabase
       .from("artists")

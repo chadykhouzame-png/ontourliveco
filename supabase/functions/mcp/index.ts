@@ -19,10 +19,12 @@ var search_artists_default = defineTool({
     limit: z.number().int().min(1).max(50).default(10)
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ city, genre, limit }) => {
+  handler: async ({ city, genre, limit }, ctx) => {
+    const token = ctx.getToken();
     const supabase = createClient(
       process.env.SUPABASE_URL,
-      process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY
+      process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY,
+      token ? { global: { headers: { Authorization: `Bearer ${token}` } } } : void 0
     );
     let q = supabase.from("artists").select("id, artist_name, primary_city, genres, bio, average_rating, total_reviews, profile_image_url").eq("review_status", "approved").limit(limit);
     if (city) q = q.ilike("primary_city", `%${city}%`);
@@ -50,10 +52,12 @@ var get_artist_default = defineTool2({
     id: z2.string().uuid().describe("Artist id (uuid).")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ id }) => {
+  handler: async ({ id }, ctx) => {
+    const token = ctx.getToken();
     const supabase = createClient2(
       process.env.SUPABASE_URL,
-      process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY
+      process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY,
+      token ? { global: { headers: { Authorization: `Bearer ${token}` } } } : void 0
     );
     const { data, error } = await supabase.from("artists").select(
       "id, artist_name, primary_city, genres, bio, average_rating, total_reviews, profile_image_url, spotify_url, soundcloud_url, instagram_url, tiktok_url"
@@ -80,14 +84,16 @@ var search_venues_default = defineTool3({
     limit: z3.number().int().min(1).max(50).default(10)
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ city, limit }) => {
+  handler: async ({ city, limit }, ctx) => {
+    const token = ctx.getToken();
     const supabase = createClient3(
       process.env.SUPABASE_URL,
-      process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY
+      process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY,
+      token ? { global: { headers: { Authorization: `Bearer ${token}` } } } : void 0
     );
     let q = supabase.from("venues").select(
       "id, venue_name, city, venue_type, capacity_min, capacity_max, description, music_preferences, booking_nights, profile_image_url, instagram_url"
-    ).limit(limit);
+    ).eq("is_profile_complete", true).limit(limit);
     if (city) q = q.ilike("city", `%${city}%`);
     const { data, error } = await q;
     if (error) return { content: [{ type: "text", text: `Error: ${error.message}` }], isError: true };

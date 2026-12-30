@@ -10,10 +10,13 @@ export default defineTool({
     id: z.string().uuid().describe("Artist id (uuid)."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ id }) => {
+  handler: async ({ id }, ctx) => {
+    // Profiles are readable by signed-in members only, so query as the caller.
+    const token = ctx.getToken();
     const supabase = createClient(
       process.env.SUPABASE_URL!,
       process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY!,
+      token ? { global: { headers: { Authorization: `Bearer ${token}` } } } : undefined,
     );
     const { data, error } = await supabase
       .from("artists")
