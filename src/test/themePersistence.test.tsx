@@ -2,7 +2,7 @@
  * Focused regression tests for two behaviors:
  *   1. Explicit theme preferences persist in localStorage across renders/remounts.
  *   2. When no (or an invalid) preference is stored, the app falls back to the
- *      OS "prefers-color-scheme" setting and keeps tracking it.
+ *      dark default; explicit System keeps tracking OS preferences.
  *
  * These complement `themeProvider.test.tsx` (which also covers menu wiring)
  * by isolating the storage + system-fallback contract.
@@ -138,36 +138,34 @@ describe("Theme preference persistence", () => {
   });
 });
 
-describe("System fallback behavior", () => {
-  it("uses dark when no preference is stored and OS prefers dark", () => {
-    stubMatchMedia({ prefersDark: true });
-    renderProvider();
-
-    expect(screen.getByTestId("preference").textContent).toBe("system");
-    expect(screen.getByTestId("theme").textContent).toBe("dark");
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
-  });
-
-  it("uses light when no preference is stored and OS prefers light", () => {
+describe("Default and System behavior", () => {
+  it("defaults to dark without saving an implicit preference", () => {
     stubMatchMedia({ prefersDark: false });
     renderProvider();
+    expect(screen.getByTestId("preference").textContent).toBe("dark");
+    expect(screen.getByTestId("theme").textContent).toBe("dark");
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
 
+  it("uses light when System is explicitly saved and the OS prefers light", () => {
+    localStorage.setItem(STORAGE_KEY, "system");
+    stubMatchMedia({ prefersDark: false });
+    renderProvider();
     expect(screen.getByTestId("preference").textContent).toBe("system");
     expect(screen.getByTestId("theme").textContent).toBe("light");
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
-  it("treats an unrecognized stored value as 'system' and does not throw", () => {
+  it("treats an unrecognized stored value as the dark default", () => {
     localStorage.setItem(STORAGE_KEY, "neon-carnival");
-    stubMatchMedia({ prefersDark: true });
-
+    stubMatchMedia({ prefersDark: false });
     renderProvider();
-
-    expect(screen.getByTestId("preference").textContent).toBe("system");
+    expect(screen.getByTestId("preference").textContent).toBe("dark");
     expect(screen.getByTestId("theme").textContent).toBe("dark");
   });
 
   it("reacts to OS changes while on 'system' and stops after an explicit pick", () => {
+    localStorage.setItem(STORAGE_KEY, "system");
     let cb: ((e: MediaQueryListEvent) => void) | null = null;
     let removed = 0;
     let prefersDark = false;
@@ -260,12 +258,13 @@ describe("theme-color meta tag", () => {
   });
 
   it("writes a dynamic theme-color meta reflecting the resolved theme", () => {
+    localStorage.setItem(STORAGE_KEY, "light");
     stubMatchMedia({ prefersDark: false });
     renderProvider();
 
     let metas = document.querySelectorAll('meta[name="theme-color"]');
     expect(metas.length).toBe(1);
-    expect(metas[0].getAttribute("content")).toBe("#F5F0E4");
+    expect(metas[0].getAttribute("content")).toBe("#F5F5F7");
     expect(metas[0].hasAttribute("data-dynamic-theme-color")).toBe(true);
 
     act(() => {
@@ -274,7 +273,7 @@ describe("theme-color meta tag", () => {
 
     metas = document.querySelectorAll('meta[name="theme-color"]');
     expect(metas.length).toBe(1);
-    expect(metas[0].getAttribute("content")).toBe("#0F0D0A");
+    expect(metas[0].getAttribute("content")).toBe("#08080C");
   });
 
   it("replaces the static media-scoped theme-color tags from index.html", () => {
@@ -295,6 +294,6 @@ describe("theme-color meta tag", () => {
     const metas = document.querySelectorAll('meta[name="theme-color"]');
     expect(metas.length).toBe(1);
     expect(metas[0].getAttribute("media")).toBeNull();
-    expect(metas[0].getAttribute("content")).toBe("#0F0D0A");
+    expect(metas[0].getAttribute("content")).toBe("#08080C");
   });
 });

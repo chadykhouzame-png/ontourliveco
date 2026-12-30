@@ -3,12 +3,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-// First Light card:
-// - Noir-lift surface, hairline border, engraved 6px radius
-// - No drop shadow, no backdrop blur (the noir field is already the depth)
-// - Interactive variant lifts border to champagne instead of casting a shadow
+// Shared Continuum card: 12px corners, theme-aware surface and restrained border.
 const cardVariants = cva(
-  "rounded-md border border-border bg-card text-card-foreground transition-colors duration-200",
+  "rounded-card border border-border bg-card text-card-foreground transition-colors duration-200",
   {
     variants: {
       interactive: {
@@ -49,7 +46,7 @@ const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HT
     <h3
       ref={ref}
       className={cn(
-        "font-display text-xl uppercase leading-tight tracking-[0.1em] text-foreground",
+        "font-display text-xl font-bold leading-tight tracking-tight text-foreground",
         className,
       )}
       {...props}

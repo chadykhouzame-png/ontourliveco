@@ -33,16 +33,16 @@ const PLATFORM_CONFIG: Record<SocialPlatform, {
   spotify: {
     name: 'Spotify',
     icon: Music,
-    color: 'text-[#1DB954]',
-    bgColor: 'bg-[#1DB954]/10',
-    hoverColor: 'hover:bg-[#1DB954]/20',
+    color: 'text-muted-foreground',
+    bgColor: 'bg-muted/10',
+    hoverColor: 'hover:bg-muted/20',
   },
   instagram: {
     name: 'Instagram',
     icon: Instagram,
-    color: 'text-[#E4405F]',
-    bgColor: 'bg-[#E4405F]/10',
-    hoverColor: 'hover:bg-[#E4405F]/20',
+    color: 'text-muted-foreground',
+    bgColor: 'bg-muted/10',
+    hoverColor: 'hover:bg-muted/20',
   },
   tiktok: {
     name: 'TikTok',
@@ -54,9 +54,9 @@ const PLATFORM_CONFIG: Record<SocialPlatform, {
   soundcloud: {
     name: 'SoundCloud',
     icon: Music,
-    color: 'text-[#FF5500]',
-    bgColor: 'bg-[#FF5500]/10',
-    hoverColor: 'hover:bg-[#FF5500]/20',
+    color: 'text-muted-foreground',
+    bgColor: 'bg-muted/10',
+    hoverColor: 'hover:bg-muted/20',
   },
 };
 

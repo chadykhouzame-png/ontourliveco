@@ -46,13 +46,16 @@ describe("ThemeProvider", () => {
     vi.restoreAllMocks();
   });
 
-  it("defaults to system preference when no localStorage value exists", () => {
+  it("defaults to dark even when the OS prefers light", () => {
     renderProvider();
-    expect(screen.getByTestId("preference").textContent).toBe("system");
+    expect(screen.getByTestId("preference").textContent).toBe("dark");
+    expect(screen.getByTestId("theme").textContent).toBe("dark");
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
-  it("resolves the system preference from the OS color scheme", () => {
+  it("resolves an explicit system preference from the OS color scheme", () => {
+    localStorage.setItem(STORAGE_KEY, "system");
     vi.stubGlobal(
       "matchMedia",
       vi.fn((query: string) => ({
@@ -100,6 +103,7 @@ describe("ThemeProvider", () => {
   });
 
   it("follows OS color-scheme changes while system is selected", () => {
+    localStorage.setItem(STORAGE_KEY, "system");
     let changeCallback: ((e: MediaQueryListEvent) => void) | null = null;
     let matches = false;
 
@@ -131,6 +135,7 @@ describe("ThemeProvider", () => {
   });
 
   it("stops following OS changes when an explicit preference is chosen", () => {
+    localStorage.setItem(STORAGE_KEY, "system");
     const addListener = vi.fn();
     const removeListener = vi.fn();
 

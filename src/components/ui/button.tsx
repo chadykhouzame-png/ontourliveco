@@ -4,13 +4,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-// First Light brand kit:
-// - Hairline 1px borders (border-border), small engraved radii (rounded-md ≈ 6px)
-// - No drop shadows, no gradients
-// - Body font (Outfit) with wide UI tracking on labels
-// - Champagne accent used sparingly
+// Shared Continuum actions: restrained color, readable sentence case, 8px radii.
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-medium uppercase tracking-[0.2em] ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:normal-case transition-all duration-100 ease-out origin-center active:scale-[0.97] active:duration-[50ms] [&:not(:active)]:duration-300 [&:not(:active)]:ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold tracking-normal ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:normal-case transition-all duration-100 ease-out origin-center active:scale-[0.97] active:duration-[50ms] [&:not(:active)]:duration-300 [&:not(:active)]:ease-[cubic-bezier(0.34,1.56,0.64,1)]",
   {
     variants: {
       variant: {
@@ -33,10 +29,10 @@ const buttonVariants = cva(
           "text-primary underline-offset-4 hover:underline active:opacity-70 tracking-normal normal-case font-normal",
       },
       size: {
-        default: "h-11 px-5 py-2.5 rounded-md",
-        sm: "h-9 rounded-md px-4 text-[10px] tracking-[0.25em]",
-        lg: "h-12 rounded-md px-8 text-sm tracking-[0.25em]",
-        icon: "h-11 w-11 rounded-md",
+        default: "h-11 px-5 py-2.5 rounded-lg",
+        sm: "h-9 rounded-lg px-4 text-xs tracking-normal",
+        lg: "h-12 rounded-lg px-8 text-sm tracking-normal",
+        icon: "h-11 w-11 rounded-lg",
       },
     },
     defaultVariants: {

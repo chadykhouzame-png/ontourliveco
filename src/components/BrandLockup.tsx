@@ -1,17 +1,19 @@
 import { Link } from "react-router-dom";
 
-import lockupHorizontalIvory from "@/assets/lockup-horizontal-ivory.png.asset.json";
-import monogramIvory from "@/assets/monogram-ivory.png.asset.json";
+import { ContinuumMark } from "@/components/ContinuumMark";
 import { cn } from "@/lib/utils";
 
 type Size = "sm" | "md" | "lg";
 
-// Height ramp per breakpoint. Kept small so the monogram reads as a mark
-// (never taller than the horizontal lockup would sit at the same breakpoint).
 const HEIGHTS: Record<Size, string> = {
-  sm: "h-8 sm:h-9 md:h-10",
-  md: "h-9 sm:h-10 md:h-12",
-  lg: "h-10 sm:h-12 md:h-14 lg:h-16",
+  sm: "h-7 w-8",
+  md: "h-8 w-9",
+  lg: "h-10 w-11",
+};
+const WORDMARK: Record<Size, string> = {
+  sm: "text-xl",
+  md: "text-[23px]",
+  lg: "text-[28px]",
 };
 
 interface BrandLockupProps {
@@ -27,16 +29,7 @@ interface BrandLockupProps {
   lazy?: boolean;
 }
 
-/**
- * Responsive brand lockup.
- *
- * Uses <picture> so only ONE image ever downloads per viewport:
- *   - <640px: square monogram (crisp at small sizes, avoids letterform mush)
- *   - ≥640px: horizontal ivory lockup
- *
- * `width`/`height` intrinsic attributes ship the natural aspect ratio to
- * the browser so there's no CLS while the image resolves.
- */
+/** Shared, theme-aware Continuum lockup for every existing app surface. */
 export const BrandLockup = ({
   size = "md",
   asLink = true,
@@ -47,26 +40,12 @@ export const BrandLockup = ({
   const heightClasses = HEIGHTS[size];
 
   const picture = (
-    <picture>
-      {/* Wordmark on tablet+ */}
-      <source
-        media="(min-width: 640px)"
-        srcSet={lockupHorizontalIvory.url}
-        width={480}
-        height={120}
-      />
-      {/* Monogram fallback = the mobile image */}
-      <img
-        src={monogramIvory.url}
-        alt="On Tour Live"
-        width={120}
-        height={120}
-        loading={lazy ? "lazy" : "eager"}
-        decoding="async"
-        className={cn("w-auto max-w-full select-none", heightClasses, imgClassName)}
-        draggable={false}
-      />
-    </picture>
+    <span className="inline-flex items-center gap-2.5 text-foreground" role="img" aria-label="On Tour Live">
+      <ContinuumMark className={cn(heightClasses, imgClassName)} />
+      <span className={cn("font-display tracking-[-0.055em] normal-case whitespace-nowrap", WORDMARK[size])}>
+        <span className="font-bold">ontour</span><span className="font-normal">live</span>
+      </span>
+    </span>
   );
 
   if (!asLink) {

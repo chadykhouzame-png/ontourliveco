@@ -74,17 +74,6 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-noir border-t border-border/40 overflow-hidden">
-      {/* Warm champagne glow — anchor at the base */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 h-[420px] w-[720px] rounded-full opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(circle, hsl(var(--champagne) / 0.4) 0%, transparent 70%)" }}
-      />
-
-      {/* Hairline corner marks */}
-      <div aria-hidden className="absolute top-6 left-6 md:left-10 w-6 h-6 border-l border-t border-champagne/40" />
-      <div aria-hidden className="absolute top-6 right-6 md:right-10 w-6 h-6 border-r border-t border-champagne/40" />
-
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-10">
         {/* Top: brand + tagline + nav */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10">
@@ -93,17 +82,17 @@ const Footer = () => {
             <BrandLockup size="md" className="mb-6" />
 
 
-            <p className="font-accent italic text-ivory/80 text-xl leading-snug max-w-sm mb-6">
-              The stage awaits.
+            <p className="font-display text-ivory/80 text-xl leading-snug max-w-sm mb-6">
+              The world is your stage.
             </p>
             <p className="text-smoke text-sm leading-relaxed max-w-sm mb-8">
               Venues find the artists already in town. Artists turn travel dates
-              into booked nights. Warmly hosted, quietly run.
+              into booked nights. Connected directly. Anywhere.
             </p>
 
             {/* Socials */}
             <div className="flex items-center gap-3">
-              {socials.map((s) => (
+              {socials.filter((s) => s.key !== "tiktok").map((s) => (
                 <a
                   key={s.key}
                   href={s.url}
@@ -162,15 +151,15 @@ const Footer = () => {
         <div className="mt-16 mb-8 flex items-center gap-6">
           <div className="h-px flex-1 bg-border/40" />
           <span className="font-display uppercase tracking-[0.3em] text-champagne/70 text-xs">
-            On Tour · Live
+            ontourlive
           </span>
           <div className="h-px flex-1 bg-border/40" />
         </div>
 
         {/* Bottom row */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs uppercase tracking-[0.22em] text-smoke">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs tracking-normal text-smoke">
           <p>© {year} On Tour Live · All rights reserved</p>
-          <p>Made warmly · Room, sound, show</p>
+          <p>Sydney first · Built for everywhere</p>
         </div>
       </div>
     </footer>

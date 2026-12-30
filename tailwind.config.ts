@@ -14,16 +14,23 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Archivo', 'Outfit', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-        display: ['"Young Serif"', 'Italiana', 'serif'],
-        accent: ['"Instrument Serif"', '"Cormorant Garamond"', 'serif'],
-        body: ['Archivo', 'Outfit', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        display: ['Manrope', 'sans-serif'],
+        accent: ['Manrope', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
       },
       letterSpacing: {
-        display: '0.02em',
-        label: '0.28em',
+        display: '-0.04em',
+        label: '0.14em',
       },
       colors: {
+        brand: {
+          obsidian: "hsl(var(--brand-obsidian))",
+          white: "hsl(var(--brand-white))",
+          platinum: "hsl(var(--brand-platinum))",
+          violet: "hsl(var(--brand-violet))",
+          glacier: "hsl(var(--brand-glacier))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -117,7 +124,7 @@ export default {
       },
       borderRadius: {
         pill: '999px',
-        card: '14px',
+        card: '12px',
         "3xl": "1.5rem",
         "2xl": "1.25rem",
         xl: "1rem",

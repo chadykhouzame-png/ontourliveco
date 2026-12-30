@@ -31,15 +31,15 @@ interface ConnectionRow extends PlatformStat {
 }
 
 const PLATFORM_ICON: Record<Platform, { icon: typeof Music; color: string }> = {
-  spotify: { icon: Music, color: 'text-[#1DB954]' },
-  instagram: { icon: Instagram, color: 'text-[#E4405F]' },
+  spotify: { icon: Music, color: 'text-muted-foreground' },
+  instagram: { icon: Instagram, color: 'text-muted-foreground' },
   tiktok: { icon: Music, color: 'text-foreground' },
-  soundcloud: { icon: Music, color: 'text-[#FF5500]' },
+  soundcloud: { icon: Music, color: 'text-muted-foreground' },
 };
 
 const BAND_STYLES: Record<string, string> = {
   Major: 'text-success',
-  Established: 'text-sky-500',
+  Established: 'text-info',
   Emerging: 'text-muted-foreground',
 };
 

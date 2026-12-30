@@ -7,11 +7,13 @@ import PageSeo from "@/components/PageSeo";
 import LaunchCountdown from "@/components/LaunchCountdown";
 import appPreview from "@/assets/app-preview.jpg";
 import { trackEvent } from "@/lib/analytics";
+import MarketplaceHeader from "@/components/MarketplaceHeader";
+import MarketplaceHero from "@/components/MarketplaceHero";
+import { BrandLockup } from "@/components/BrandLockup";
+import { Link } from "react-router-dom";
 
 /**
- * On Tour Live — Founding List holding page.
- * Heritage members' club aesthetic: bone field, pine action, ink text,
- * oxblood italic accents. Typography: Young Serif / Archivo / Instrument Serif.
+ * Public marketplace presentation retaining the existing founding-list flow.
  */
 type FieldName = "firstName" | "lastName" | "artistName" | "venueName" | "email";
 
@@ -310,8 +312,8 @@ export default function FirstLight() {
   return (
     <div className="cl-root">
       <PageSeo
-        title="On Tour Live — Sydney Artist & Venue Booking App"
-        description="Sydney's booking app for artists and venues: DJs, bands and singers meet bars, clubs and hotels. Free to join, launching 1 November 2026 — join the founding list."
+        title="On Tour Live — The world is your stage"
+        description="Connecting artists and venues. Anywhere. Discover talent, share travel and availability, and connect directly. Sydney first, built for everywhere."
         path={seoPath}
       />
       <style>{styles}</style>
@@ -319,18 +321,15 @@ export default function FirstLight() {
 
       <a className="cl-skip" href="#cl-main">Skip to main content</a>
 
-      <header className="cl-bar">
-        <Crest className="cl-mini" />
-        <span className="cl-eyebrow">Sydney · MMXXVI</span>
-      </header>
+      <MarketplaceHeader holding onJoin={() => joinAs(role)} />
 
       <main className="cl-main" id="cl-main" tabIndex={-1}>
-        <Crest className="cl-mark" />
-
-        <p className="cl-eyebrow cl-pine">On Tour Live</p>
-        <h1 className="cl-wordmark">Join the founding list</h1>
-        <p className="cl-aside">Members book first.</p>
-        <p className="cl-descriptor">The booking app for artists &amp; venues</p>
+        <MarketplaceHero onJoin={joinAs} />
+        <section className="cl-signup-intro" aria-labelledby="cl-signup-heading">
+          <p className="cl-eyebrow cl-pine">Your next chapter</p>
+          <h2 id="cl-signup-heading">Join the founding list.</h2>
+          <p>For the artists going places. And the venues that bring them to life.</p>
+        </section>
 
         <LaunchCountdown />
 
@@ -810,48 +809,23 @@ export default function FirstLight() {
       </main>
 
       <footer className="cl-footer">
-        <span className="cl-eyebrow">
-          <a href={socialLinks.instagram.url} target="_blank" rel="noopener noreferrer" className="cl-footer-link">@ontour.live<span className="cl-sr"> on Instagram (opens in a new tab)</span></a>
-        </span>
-        <span className="cl-eyebrow">The Founding List — MMXXVI</span>
+        <BrandLockup size="sm" />
+        <span className="cl-footer-tagline">The world is your stage.</span>
+        <nav aria-label="Footer navigation"><a href="#cl-tools-title">About</a><a href="mailto:hello@ontour.live">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></nav>
       </footer>
     </div>
   );
 }
 
-/** Interlock-style crest: pine square with an inner circle. */
-function Crest({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 120 120"
-      role="img"
-      aria-label="On Tour Live crest"
-    >
-      <rect
-        x="8"
-        y="8"
-        width="104"
-        height="104"
-        rx="6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-      />
-      <circle cx="60" cy="60" r="26" fill="currentColor" />
-      <rect x="8" y="80" width="104" height="3" fill="currentColor" />
-    </svg>
-  );
-}
-
 const styles = `
 .cl-root{
-  --bone:#EFE8DA; --bone-lift:#F5F0E6;
-  --pine:#21402C; --pine-deep:#182F20;
-  --ink:#171512; --ox:#572B2B; --sand:#8E8570; --sand-ink:#5C5445;
-  --font-display:'Young Serif',serif;
-  --font-accent:'Instrument Serif',serif;
-  --font-body:'Archivo',sans-serif;
+  --bone:hsl(var(--background)); --bone-lift:hsl(var(--card));
+  --pine:hsl(var(--primary)); --pine-deep:hsl(var(--primary));
+  --ink:hsl(var(--foreground)); --ox:hsl(var(--destructive));
+  --sand:hsl(var(--muted-foreground)); --sand-ink:hsl(var(--muted-foreground));
+  --font-display:'Manrope',sans-serif;
+  --font-accent:'Inter',sans-serif;
+  --font-body:'Inter',sans-serif;
   background:var(--bone); color:var(--ink); font-family:var(--font-body); font-weight:500;
   min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden; position:relative;
 }
@@ -860,13 +834,13 @@ const styles = `
 .cl-bar{
   display:flex;justify-content:space-between;align-items:center;
   padding:26px clamp(22px,5vw,54px);
-  border-bottom:1px solid hsl(0 0% 9% / .14);
+  border-bottom:1px solid hsl(var(--border));
 }
 .cl-mini{width:26px;height:26px;color:var(--pine);flex:none}
 
 .cl-eyebrow{
   font-family:var(--font-body);font-weight:700;font-size:11px;
-  letter-spacing:.28em;text-transform:uppercase;color:var(--sand-ink);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--sand-ink);
 }
 .cl-eyebrow.cl-pine{color:var(--pine)}
 .cl-eyebrow a{color:inherit;text-decoration:none}
@@ -874,23 +848,23 @@ const styles = `
 
 .cl-main{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:48px clamp(22px,6vw,60px) 56px;
+  text-align:center;padding:0 clamp(20px,5vw,60px) 56px;
 }
 .cl-mark{width:clamp(72px,10vw,96px);color:var(--pine);margin-bottom:clamp(24px,4vh,36px)}
 
 .cl-wordmark{
-  font-family:var(--font-display);font-weight:400;
+  font-family:var(--font-display);font-weight:700;
   font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:.02em;
   color:var(--ink);margin:14px 0 0;max-width:14ch;
 }
 .cl-aside{
-  font-family:var(--font-accent);font-style:italic;
+  font-family:var(--font-accent);font-style:normal;
   font-size:clamp(20px,2.4vw,26px);color:var(--ox);
   margin-top:14px;
 }
 .cl-descriptor{
   font-family:var(--font-body);font-weight:700;font-size:11px;
-  letter-spacing:.28em;text-transform:uppercase;color:var(--sand-ink);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--sand-ink);
   margin-top:18px;
 }
 
@@ -898,13 +872,13 @@ const styles = `
 .cl-fields{display:flex;flex-direction:column;gap:12px}
 
 .cl-seg{
-  display:flex;border:1.5px solid var(--pine);border-radius:999px;
+  display:flex;border:1.5px solid var(--pine);border-radius:8px;
   overflow:hidden;margin-bottom:20px;background:var(--bone-lift);
 }
 .cl-seg button{
   flex:1;background:transparent;border:0;color:var(--pine);
   font-family:var(--font-body);font-weight:700;font-size:11px;
-  letter-spacing:.28em;text-transform:uppercase;
+  letter-spacing:.12em;text-transform:uppercase;
   padding:14px 0;cursor:pointer;transition:background .2s,color .2s;
 }
 .cl-seg button[aria-pressed="true"]{background:var(--pine);color:var(--bone)}
@@ -926,16 +900,16 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   position:absolute;left:50%;top:-60px;transform:translateX(-50%);
   z-index:20;background:var(--pine);color:var(--bone);
   font-family:var(--font-body);font-weight:700;font-size:11px;
-  letter-spacing:.24em;text-transform:uppercase;text-decoration:none;
+  letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
   padding:12px 20px;border-radius:0 0 999px 999px;transition:top .15s;
 }
 .cl-skip:focus{top:0}
 
 .cl-form input.cl-input{
   width:100%;background:var(--bone-lift);
-  border:1px solid hsl(0 0% 9% / .14);border-radius:999px;
-  color:var(--ink);font-family:var(--font-body);font-weight:500;font-size:15px;
-  padding:14px 20px;text-align:center;letter-spacing:.02em;
+  border:1px solid hsl(var(--border));border-radius:8px;
+  color:var(--ink);font-family:var(--font-body);font-weight:500;font-size:16px;
+  padding:14px 16px;text-align:left;letter-spacing:.02em;
   transition:border-color .2s;
 }
 .cl-form input.cl-input::placeholder{color:var(--sand-ink)}
@@ -944,18 +918,18 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .cl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cl-label{
   font-family:var(--font-body);font-weight:600;font-size:10px;
-  letter-spacing:.24em;text-transform:uppercase;color:var(--sand-ink);
-  text-align:center;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--sand-ink);
+  text-align:left;
 }
-.cl-form input.cl-input[data-invalid="true"]{border-color:var(--ox);background:hsl(0 40% 97%);border-width:2px}
+.cl-form input.cl-input[data-invalid="true"]{border-color:var(--ox);background:hsl(var(--destructive) / .08);border-width:2px}
 .cl-form input.cl-input[data-invalid="true"]:focus{border-color:var(--ox)}
 .cl-error{
-  margin:0;color:var(--ox);font-family:var(--font-accent);font-style:italic;
+  margin:0;color:var(--ox);font-family:var(--font-accent);font-style:normal;
   font-size:13.5px;line-height:1.35;text-align:center;
   display:flex;align-items:center;justify-content:center;gap:6px;
 }
 .cl-error-mark{
-  flex:none;width:16px;height:16px;border-radius:999px;
+  flex:none;width:16px;height:16px;border-radius:8px;
   border:1px solid var(--ox);font-family:var(--font-body);font-style:normal;
   font-size:11px;font-weight:700;line-height:14px;text-align:center;
 }
@@ -963,9 +937,9 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 
 .cl-cta{
   margin-top:22px;width:100%;background:var(--pine);color:var(--bone);
-  border:0;border-radius:999px;
+  border:0;border-radius:8px;
   font-family:var(--font-body);font-weight:700;font-size:12px;
-  letter-spacing:.28em;text-transform:uppercase;
+  letter-spacing:.12em;text-transform:uppercase;
   padding:16px 0;cursor:pointer;transition:background .2s,transform .1s;
 }
 .cl-cta:hover{background:var(--pine-deep)}
@@ -976,7 +950,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   font-family:var(--font-body);font-size:11.5px;color:var(--sand-ink);
   letter-spacing:.04em;margin-top:16px;min-height:14px;
 }
-.cl-hint[data-tone="ox"]{color:var(--ox);font-family:var(--font-accent);font-style:italic;font-size:14px}
+.cl-hint[data-tone="ox"]{color:var(--ox);font-family:var(--font-accent);font-style:normal;font-size:14px}
 .cl-privacy{
   margin:10px auto 0;max-width:380px;font-family:var(--font-body);font-size:11.5px;
   line-height:1.6;color:var(--sand-ink);letter-spacing:.02em;
@@ -989,12 +963,12 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .cl-confirm{
   font-family:var(--font-body);font-weight:500;font-size:13px;line-height:1.7;
   color:var(--pine-deep);margin:14px auto 0;max-width:42ch;
-  border:1px solid hsl(0 0% 9% / .14);border-radius:12px;padding:14px 16px;
+  border:1px solid hsl(var(--border));border-radius:12px;padding:14px 16px;
 }
 .cl-confirm strong{font-weight:700;word-break:break-word}
 .cl-rule{width:56px;height:1px;background:var(--pine);opacity:.8;margin:0 auto 22px}
 .cl-held h2{
-  font-family:var(--font-display);font-weight:400;
+  font-family:var(--font-display);font-weight:700;
   font-size:clamp(28px,4vw,38px);letter-spacing:.02em;color:var(--ink);
   margin:0;
 }
@@ -1002,7 +976,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   font-family:var(--font-display);font-size:clamp(56px,9vw,84px);
   color:var(--ink);line-height:1.05;margin:14px 0 6px;
 }
-.cl-sub{font-family:var(--font-accent);font-style:italic;color:var(--ox);font-size:18px;margin:6px 0 0}
+.cl-sub{font-family:var(--font-accent);font-style:normal;color:var(--ox);font-size:18px;margin:6px 0 0}
 .cl-sub-quiet{
   font-family:var(--font-body);font-style:normal;font-weight:500;
   color:var(--sand-ink);font-size:13.5px;letter-spacing:.04em;line-height:1.7;
@@ -1013,9 +987,9 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 
 .cl-ghost{
   display:inline-block;margin-top:26px;background:transparent;color:var(--pine);
-  border:1.5px solid var(--pine);border-radius:999px;
+  border:1.5px solid var(--pine);border-radius:8px;
   font-family:var(--font-body);font-weight:700;font-size:11px;
-  letter-spacing:.28em;text-transform:uppercase;
+  letter-spacing:.12em;text-transform:uppercase;
   padding:14px 26px;cursor:pointer;transition:background .2s,color .2s;
 }
 .cl-ghost:hover{background:var(--pine);color:var(--bone)}
@@ -1030,23 +1004,23 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .cl-how + .cl-how{margin-top:clamp(30px,4.5vh,48px)}
 .cl-how .cl-eyebrow{text-align:center}
 .cl-how-title{
-  font-family:var(--font-display);font-weight:400;
+  font-family:var(--font-display);font-weight:700;
   font-size:clamp(24px,3.4vw,34px);line-height:1.15;letter-spacing:.02em;
   color:var(--ink);text-align:center;margin:12px 0 0;max-width:20ch;
 }
 .cl-how-list{list-style:none;margin:26px 0 0;padding:0;width:100%;display:flex;flex-direction:column}
 .cl-how-item{
   display:flex;gap:16px;align-items:flex-start;
-  padding:18px 0;border-top:1px solid hsl(0 0% 9% / .14);
+  padding:18px 0;border-top:1px solid hsl(var(--border));
 }
-.cl-how-item:last-child{border-bottom:1px solid hsl(0 0% 9% / .14)}
+.cl-how-item:last-child{border-bottom:1px solid hsl(var(--border))}
 .cl-how-num{
   font-family:var(--font-display);font-size:15px;color:var(--pine);
   line-height:1;padding-top:3px;min-width:26px;letter-spacing:.06em;
 }
 .cl-how-item h3{
   font-family:var(--font-body);font-weight:700;font-size:11px;
-  letter-spacing:.28em;text-transform:uppercase;color:var(--pine);margin:0;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--pine);margin:0;
 }
 .cl-how-item p{
   font-family:var(--font-body);font-weight:500;font-size:14px;line-height:1.75;
@@ -1063,7 +1037,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .cl-preview-scroll:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
 .cl-preview-figure img{
   display:block;width:100%;height:auto;
-  border:1px solid hsl(0 0% 9% / .14);border-radius:14px;background:var(--bone-lift);
+  border:1px solid hsl(var(--border));border-radius:14px;background:var(--bone-lift);
 }
 .cl-preview-hint{display:none}
 .cl-preview-notes{
@@ -1072,7 +1046,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 }
 .cl-preview-notes li{
   display:flex;flex-direction:column;gap:6px;
-  border-top:1px solid hsl(0 0% 9% / .14);padding-top:10px;
+  border-top:1px solid hsl(var(--border));padding-top:10px;
 }
 .cl-preview-note-label{
   font-family:var(--font-body);font-weight:600;font-size:10.5px;
@@ -1100,17 +1074,17 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   display:grid;grid-template-columns:repeat(2,1fr);
   gap:18px 24px;
 }
-.cl-tools-grid li{border-top:1px solid hsl(0 0% 9% / .14);padding-top:12px}
+.cl-tools-grid li{border-top:1px solid hsl(var(--border));padding-top:12px}
 .cl-tools-grid h3{
   font-family:var(--font-body);font-weight:700;font-size:10px;
-  letter-spacing:.26em;text-transform:uppercase;color:var(--pine);margin:0;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--pine);margin:0;
 }
 .cl-tools-grid p{
   font-family:var(--font-body);font-weight:500;font-size:13px;line-height:1.7;
   color:var(--ink);opacity:.8;margin:6px 0 0;
 }
 .cl-tools-note{
-  font-family:var(--font-accent);font-style:italic;
+  font-family:var(--font-accent);font-style:normal;
   font-size:clamp(14px,1.8vw,16px);line-height:1.6;text-align:center;
   color:var(--ink);opacity:.72;margin:22px 0 0;max-width:44ch;
 }
@@ -1122,15 +1096,15 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .cl-quotes .cl-rule{margin-bottom:20px}
 .cl-quotes .cl-eyebrow{text-align:center}
 .cl-quotes-list{list-style:none;margin:24px 0 0;padding:0;width:100%;display:grid;gap:18px}
-.cl-quotes-list li{border-top:1px solid hsl(0 0% 9% / .14);padding-top:14px}
+.cl-quotes-list li{border-top:1px solid hsl(var(--border));padding-top:14px}
 .cl-quotes-list blockquote{margin:0}
 .cl-quotes-list blockquote p{
-  font-family:var(--font-accent);font-style:italic;
+  font-family:var(--font-accent);font-style:normal;
   font-size:clamp(15px,2vw,17px);line-height:1.6;color:var(--ink);margin:0;
 }
 .cl-quotes-list blockquote footer{
   font-family:var(--font-body);font-weight:700;font-size:10px;
-  letter-spacing:.26em;text-transform:uppercase;color:var(--pine);margin-top:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--pine);margin-top:10px;
 }
 .cl-quotes-note{
   font-family:var(--font-body);font-weight:500;font-size:12px;line-height:1.7;
@@ -1147,7 +1121,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px;text-align:left;
 }
 .cl-benefits-list h3{
-  font-family:var(--font-body);font-weight:700;font-size:11px;letter-spacing:.22em;
+  font-family:var(--font-body);font-weight:700;font-size:11px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--pine-deep);margin:0 0 6px;
 }
 .cl-benefits-list p{
@@ -1162,8 +1136,8 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .cl-faq .cl-rule{margin-bottom:20px}
 .cl-faq .cl-eyebrow{text-align:center}
 .cl-faq-list{width:100%;margin-top:24px}
-.cl-faq-list details{border-top:1px solid hsl(0 0% 9% / .14)}
-.cl-faq-list details:last-child{border-bottom:1px solid hsl(0 0% 9% / .14)}
+.cl-faq-list details{border-top:1px solid hsl(var(--border))}
+.cl-faq-list details:last-child{border-bottom:1px solid hsl(var(--border))}
 .cl-faq-list summary{
   list-style:none;cursor:pointer;padding:14px 28px 14px 0;position:relative;
   font-family:var(--font-body);font-weight:700;font-size:11px;
@@ -1188,7 +1162,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 }
 .cl-tail .cl-rule{margin-bottom:20px}
 .cl-tail-title{
-  font-family:var(--font-display);font-weight:400;font-size:clamp(22px,3vw,28px);
+  font-family:var(--font-display);font-weight:700;font-size:clamp(22px,3vw,28px);
   color:var(--pine-deep);margin:0;
 }
 .cl-tail-lead{
@@ -1205,17 +1179,17 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 }
 .cl-contact .cl-rule{margin-bottom:20px}
 .cl-contact-lead{
-  font-family:var(--font-accent);font-style:italic;font-size:clamp(18px,2.2vw,22px);
+  font-family:var(--font-accent);font-style:normal;font-size:clamp(18px,2.2vw,22px);
   color:var(--ox);margin:0;
 }
 .cl-contact-cta{margin-top:18px;text-decoration:none}
 .cl-social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 .cl-social-link{
   display:inline-flex;align-items:center;gap:8px;text-decoration:none;
-  border:1.5px solid var(--pine);border-radius:999px;color:var(--pine);
+  border:1.5px solid var(--pine);border-radius:8px;color:var(--pine);
   background:transparent;padding:11px 20px;
   font-family:var(--font-body);font-weight:700;font-size:11px;
-  letter-spacing:.28em;text-transform:uppercase;
+  letter-spacing:.12em;text-transform:uppercase;
   transition:background .2s,color .2s;
 }
 .cl-social-link svg{width:15px;height:15px;flex:none}
@@ -1229,7 +1203,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .cl-footer{
   display:flex;justify-content:space-between;align-items:center;
   padding:24px clamp(22px,5vw,54px);
-  border-top:1px solid hsl(0 0% 9% / .14);
+  border-top:1px solid hsl(var(--border));
 }
 .cl-footer-link{color:var(--sand-ink);text-decoration:none}
 .cl-footer-link:hover{color:var(--pine)}
@@ -1239,20 +1213,20 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .fl-cd-grid{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,1.6vw,16px)}
 .fl-cd-unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(46px,7vw,60px)}
 .fl-cd-num{
-  font-family:var(--font-display);font-weight:400;
+  font-family:var(--font-display);font-weight:700;
   font-size:clamp(28px,4.4vw,38px);color:var(--ink);line-height:1;
   letter-spacing:.02em;font-variant-numeric:tabular-nums;
 }
 .fl-cd-label{
   margin-top:6px;font-family:var(--font-body);font-weight:700;font-size:9.5px;
-  letter-spacing:.28em;color:var(--sand-ink);text-transform:uppercase;
+  letter-spacing:.12em;color:var(--sand-ink);text-transform:uppercase;
 }
 .fl-cd-sep{
   font-family:var(--font-display);font-size:clamp(22px,3.4vw,32px);
   color:var(--pine);opacity:.55;line-height:1;transform:translateY(2px);
 }
 .fl-cd-cap{
-  font-family:var(--font-accent);font-style:italic;font-size:14px;
+  font-family:var(--font-accent);font-style:normal;font-size:14px;
   color:var(--ox);letter-spacing:.02em;margin-top:2px;
 }
 .fl-live{
@@ -1301,7 +1275,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   .cl-preview-scroll{
     overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
     scroll-snap-type:x mandatory;
-    border:1px solid hsl(0 0% 9% / .14);background:var(--bone-lift);
+    border:1px solid hsl(var(--border));background:var(--bone-lift);
   }
   .cl-preview-scroll img{
     width:auto;height:auto;min-width:560px;max-width:none;
@@ -1359,7 +1333,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   .cl-aside{animation-delay:.45s}
   .cl-descriptor{animation-delay:.6s}
   .fl-countdown{animation-delay:.75s}
-  .cl-form,.cl-held{animation-delay:.9s}
+  .cl-form,.cl-held{animation-delay:0s;animation-duration:.25s}
   .cl-how{animation-delay:1.05s}
   .cl-preview{animation-delay:1.12s}
   .cl-tools{animation-delay:1.2s}
@@ -1370,5 +1344,31 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   .cl-contact{animation-delay:1.25s}
   @keyframes cl-rise{to{opacity:1;transform:translateY(0)}}
 }
+
+.cl-signup-intro{margin-top:76px;max-width:580px}
+.cl-signup-intro h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:12px 0;line-height:1.2;font-weight:700;text-transform:none}
+.cl-signup-intro>p:last-child{color:var(--sand-ink);font-size:14px;line-height:1.8}
+.cl-root h2,.cl-root h3{text-transform:none;letter-spacing:-.025em}
+.cl-main>.cl-form{padding:26px;border:1px solid hsl(var(--border));border-radius:12px;background:var(--bone-lift);margin-top:26px;width:min(500px,100%)}
+.cl-main>.cl-form .cl-input{background:var(--bone)}
+.cl-how,.cl-tools,.cl-benefits,.cl-faq{width:min(900px,100%);margin-top:76px}
+.cl-how-title{max-width:28ch;font-weight:700}
+.cl-how-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cl-how-item{border:0!important;padding:20px 0;gap:12px}
+.cl-how-item h3{font-size:14px;line-height:1.5;color:var(--ink)}
+.cl-how-item p{font-size:13px;line-height:1.8;color:var(--sand-ink);opacity:1}
+.cl-how-num{font-family:var(--font-body);font-size:11px;padding-top:5px}
+.cl-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cl-tools-grid h3,.cl-benefits-list h3{font-size:13px;line-height:1.5;letter-spacing:-.01em}
+.cl-tools-grid p,.cl-benefits-list p{color:var(--sand-ink);opacity:1}
+.cl-footer{width:100%;padding:32px clamp(20px,5vw,60px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;border-top:1px solid hsl(var(--border));background:var(--bone)}
+.cl-footer nav{display:flex;gap:22px;color:var(--sand-ink);font-size:12px;margin-left:auto}
+.cl-footer-tagline{font-size:12px;color:var(--sand-ink)}
+.cl-root .market-header .market-header-inner{padding-left:0;padding-right:0;width:calc(100% - clamp(40px,10vw,120px))}
+.cl-main .market-hero{text-align:left}
+.cl-root .market-hero h1,.cl-root .market-hero h2{font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:-.045em}
+.cl-preview-figure img{filter:grayscale(1)}
+@media(max-width:720px){.cl-how-list{grid-template-columns:1fr;gap:0}.cl-how-item{border-top:1px solid hsl(var(--border))!important}.cl-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-footer{justify-content:center}.cl-footer nav{margin-left:0}.cl-signup-intro{margin-top:56px}.cl-how,.cl-tools,.cl-benefits,.cl-faq{margin-top:56px}}
+@media(max-width:440px){.cl-main>.cl-form{padding:20px 16px}.cl-root .cl-main{padding-left:20px;padding-right:20px}.cl-footer-tagline{width:100%;text-align:center}.cl-label{text-align:left}.cl-form .cl-fields{gap:14px}}
 `;
 

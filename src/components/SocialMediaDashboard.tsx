@@ -40,18 +40,18 @@ const PLATFORM_CONFIG: Record<string, {
   spotify: {
     name: 'Spotify',
     icon: Music,
-    color: 'text-[#1DB954]',
-    bgColor: 'bg-[#1DB954]/10',
-    gradientFrom: 'from-[#1DB954]',
-    gradientTo: 'to-[#1ed760]',
+    color: 'text-muted-foreground',
+    bgColor: 'bg-muted/10',
+    gradientFrom: 'from-primary',
+    gradientTo: 'to-primary',
   },
   instagram: {
     name: 'Instagram',
     icon: Instagram,
-    color: 'text-[#E4405F]',
-    bgColor: 'bg-[#E4405F]/10',
-    gradientFrom: 'from-[#E4405F]',
-    gradientTo: 'to-[#F77737]',
+    color: 'text-muted-foreground',
+    bgColor: 'bg-muted/10',
+    gradientFrom: 'from-primary',
+    gradientTo: 'to-primary',
   },
   tiktok: {
     name: 'TikTok',
@@ -64,10 +64,10 @@ const PLATFORM_CONFIG: Record<string, {
   soundcloud: {
     name: 'SoundCloud',
     icon: Music,
-    color: 'text-[#FF5500]',
-    bgColor: 'bg-[#FF5500]/10',
-    gradientFrom: 'from-[#FF5500]',
-    gradientTo: 'to-[#FF7700]',
+    color: 'text-muted-foreground',
+    bgColor: 'bg-muted/10',
+    gradientFrom: 'from-primary',
+    gradientTo: 'to-primary',
   },
 };
 

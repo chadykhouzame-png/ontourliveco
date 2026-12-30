@@ -2,143 +2,117 @@
 @tailwind components;
 @tailwind utilities;
 
-/* On Tour Live — First Light
-   Dark luxury: noir field, ivory text, champagne gold used sparingly.
-   All colors MUST be HSL.
-*/
-
+/* On Tour Live — Continuum identity. All color tokens are HSL channels. */
 @layer base {
   :root {
-    /* Club palette (HSL) — heritage members'-club: bone, pine, ink, oxblood */
-    --bone: 40 33% 90%;
-    --bone-lift: 40 40% 94%;
-    --pine: 141 32% 19%;
-    --pine-deep: 141 34% 14%;
-    --ink: 36 15% 9%;
-    --ox: 0 34% 25%;
-    --sand: 42 12% 50%;
-
-    /* Legacy noir/champagne tokens kept for existing components */
-    --noir: 36 17% 5%;
-    --noir-lift: 30 17% 7%;
-    --ivory: 40 33% 90%;
-    --ivory-lift: 40 40% 94%;
-    --champagne: 38 49% 58%;
-    --champagne-light: 38 55% 70%;
-    --champagne-deep: 38 48% 30%;
-    --velvet: 0 34% 25%;
-    --smoke: 42 12% 50%;
-
-    /* Typography (theme-independent) */
-    --font-display: 'Young Serif', 'Italiana', serif;
-    --font-accent: 'Instrument Serif', 'Cormorant Garamond', serif;
-    --font-body: 'Archivo', 'Outfit', -apple-system, system-ui, sans-serif;
-    --tracking-display: 0.02em;
-    --tracking-label: 0.28em;
-
-    /* Pill radii */
-    --radius: 0.875rem;
-    --radius-pill: 999px;
-    --hairline: 1px solid hsl(var(--ink) / 0.14);
-
-    /* Status tokens — read on both light and dark surfaces */
-    --success: 150 38% 33%;
-    --success-foreground: 41 47% 96%;
-    --warning: 38 65% 48%;
-    --warning-foreground: 36 17% 8%;
-    --info: 200 50% 35%;
-    --info-foreground: 41 47% 96%;
-    --danger: 350 60% 45%;
-    --danger-foreground: 41 47% 96%;
-
-    /* ---------- Light theme (First Light · Dawn) ---------- */
-    --background: var(--ivory);
-    --foreground: var(--ink);
-
-    --card: var(--ivory-lift);
-    --card-foreground: var(--ink);
-
-    --popover: var(--ivory-lift);
-    --popover-foreground: var(--ink);
-
-    --primary: var(--champagne-deep);
-    --primary-foreground: var(--ivory);
-
-    --secondary: 41 25% 88%;
-    --secondary-foreground: var(--ink);
-
-    --muted: 41 20% 90%;
-    --muted-foreground: 30 8% 38%;
-
-    --accent: var(--champagne-deep);
-    --accent-foreground: var(--ivory);
-
-    --destructive: var(--velvet);
-    --destructive-foreground: var(--ivory);
-
-    --border: 45 15% 78%;
-    --input: 41 25% 92%;
-    --ring: var(--champagne-deep);
-
-    /* Role tints */
-    --artist: var(--champagne-deep);
-    --artist-foreground: var(--ivory);
-    --venue: var(--ink);
-    --venue-foreground: var(--ivory);
-
-    --sidebar-background: 41 30% 95%;
-    --sidebar-foreground: 30 8% 38%;
-    --sidebar-primary: var(--champagne-deep);
-    --sidebar-primary-foreground: var(--ivory);
-    --sidebar-accent: 41 25% 90%;
-    --sidebar-accent-foreground: var(--ink);
-    --sidebar-border: 45 15% 82%;
-    --sidebar-ring: var(--champagne-deep);
+    --brand-obsidian: 240.0 20.0% 3.92%;
+    --brand-white: 240.0 11.11% 96.47%;
+    --brand-platinum: 229.09 10.48% 79.41%;
+    --brand-violet: 246.38 100.0% 72.35%;
+    --brand-glacier: 195.48 100.0% 75.69%;
+    --brand-surface: 240.0 16.0% 9.8%;
+    --brand-border: 240.0 10.28% 20.98%;
+    --brand-light-border: 240.0 13.85% 87.25%;
+    --brand-light-muted: 240.0 7.34% 34.71%;
+    --brand-light-violet: 241.98 52.84% 55.1%;
+    --brand-gradient: linear-gradient(135deg, hsl(var(--brand-violet)), hsl(var(--brand-glacier)));
+    --font-display: 'Manrope', sans-serif;
+    --font-accent: 'Manrope', sans-serif;
+    --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+    --tracking-display: -0.04em;
+    --tracking-label: 0.14em;
+    --radius: 0.5rem;
+    --radius-pill: 0.5rem;
+    --background: var(--brand-white);
+    --foreground: var(--brand-obsidian);
+    --card: 0 0% 100%;
+    --card-foreground: var(--foreground);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--foreground);
+    --primary: var(--brand-light-violet);
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 15% 94%;
+    --secondary-foreground: var(--foreground);
+    --muted: 240 15% 94%;
+    --muted-foreground: var(--brand-light-muted);
+    --accent: 245 55% 94%;
+    --accent-foreground: var(--brand-light-violet);
+    --border: var(--brand-light-border);
+    --input: var(--brand-light-border);
+    --ring: var(--brand-light-violet);
+    --success: 161 67% 26%;
+    --success-foreground: 0 0% 100%;
+    --warning: 37 90% 30%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 3 75% 40%;
+    --danger-foreground: 0 0% 100%;
+    --destructive: var(--danger);
+    --destructive-foreground: var(--danger-foreground);
+    --info: 196 75% 30%;
+    --info-foreground: 0 0% 100%;
+    --artist: var(--primary);
+    --artist-foreground: var(--primary-foreground);
+    --venue: 196 74% 28%;
+    --venue-foreground: 0 0% 100%;
+    --sidebar-background: var(--card);
+    --sidebar-foreground: var(--muted-foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--secondary);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    /* Compatibility aliases keep existing surfaces theme-aware without page rewrites. */
+    --noir: var(--background);
+    --noir-lift: var(--card);
+    --ivory: var(--foreground);
+    --ivory-lift: var(--foreground);
+    --champagne: var(--primary);
+    --champagne-light: var(--primary);
+    --champagne-deep: var(--primary);
+    --velvet: var(--destructive);
+    --smoke: var(--muted-foreground);
+    --bone: var(--background);
+    --bone-lift: var(--card);
+    --pine: var(--primary);
+    --pine-deep: var(--primary);
+    --ink: var(--foreground);
+    --ox: var(--destructive);
+    --sand: var(--muted-foreground);
+    --hairline: 1px solid hsl(var(--border));
   }
-
   .dark {
-    /* ---------- Dark theme (First Light · Noir) ---------- */
-    --background: var(--noir);
-    --foreground: var(--ivory);
-
-    --card: var(--noir-lift);
-    --card-foreground: var(--ivory);
-
-    --popover: var(--noir-lift);
-    --popover-foreground: var(--ivory);
-
-    --primary: var(--champagne);
-    --primary-foreground: var(--noir);
-
-    --secondary: 30 12% 11%;
-    --secondary-foreground: var(--ivory);
-
-    --muted: 30 10% 12%;
-    --muted-foreground: var(--smoke);
-
-    --accent: var(--champagne);
-    --accent-foreground: var(--noir);
-
-    --destructive: var(--velvet);
-    --destructive-foreground: var(--ivory);
-
-    --border: 45 10% 37%;
-    --input: 45 10% 37%;
-    --ring: var(--champagne);
-
-    --artist: var(--champagne);
-    --artist-foreground: var(--noir);
-    --venue: var(--ivory);
-    --venue-foreground: var(--noir);
-
-    --sidebar-background: 30 17% 6%;
-    --sidebar-foreground: var(--smoke);
-    --sidebar-primary: var(--champagne);
-    --sidebar-primary-foreground: var(--noir);
-    --sidebar-accent: 30 12% 10%;
-    --sidebar-accent-foreground: var(--ivory);
-    --sidebar-border: 45 10% 37%;
-    --sidebar-ring: var(--champagne);
+    --background: var(--brand-obsidian);
+    --foreground: var(--brand-white);
+    --card: var(--brand-surface);
+    --card-foreground: var(--brand-white);
+    --popover: var(--brand-surface);
+    --popover-foreground: var(--brand-white);
+    --primary: var(--brand-violet);
+    --primary-foreground: var(--brand-obsidian);
+    --secondary: 240 18% 13%;
+    --secondary-foreground: var(--brand-white);
+    --muted: 240 18% 13%;
+    --muted-foreground: var(--brand-platinum);
+    --accent: 246 30% 20%;
+    --accent-foreground: var(--brand-white);
+    --border: var(--brand-border);
+    --input: var(--brand-border);
+    --ring: var(--brand-violet);
+    --success: 161 78% 58%;
+    --success-foreground: var(--brand-obsidian);
+    --warning: 38 100% 72%;
+    --warning-foreground: var(--brand-obsidian);
+    --danger: 3 100% 68%;
+    --danger-foreground: var(--brand-obsidian);
+    --destructive: var(--danger);
+    --destructive-foreground: var(--brand-obsidian);
+    --info: var(--brand-glacier);
+    --info-foreground: var(--brand-obsidian);
+    --artist: var(--primary);
+    --artist-foreground: var(--primary-foreground);
+    --venue: var(--brand-glacier);
+    --venue-foreground: var(--brand-obsidian);
   }
 }
 
@@ -160,8 +134,8 @@
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
     letter-spacing: var(--tracking-display);
-    text-transform: uppercase;
-    font-weight: 400;
+    text-transform: none;
+    font-weight: 700;
   }
 
   .eyebrow {
@@ -345,4 +319,83 @@
   .stagger-children > *:nth-child(4) { animation-delay: 150ms; }
   .stagger-children > *:nth-child(5) { animation-delay: 200ms; }
   .stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+}
+
+@layer components {
+  .market-header { border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--background) / .94); position: relative; z-index: 30; }
+  .market-header-inner { max-width: 1240px; margin: auto; padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .market-desktop-nav { display: flex; align-items: center; gap: 25px; font-size: 12px; color: hsl(var(--muted-foreground)); }
+  .market-desktop-nav a:hover { color: hsl(var(--foreground)); }
+  .market-header-actions { display: flex; align-items: center; gap: 18px; }
+  .market-header-actions > button:first-child { width: 34px; height: 34px; border: 0; }
+  .market-login { font-size: 12px; color: hsl(var(--foreground)); white-space: nowrap; }
+  .market-join { height: 38px; font-size: 11px; padding: 0 14px; }
+  .market-mobile-menu { display: none; }
+  .market-hero { width: 100%; max-width: 1160px; margin: 0 auto; padding: 66px 0 0; text-align: left; }
+  .market-intro { text-align: center; margin-bottom: 46px; }
+  .market-kicker { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: hsl(var(--muted-foreground)); font-weight: 500; }
+  .market-intro h1 { font-family: var(--font-display); font-size: clamp(42px, 5.2vw, 68px); font-weight: 700; letter-spacing: -.055em; line-height: 1.13; text-transform: none; margin: 18px 0; color: hsl(var(--foreground)); }
+  .market-intro h1 span { background: var(--brand-gradient); background-clip: text; -webkit-background-clip: text; color: transparent; }
+  :root:not(.dark) .market-intro h1 span { color: hsl(var(--primary)); background: none; }
+  .market-subtitle { color: hsl(var(--muted-foreground)); font-size: 16px; line-height: 1.6; }
+  .market-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .market-panel { border: 1px solid hsl(var(--border)); border-radius: 12px; overflow: hidden; background: hsl(var(--card)); }
+  .market-panel-photo { height: 260px; position: relative; overflow: hidden; background: hsl(var(--brand-obsidian)); }
+  .market-panel-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; transition: transform .6s ease; }
+  .market-panel:hover .market-panel-photo img { transform: scale(1.025); }
+  .market-photo-label { position: absolute; left: 24px; top: 22px; display: flex; align-items: center; gap: 7px; background: hsl(var(--brand-obsidian) / .7); color: hsl(var(--brand-white)); border: 1px solid hsl(var(--brand-white) / .2); border-radius: 5px; font-size: 10px; font-weight: 500; padding: 6px 9px; }
+  .market-panel-body { padding: 27px 28px 28px; }
+  .market-panel-body h2 { font-size: clamp(22px, 2.5vw, 28px); letter-spacing: -.04em; text-transform: none; line-height: 1.3; color: hsl(var(--foreground)); }
+  .market-panel-body p { font-size: 13px; line-height: 1.8; color: hsl(var(--muted-foreground)); max-width: 44ch; min-height: 47px; margin: 12px 0 23px; }
+  .market-role-button { height: 40px; font-size: 12px; gap: 20px; padding: 0 16px; background: hsl(var(--secondary)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); }
+  .market-role-button:hover { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary)); }
+  .market-footnote { display: flex; justify-content: space-between; gap: 16px; padding: 22px 1px 28px; color: hsl(var(--muted-foreground)); font-size: 10px; border-bottom: 1px solid hsl(var(--border)); }
+  .market-footnote span:first-child { display: flex; gap: 7px; align-items: center; }
+  .market-page-content { padding: 0 40px; }
+  .market-page-content > .market-hero { padding-top: 66px; }
+  .market-skip { position: absolute; top: -60px; left: 20px; z-index: 60; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); padding: 12px; border-radius: 8px; }
+  .market-skip:focus { top: 8px; }
+  :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+  @media (max-width: 1080px) {
+    .market-desktop-nav { gap: 16px; font-size: 11px; }
+    .market-header-inner { padding: 22px 28px; gap: 18px; }
+    .market-header-actions { gap: 12px; }
+    .market-join { font-size: 10px; }
+  }
+  @media (max-width: 900px) {
+    .market-desktop-nav, .market-join { display: none; }
+    .market-mobile-menu { display: inline-flex; }
+    .market-header-inner { padding: 18px 24px; }
+    .market-hero { padding-top: 48px; }
+    .market-panel-body { padding: 22px; }
+    .market-panel-photo { height: 230px; }
+  }
+  @media (max-width: 600px) {
+    .market-header-inner { padding: 16px 20px; gap: 12px; }
+    .market-header-actions { gap: 8px; }
+    .market-login { display: none; }
+    .market-intro { margin-bottom: 30px; }
+    .market-kicker { font-size: 8px; letter-spacing: .12em; }
+    .market-intro h1 { font-size: 43px; }
+    .market-subtitle { font-size: 13px; }
+    .market-panels { grid-template-columns: 1fr; gap: 20px; }
+    .market-panel-photo { height: 230px; }
+    .market-panel-body h2 { font-size: 25px; }
+    .market-panel-body p { font-size: 13px; min-height: 0; }
+    .market-role-button { width: 100%; justify-content: space-between; height: 44px; }
+    .market-footnote { flex-direction: column; align-items: center; gap: 10px; padding-bottom: 25px; }
+    .market-page-content { padding: 0 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .market-panel-photo img { transition: none; }
+    .market-panel:hover .market-panel-photo img { transform: none; }
+  }
+}
+
+/* Visibility overrides sit outside utility layers so button display utilities cannot
+   expose desktop-only controls or crowd the mobile navigation. */
+.market-mobile-menu { display: none !important; }
+@media(max-width:900px) {
+  .market-join, .market-desktop-nav { display: none !important; }
+  .market-mobile-menu { display: inline-flex !important; }
 }

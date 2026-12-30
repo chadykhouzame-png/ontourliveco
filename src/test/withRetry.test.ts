@@ -53,9 +53,9 @@ describe('withRetry', () => {
     const op = vi.fn().mockRejectedValue(networkError);
 
     const promise = withRetry(op, { maxRetries: 2, baseDelayMs: 100 });
+    const rejection = expect(promise).rejects.toThrow('Failed to fetch');
     await vi.runAllTimersAsync();
-
-    await expect(promise).rejects.toThrow('Failed to fetch');
+    await rejection;
     expect(op).toHaveBeenCalledTimes(3); // initial + 2 retries
   });
 
@@ -64,9 +64,9 @@ describe('withRetry', () => {
     const op = vi.fn().mockRejectedValue(networkError);
 
     const promise = withRetry(op, { maxRetries: 1, baseDelayMs: 50 });
+    const rejection = expect(promise).rejects.toThrow('Failed to fetch');
     await vi.runAllTimersAsync();
-
-    await expect(promise).rejects.toThrow('Failed to fetch');
+    await rejection;
     expect(op).toHaveBeenCalledTimes(2); // initial + 1 retry
   });
 
@@ -85,8 +85,9 @@ describe('withRetry', () => {
     });
 
     const promise = withRetry(op, { maxRetries: 2, baseDelayMs: 1000, backoffMultiplier: 2, maxDelayMs: 10000 });
+    const rejection = expect(promise).rejects.toThrow('Failed to fetch');
     await vi.runAllTimersAsync();
-    await promise.catch(() => {}); // swallow expected rejection
+    await rejection;
 
     expect(op).toHaveBeenCalledTimes(3);
 

@@ -18,10 +18,10 @@ const STORAGE_KEY = "otl.theme";
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function readStoredPreference(): ThemePreference {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return "dark";
   const stored = window.localStorage.getItem(STORAGE_KEY);
   if (stored === "light" || stored === "dark" || stored === "system") return stored;
-  return "system"; // No saved choice → follow OS
+  return "dark"; // New visitors start in dark mode; an explicit system choice still follows the OS.
 }
 
 function systemPrefersDark(): boolean {
@@ -37,8 +37,8 @@ function resolve(pref: ThemePreference): Theme {
 // Keep these in sync with the media-scoped <meta name="theme-color"> tags
 // in index.html so the browser chrome matches the resolved theme.
 const THEME_COLORS: Record<Theme, string> = {
-  dark: "#0F0D0A",
-  light: "#F5F0E4",
+  dark: "#08080C",
+  light: "#F5F5F7",
 };
 
 function applyThemeColorMeta(theme: Theme) {
