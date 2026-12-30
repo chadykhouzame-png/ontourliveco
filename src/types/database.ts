@@ -90,6 +90,7 @@ export interface BookingRequest {
   id: string;
   artist_id: string;
   venue_id: string;
+  requested_by_user_id: string;
   requested_date: string;
   requested_time?: string | null;
   end_time?: string | null;

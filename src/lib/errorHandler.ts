@@ -184,6 +184,22 @@ function handlePostgrestError(error: PostgrestError): SanitizedError {
       isRetryable: false,
     };
   }
+
+  if (message.includes('booking_requester_cannot_accept')) {
+    return {
+      userMessage: 'You sent this booking request. Only the other party can accept it.',
+      code: 'BOOKING_REQUESTER_CANNOT_ACCEPT',
+      isRetryable: false,
+    };
+  }
+
+  if (message.includes('booking_only_recipient_can_accept')) {
+    return {
+      userMessage: 'Only the artist or venue that received this booking request can accept it.',
+      code: 'BOOKING_ONLY_RECIPIENT_CAN_ACCEPT',
+      isRetryable: false,
+    };
+  }
   
   if (message.includes('duplicate key') || message.includes('already exists')) {
     return {

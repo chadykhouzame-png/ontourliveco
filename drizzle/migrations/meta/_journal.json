@@ -43,6 +43,13 @@
       "when": 1798633685642,
       "tag": "0005_calendar_blocks_no_signed_out_access",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798633908463,
+      "tag": "0006_only_booking_recipient_can_accept",
+      "breakpoints": true
     }
   ]
 }

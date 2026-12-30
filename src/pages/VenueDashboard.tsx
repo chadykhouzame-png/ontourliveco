@@ -36,6 +36,7 @@ import StripeReturnBanner from '@/components/StripeReturnBanner';
 import { BrandLockup } from '@/components/BrandLockup';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { BOOKING_WITH_ARTIST_SELECT } from '@/lib/artistColumns';
+import { canAcceptBookingRequest } from '@/lib/bookingAcceptance';
 const VenueDashboard = () => {
   const navigate = useNavigate();
   const { user, signOut, isLoading: authLoading } = useAuth();
@@ -411,7 +412,16 @@ const VenueDashboard = () => {
 
   const handleAcceptCounterOffer = async (booking: BookingRequest) => {
     if (!venue) return;
-    
+
+    if (!canAcceptBookingRequest(booking, user?.id)) {
+      toast({
+        variant: 'destructive',
+        title: 'Only the other party can accept',
+        description: 'You sent this booking request. Wait for the artist to respond.',
+      });
+      return;
+    }
+
     try {
       await executeWithRetry(async () => {
         const { error } = await supabase
@@ -467,6 +477,15 @@ const VenueDashboard = () => {
   const handleAcceptDeclineRequest = async (requestId: string, status: BookingStatus) => {
     const request = bookingRequests.find(r => r.id === requestId);
     if (!request || !venue) return;
+
+    if (status === 'accepted' && !canAcceptBookingRequest(request, user?.id)) {
+      toast({
+        variant: 'destructive',
+        title: 'Only the other party can accept',
+        description: 'You sent this booking request. Wait for the artist to respond.',
+      });
+      return;
+    }
 
     try {
       await executeWithRetry(async () => {
@@ -874,16 +893,23 @@ const VenueDashboard = () => {
                       {/* Actions for pending requests */}
                       {request.status === 'pending' && (
                         <div className="flex flex-wrap gap-2 mb-3">
+                          {!canAcceptBookingRequest(request, user?.id) && (
+                            <p className="w-full text-sm text-muted-foreground">
+                              You sent this request. Waiting for the artist to respond.
+                            </p>
+                          )}
                           {request.counter_offer ? (
                             // Venue responding to artist's counter-offer
                             <>
-                              <Button 
-                                size="sm"
-                                onClick={() => handleAcceptCounterOffer(request)}
-                              >
-                                <CheckCircle className="w-4 h-4 mr-1" />
-                                Accept A${request.counter_offer.toLocaleString()}
-                              </Button>
+                              {canAcceptBookingRequest(request, user?.id) && (
+                                <Button
+                                  size="sm"
+                                  onClick={() => handleAcceptCounterOffer(request)}
+                                >
+                                  <CheckCircle className="w-4 h-4 mr-1" />
+                                  Accept A${request.counter_offer.toLocaleString()}
+                                </Button>
+                              )}
                               <Button 
                                 size="sm"
                                 variant="outline"
@@ -904,12 +930,14 @@ const VenueDashboard = () => {
                           ) : (
                             // Venue accepting or declining initial offer/request
                             <>
-                              <Button 
-                                size="sm"
-                                onClick={() => handleAcceptDeclineRequest(request.id, 'accepted')}
-                              >
-                                Accept
-                              </Button>
+                              {canAcceptBookingRequest(request, user?.id) && (
+                                <Button
+                                  size="sm"
+                                  onClick={() => handleAcceptDeclineRequest(request.id, 'accepted')}
+                                >
+                                  Accept
+                                </Button>
+                              )}
                               <Button 
                                 size="sm"
                                 variant="outline"
@@ -1203,14 +1231,20 @@ const VenueDashboard = () => {
         currentUserType="venue"
         actions={detailCurrent?.status === 'pending' ? (
           <>
-            {detailCurrent.counter_offer ? (
-              <Button size="sm" onClick={() => { setDetailBooking(null); handleAcceptCounterOffer(detailCurrent); }}>
-                Accept A${detailCurrent.counter_offer.toLocaleString()}
-              </Button>
+            {canAcceptBookingRequest(detailCurrent, user?.id) ? (
+              detailCurrent.counter_offer ? (
+                <Button size="sm" onClick={() => { setDetailBooking(null); handleAcceptCounterOffer(detailCurrent); }}>
+                  Accept A${detailCurrent.counter_offer.toLocaleString()}
+                </Button>
+              ) : (
+                <Button size="sm" onClick={() => { setDetailBooking(null); handleAcceptDeclineRequest(detailCurrent.id, 'accepted'); }}>
+                  Accept
+                </Button>
+              )
             ) : (
-              <Button size="sm" onClick={() => { setDetailBooking(null); handleAcceptDeclineRequest(detailCurrent.id, 'accepted'); }}>
-                Accept
-              </Button>
+              <span className="self-center text-sm text-muted-foreground">
+                Waiting for the artist to respond.
+              </span>
             )}
             <Button size="sm" variant="outline" onClick={() => { setDetailBooking(null); handleOpenUpdateOffer(detailCurrent); }}>
               {detailCurrent.counter_offer ? 'Update Offer' : 'Counter Offer'}

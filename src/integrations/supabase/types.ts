@@ -234,6 +234,7 @@ export type Database = {
           payment_intent_id: string | null
           payment_status: string | null
           platform_fee: number | null
+          requested_by_user_id: string
           requested_date: string
           requested_time: string | null
           status: Database["public"]["Enums"]["booking_status"] | null
@@ -255,6 +256,7 @@ export type Database = {
           payment_intent_id?: string | null
           payment_status?: string | null
           platform_fee?: number | null
+          requested_by_user_id?: string
           requested_date: string
           requested_time?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
@@ -275,6 +277,7 @@ export type Database = {
           payment_intent_id?: string | null
           payment_status?: string | null
           platform_fee?: number | null
+          requested_by_user_id?: string
           requested_date?: string
           requested_time?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null

@@ -38,6 +38,7 @@ import StripeReturnBanner from '@/components/StripeReturnBanner';
 import { BrandLockup } from '@/components/BrandLockup';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
+import { canAcceptBookingRequest } from '@/lib/bookingAcceptance';
 
 const ArtistDashboard = () => {
   const navigate = useNavigate();
@@ -264,6 +265,15 @@ const ArtistDashboard = () => {
   const handleUpdateRequestStatus = async (requestId: string, status: BookingStatus) => {
     const request = bookingRequests.find(r => r.id === requestId);
     if (!request) return;
+
+    if (status === 'accepted' && !canAcceptBookingRequest(request, user?.id)) {
+      toast({
+        variant: 'destructive',
+        title: 'Only the other party can accept',
+        description: 'You sent this booking request. Wait for the venue to respond.',
+      });
+      return;
+    }
 
     try {
       await executeWithRetry(async () => {
@@ -814,12 +824,18 @@ const ArtistDashboard = () => {
                       </div>
                       {request.status === 'pending' && (
                         <div className="flex flex-wrap gap-2">
-                          <Button 
-                            size="sm"
-                            onClick={() => handleUpdateRequestStatus(request.id, 'accepted')}
-                          >
-                            Accept
-                          </Button>
+                          {canAcceptBookingRequest(request, user?.id) ? (
+                            <Button
+                              size="sm"
+                              onClick={() => handleUpdateRequestStatus(request.id, 'accepted')}
+                            >
+                              Accept
+                            </Button>
+                          ) : (
+                            <p className="w-full text-sm text-muted-foreground">
+                              You sent this request. Waiting for the venue to respond.
+                            </p>
+                          )}
                           <Button 
                             size="sm"
                             variant="outline"
@@ -1091,9 +1107,15 @@ const ArtistDashboard = () => {
         currentUserType="artist"
         actions={detailCurrent?.status === 'pending' ? (
           <>
-            <Button size="sm" onClick={() => { setDetailBooking(null); handleUpdateRequestStatus(detailCurrent.id, 'accepted'); }}>
-              Accept
-            </Button>
+            {canAcceptBookingRequest(detailCurrent, user?.id) ? (
+              <Button size="sm" onClick={() => { setDetailBooking(null); handleUpdateRequestStatus(detailCurrent.id, 'accepted'); }}>
+                Accept
+              </Button>
+            ) : (
+              <span className="self-center text-sm text-muted-foreground">
+                Waiting for the venue to respond.
+              </span>
+            )}
             <Button size="sm" variant="outline" onClick={() => { setDetailBooking(null); handleOpenCounterOffer(detailCurrent); }}>
               Counter Offer
             </Button>
