@@ -228,6 +228,7 @@ export type Database = {
           created_at: string
           end_time: string | null
           id: string
+          last_offer_by_user_id: string
           message: string | null
           offer_amount: number | null
           payment_amount: number | null
@@ -250,6 +251,7 @@ export type Database = {
           created_at?: string
           end_time?: string | null
           id?: string
+          last_offer_by_user_id?: string
           message?: string | null
           offer_amount?: number | null
           payment_amount?: number | null
@@ -271,6 +273,7 @@ export type Database = {
           created_at?: string
           end_time?: string | null
           id?: string
+          last_offer_by_user_id?: string
           message?: string | null
           offer_amount?: number | null
           payment_amount?: number | null

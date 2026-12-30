@@ -417,7 +417,7 @@ const VenueDashboard = () => {
       toast({
         variant: 'destructive',
         title: 'Only the other party can accept',
-        description: 'You sent this booking request. Wait for the artist to respond.',
+        description: 'You made the latest offer. Wait for the artist to respond.',
       });
       return;
     }
@@ -482,7 +482,7 @@ const VenueDashboard = () => {
       toast({
         variant: 'destructive',
         title: 'Only the other party can accept',
-        description: 'You sent this booking request. Wait for the artist to respond.',
+        description: 'You made the latest offer. Wait for the artist to respond.',
       });
       return;
     }
@@ -586,7 +586,7 @@ const VenueDashboard = () => {
       
       setBookingRequests(prev => prev.map(req => 
         req.id === selectedBooking.id 
-          ? { ...req, offer_amount: parseInt(newOfferAmount), counter_offer: undefined } 
+          ? { ...req, offer_amount: parseInt(newOfferAmount), counter_offer: undefined, last_offer_by_user_id: user?.id ?? req.last_offer_by_user_id } 
           : req
       ));
       
@@ -895,7 +895,7 @@ const VenueDashboard = () => {
                         <div className="flex flex-wrap gap-2 mb-3">
                           {!canAcceptBookingRequest(request, user?.id) && (
                             <p className="w-full text-sm text-muted-foreground">
-                              You sent this request. Waiting for the artist to respond.
+                              You made the latest offer. Waiting for the artist to respond.
                             </p>
                           )}
                           {request.counter_offer ? (

@@ -50,6 +50,20 @@
       "when": 1798633908463,
       "tag": "0006_only_booking_recipient_can_accept",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798669653475,
+      "tag": "0007_latest_offer_recipient_can_accept",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798669722069,
+      "tag": "0008_latest_offer_default",
+      "breakpoints": true
     }
   ]
 }

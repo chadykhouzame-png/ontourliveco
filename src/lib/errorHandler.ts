@@ -185,6 +185,14 @@ function handlePostgrestError(error: PostgrestError): SanitizedError {
     };
   }
 
+  if (message.includes('booking_offerer_cannot_accept')) {
+    return {
+      userMessage: 'You made the latest offer. Only the other party can accept it.',
+      code: 'BOOKING_OFFERER_CANNOT_ACCEPT',
+      isRetryable: false,
+    };
+  }
+
   if (message.includes('booking_requester_cannot_accept')) {
     return {
       userMessage: 'You sent this booking request. Only the other party can accept it.',
