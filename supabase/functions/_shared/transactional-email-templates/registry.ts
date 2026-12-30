@@ -12,6 +12,7 @@ export interface TemplateEntry {
 import { template as waitlistArtistConfirmation } from './waitlist-artist-confirmation.tsx'
 import { template as waitlistVenueConfirmation } from './waitlist-venue-confirmation.tsx'
 import { template as welcome } from './welcome.tsx'
+import { template as bookingAccepted } from './booking-accepted.tsx'
 
 /**
  * Template registry — maps template names to their React Email components.
@@ -21,4 +22,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'waitlist-artist-confirmation': waitlistArtistConfirmation,
   'waitlist-venue-confirmation': waitlistVenueConfirmation,
   'welcome': welcome,
+  'booking-accepted': bookingAccepted,
 }

@@ -7,3 +7,4 @@
 - [ ] Publish the refinements to the live site (waiting on the user's go-ahead).
 - [x] Set booking checkout, payment labels, notifications and examples to AUD/A$; deployed the payment and notification functions and verified representative desktop/mobile labels.
 - [x] Calendars: monthly calendar on artist and venue dashboards, start/end times on bookings, overlap prevention in the database, booked times on artist profiles; verified with temporary bookings that were removed.
+- [x] Send branded booking-accepted emails to both artist and venue with date, time and calendar links; preserve acceptance logic and email opt-outs.

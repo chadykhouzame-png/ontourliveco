@@ -2,11 +2,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+import { sendTemplateEmail } from "../_shared/transactional-email-templates/send-email.ts";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 // On Tour Live brand colors (from index.css design system)
 const brand = {
@@ -414,8 +411,15 @@ serve(async (req: Request) => {
         id,
         artist_id,
         venue_id,
-        artists!inner(user_id, artist_name),
-        venues!inner(user_id, venue_name)
+        status,
+        requested_date,
+        requested_time,
+        end_time,
+        offer_amount,
+        counter_offer,
+        updated_at,
+        artists!inner(user_id, artist_name, first_name),
+        venues!inner(user_id, venue_name, first_name)
       `)
       .eq('id', booking_request_id)
       .single();
@@ -432,6 +436,8 @@ serve(async (req: Request) => {
     const venueUserId = (booking.venues as any)?.user_id;
     const artistName = (booking.artists as any)?.artist_name;
     const venueName = (booking.venues as any)?.venue_name;
+    const artistFirstName = (booking.artists as any)?.first_name;
+    const venueFirstName = (booking.venues as any)?.first_name;
     
     if (userId !== artistUserId && userId !== venueUserId) {
       console.error('Authorization failed - user not part of booking');
@@ -441,11 +447,20 @@ serve(async (req: Request) => {
       );
     }
 
-    const formattedDate = new Date(requested_date).toLocaleDateString('en-US', {
+    if (type === 'accepted' && booking.status !== 'accepted') {
+      return new Response(
+        JSON.stringify({ error: 'Booking must be accepted before sending confirmation emails' }),
+        { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const effectiveRequestedDate = type === 'accepted' ? booking.requested_date : requested_date;
+    const formattedDate = new Date(`${effectiveRequestedDate}T00:00:00Z`).toLocaleDateString('en-AU', {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+      timeZone: 'UTC',
     });
 
     // --- HANDLE COMPLETED TYPE (sends to both parties) ---
@@ -588,6 +603,93 @@ serve(async (req: Request) => {
 
     if (notificationError) {
       console.error('Error creating notification:', notificationError);
+    }
+
+    // Accepted bookings appear on both calendars. Send each party their own
+    // confirmation, using the stored booking rather than browser-supplied details.
+    if (type === 'accepted') {
+      const { data: acceptanceProfiles, error: acceptanceProfilesError } = await supabase
+        .from('profiles')
+        .select('user_id, email, email_notifications_enabled')
+        .in('user_id', [artistUserId, venueUserId]);
+
+      if (acceptanceProfilesError) {
+        console.error('Error fetching acceptance email recipients:', acceptanceProfilesError);
+      }
+
+      const formatTime = (value: string) => {
+        const [hours, minutes] = value.split(':').map(Number);
+        if (!Number.isFinite(hours) || !Number.isFinite(minutes)) return value;
+        const suffix = hours >= 12 ? 'pm' : 'am';
+        const hour = hours % 12 || 12;
+        return `${hour}:${String(minutes).padStart(2, '0')} ${suffix}`;
+      };
+      const timeRange = booking.requested_time
+        ? `${formatTime(booking.requested_time)}${booking.end_time ? ` – ${formatTime(booking.end_time)}` : ''}`
+        : 'All day';
+      const agreedAmount = booking.counter_offer ?? booking.offer_amount ?? offer_amount ?? null;
+      const appBaseUrl = (Deno.env.get('APP_URL') || 'https://app.ontourlive.co').replace(/\/$/, '');
+      const emailResults: Record<'artist' | 'venue', { email_sent: boolean; reason?: string }> = {
+        artist: { email_sent: false },
+        venue: { email_sent: false },
+      };
+      const recipients = [
+        {
+          role: 'artist' as const,
+          profile: acceptanceProfiles?.find((item) => item.user_id === artistUserId),
+          recipientName: artistFirstName || artistName,
+          dashboardUrl: `${appBaseUrl}/artist/dashboard`,
+        },
+        {
+          role: 'venue' as const,
+          profile: acceptanceProfiles?.find((item) => item.user_id === venueUserId),
+          recipientName: venueFirstName || venueName,
+          dashboardUrl: `${appBaseUrl}/venue/dashboard`,
+        },
+      ];
+
+      for (const recipient of recipients) {
+        if (!recipient.profile) {
+          emailResults[recipient.role].reason = 'Recipient profile not found';
+          continue;
+        }
+        if (recipient.profile.email_notifications_enabled === false) {
+          emailResults[recipient.role].reason = 'User opted out of email notifications';
+          continue;
+        }
+
+        try {
+          const result = await sendTemplateEmail('booking-accepted', recipient.profile.email, {
+            templateData: {
+              recipientRole: recipient.role,
+              recipientName: recipient.recipientName,
+              artistName,
+              venueName,
+              formattedDate,
+              timeRange,
+              fullDay: !booking.requested_time,
+              agreedAmount,
+              dashboardUrl: recipient.dashboardUrl,
+            },
+            idempotencyKey: `booking-accepted-${booking_request_id}-${recipient.role}-${booking.updated_at}`,
+          });
+          emailResults[recipient.role].email_sent = result.sent;
+          if (!result.sent) emailResults[recipient.role].reason = result.reason;
+        } catch (emailError) {
+          console.error(`Failed to send ${recipient.role} booking acceptance email:`, emailError);
+          emailResults[recipient.role].reason = 'Email delivery failed';
+        }
+      }
+
+      return new Response(
+        JSON.stringify({
+          success: true,
+          email_sent: emailResults.artist.email_sent || emailResults.venue.email_sent,
+          notification_created: !notificationError,
+          results: emailResults,
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     if (emailOptedOut) {
