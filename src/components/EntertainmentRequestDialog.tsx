@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -64,6 +64,8 @@ interface EntertainmentRequestDialogProps {
   venueName: string;
   venueGenres?: Genre[];
   onRequestCreated?: () => void;
+  /** Date to start the form on, e.g. the day picked on the calendar. */
+  defaultDate?: Date | null;
 }
 
 export default function EntertainmentRequestDialog({
@@ -73,6 +75,7 @@ export default function EntertainmentRequestDialog({
   venueName,
   venueGenres = [],
   onRequestCreated,
+  defaultDate,
 }: EntertainmentRequestDialogProps) {
   const { toast } = useToast();
   const { showError } = useErrorHandler();
@@ -88,6 +91,10 @@ export default function EntertainmentRequestDialog({
       preferred_genres: venueGenres,
     },
   });
+
+  useEffect(() => {
+    if (open && defaultDate) form.setValue('requested_date', defaultDate);
+  }, [open, defaultDate, form]);
 
   const selectedGenres = form.watch('preferred_genres') || [];
 

@@ -1,6 +1,7 @@
 import BookingTimeFields, { getSlotProblem } from '@/components/BookingTimeFields';
 import { useBusySlots } from '@/hooks/useBusySlots';
-import { useState, useEffect } from 'react';
+import { useUnavailableTimes } from '@/hooks/useCalendarBlocks';
+import { useState, useEffect, useMemo } from 'react';
 import { BrandLockup } from '@/components/BrandLockup';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -43,7 +44,13 @@ const VenueProfile = () => {
   const [bookingDate, setBookingDate] = useState<Date | undefined>();
   const [bookingTime, setBookingTime] = useState('');
   const [bookingEndTime, setBookingEndTime] = useState('');
-  const { data: busySlots = [] } = useBusySlots('artist', artistProfile?.id);
+  const { data: bookedSlots = [] } = useBusySlots('artist', artistProfile?.id);
+  const { data: ownUnavailable = [] } = useUnavailableTimes('artist', artistProfile?.id);
+  const { data: venueUnavailable = [] } = useUnavailableTimes('venue', venue?.id, 'This venue');
+  const busySlots = useMemo(
+    () => [...bookedSlots, ...ownUnavailable, ...venueUnavailable],
+    [bookedSlots, ownUnavailable, venueUnavailable],
+  );
   const slotProblem = getSlotProblem(bookingDate, bookingTime, bookingEndTime, busySlots, 'You');
   const [bookingMessage, setBookingMessage] = useState('');
   const [offerAmount, setOfferAmount] = useState('');

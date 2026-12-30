@@ -299,6 +299,55 @@ export type Database = {
           },
         ]
       }
+      calendar_blocks: {
+        Row: {
+          artist_id: string | null
+          block_date: string
+          created_at: string
+          end_time: string | null
+          id: string
+          note: string | null
+          start_time: string | null
+          venue_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          artist_id?: string | null
+          block_date: string
+          created_at?: string
+          end_time?: string | null
+          id?: string
+          note?: string | null
+          start_time?: string | null
+          venue_id?: string | null
+        }
+        Update: {
+          artist_id?: string | null
+          block_date?: string
+          created_at?: string
+          end_time?: string | null
+          id?: string
+          note?: string | null
+          start_time?: string | null
+          venue_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "calendar_blocks_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "calendar_blocks_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           artist_id: string
@@ -1603,6 +1652,19 @@ export type Database = {
       get_my_artist_mobile: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      get_unavailable_times: {
+        Args: {
+          p_from: string
+          p_profile_id: string
+          p_profile_type: string
+          p_to: string
+        }
+        Returns: {
+          busy_date: string
+          end_time: string
+          start_time: string
+        }[]
       }
       get_user_role: {
         Args: { _user_id: string }

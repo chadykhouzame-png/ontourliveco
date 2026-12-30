@@ -1,4 +1,6 @@
 import { formatSlot } from '@/lib/bookingSlots';
+import { buildBookingIcs, downloadIcs } from '@/lib/calendarExport';
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -6,13 +8,15 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { NegotiationHistory } from '@/components/NegotiationHistory';
 import { BOOKING_STATUS_LABELS, type BookingRequest, type BookingStatus } from '@/types/database';
 import { format } from 'date-fns';
-import { Calendar, DollarSign, MapPin, Users, Clock, FileText, MessageSquare, CheckCircle } from 'lucide-react';
+import { CalendarPlus, Calendar, DollarSign, MapPin, Users, Clock, FileText, MessageSquare, CheckCircle } from 'lucide-react';
 
 interface BookingDetailModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   booking: BookingRequest | null;
   currentUserType: 'artist' | 'venue';
+  /** Buttons for what the viewer can do next (accept, decline, cancel…). */
+  actions?: React.ReactNode;
 }
 
 function statusVariant(status: BookingStatus) {
@@ -31,6 +35,7 @@ export default function BookingDetailModal({
   onOpenChange,
   booking,
   currentUserType,
+  actions,
 }: BookingDetailModalProps) {
   if (!booking) return null;
 
@@ -44,6 +49,22 @@ export default function BookingDetailModal({
 
   const agreedAmount = booking.counter_offer || booking.offer_amount;
   const isNegotiating = booking.status === 'pending' && !!booking.counter_offer;
+
+  const handleAddToCalendar = () => {
+    const location = [venueName, booking.venue?.city].filter(Boolean).join(', ');
+    downloadIcs(
+      `on-tour-${booking.requested_date}.ics`,
+      buildBookingIcs({
+        id: booking.id,
+        date: booking.requested_date,
+        start: booking.requested_time,
+        end: booking.end_time,
+        title: `${artistName} at ${venueName}`,
+        location,
+        description: 'Confirmed booking on On Tour Live — https://ontourlive.co',
+      }),
+    );
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -215,6 +236,17 @@ export default function BookingDetailModal({
             </div>
           </div>
         </ScrollArea>
+        {(actions || booking.status === 'accepted') && (
+          <div className="flex flex-wrap gap-2 pt-3 border-t border-border/50" data-testid="booking-detail-actions">
+            {actions}
+            {booking.status === 'accepted' && (
+              <Button size="sm" variant="outline" onClick={handleAddToCalendar}>
+                <CalendarPlus className="w-4 h-4 mr-1" aria-hidden="true" />
+                Add to my calendar app
+              </Button>
+            )}
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

@@ -55,6 +55,7 @@ const VenueDashboard = () => {
   
   // Entertainment request dialog state
   const [entertainmentDialogOpen, setEntertainmentDialogOpen] = useState(false);
+  const [entertainmentDefaultDate, setEntertainmentDefaultDate] = useState<Date | null>(null);
   
   // Update offer dialog state
   const [updateOfferDialogOpen, setUpdateOfferDialogOpen] = useState(false);
@@ -385,6 +386,23 @@ const VenueDashboard = () => {
     setEntertainmentRequests((entRequests || []) as EntertainmentRequest[]);
   };
 
+  const handleUpdateOpenSlot = async (slotId: string, status: 'filled' | 'cancelled') => {
+    try {
+      const { error } = await supabase
+        .from('entertainment_requests')
+        .update({ status })
+        .eq('id', slotId);
+      if (error) throw error;
+      setEntertainmentRequests(prev => prev.map(r => r.id === slotId ? { ...r, status } : r));
+      toast({
+        title: status === 'filled' ? 'Slot marked as filled' : 'Open slot withdrawn',
+        description: 'Artists will no longer see it as open.',
+      });
+    } catch (error) {
+      showErrorWithTitle(error, "Error updating open slot", 'update-open-slot');
+    }
+  };
+
   const handleOpenUpdateOffer = (booking: BookingRequest) => {
     setSelectedBooking(booking);
     setNewOfferAmount(booking.counter_offer?.toString() || '');
@@ -569,6 +587,14 @@ const VenueDashboard = () => {
   };
 
   // Computed values - must be before any early returns for hook consistency
+  // Always show the latest version of the booking opened from the calendar.
+  const detailCurrent = detailBooking
+    ? (() => {
+        const latest = bookingRequests.find(r => r.id === detailBooking.id) ?? detailBooking;
+        // Venue-side bookings arrive without the venue's own details.
+        return { ...latest, venue: latest.venue ?? venue ?? undefined };
+      })()
+    : null;
   const pendingRequests = bookingRequests.filter(r => r.status === 'pending');
   const acceptedRequests = bookingRequests.filter(r => r.status === 'accepted');
   const completedRequests = bookingRequests.filter(r => r.status === 'completed');
@@ -604,9 +630,9 @@ const VenueDashboard = () => {
     <div className="min-h-screen bg-background">
       {/* Header - Frosted Glass */}
       <header className="sticky top-0 z-50 border-b border-border/50 bg-card/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-2">
           <BrandLockup size="md" lazy={false} />
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-4">
             <ThemeToggle />
             <span className="text-sm text-muted-foreground hidden sm:block">
               {venue?.venue_name}
@@ -618,7 +644,7 @@ const VenueDashboard = () => {
                 className="haptic text-primary" 
                 onClick={() => navigate('/admin')}
               >
-                <Shield className="w-4 h-4 mr-2" />
+                <Shield className="w-4 h-4 sm:mr-2" />
                 <span className="hidden sm:inline">Admin</span>
               </Button>
             )}
@@ -682,6 +708,9 @@ const VenueDashboard = () => {
           bookings={bookingRequests}
           openSlots={entertainmentRequests}
           onOpenBooking={setDetailBooking}
+          ownerId={venue?.id}
+          onPostOpenSlot={(date) => { setEntertainmentDefaultDate(date); setEntertainmentDialogOpen(true); }}
+          onUpdateOpenSlot={handleUpdateOpenSlot}
         />
 
         <div className="grid lg:grid-cols-2 gap-6">
@@ -1038,6 +1067,7 @@ const VenueDashboard = () => {
           venueName={venue.venue_name}
           venueGenres={venue.music_preferences}
           onRequestCreated={handleEntertainmentRequestCreated}
+          defaultDate={entertainmentDefaultDate}
         />
       )}
 
@@ -1169,8 +1199,38 @@ const VenueDashboard = () => {
       <BookingDetailModal
         open={!!detailBooking}
         onOpenChange={(open) => !open && setDetailBooking(null)}
-        booking={detailBooking}
+        booking={detailCurrent}
         currentUserType="venue"
+        actions={detailCurrent?.status === 'pending' ? (
+          <>
+            {detailCurrent.counter_offer ? (
+              <Button size="sm" onClick={() => { setDetailBooking(null); handleAcceptCounterOffer(detailCurrent); }}>
+                Accept A${detailCurrent.counter_offer.toLocaleString()}
+              </Button>
+            ) : (
+              <Button size="sm" onClick={() => { setDetailBooking(null); handleAcceptDeclineRequest(detailCurrent.id, 'accepted'); }}>
+                Accept
+              </Button>
+            )}
+            <Button size="sm" variant="outline" onClick={() => { setDetailBooking(null); handleOpenUpdateOffer(detailCurrent); }}>
+              {detailCurrent.counter_offer ? 'Update Offer' : 'Counter Offer'}
+            </Button>
+            <Button size="sm" variant="ghost" className="text-muted-foreground" onClick={() => { setDetailBooking(null); handleAcceptDeclineRequest(detailCurrent.id, 'declined'); }}>
+              Decline
+            </Button>
+          </>
+        ) : detailCurrent?.status === 'accepted' ? (
+          <>
+            {new Date(detailCurrent.requested_date) < new Date() && (
+              <Button size="sm" variant="outline" onClick={() => { setDetailBooking(null); handleOpenCompleteDialog(detailCurrent.id); }}>
+                Mark as Completed
+              </Button>
+            )}
+            <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => { setDetailBooking(null); handleOpenCancelDialog(detailCurrent.id); }}>
+              Cancel Booking
+            </Button>
+          </>
+        ) : undefined}
       />
     </div>
   );

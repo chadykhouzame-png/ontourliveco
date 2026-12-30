@@ -108,6 +108,17 @@ export interface BookingRequest {
   venue?: Venue;
 }
 
+export interface CalendarBlock {
+  id: string;
+  artist_id: string | null;
+  venue_id: string | null;
+  block_date: string;
+  start_time: string | null;
+  end_time: string | null;
+  note: string | null;
+  created_at: string;
+}
+
 export interface EntertainmentRequest {
   id: string;
   venue_id: string;

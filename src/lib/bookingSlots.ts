@@ -15,6 +15,10 @@ export interface BusySlot {
   busy_date: string;
   start_time: string | null;
   end_time: string | null;
+  /** A confirmed booking (default) or time the owner marked as unavailable. */
+  kind?: 'booking' | 'unavailable';
+  /** Who the time belongs to when it differs from the list's owner, e.g. "This venue". */
+  owner?: string;
 }
 
 export interface MinuteRange {
@@ -142,4 +146,18 @@ export function sortBySlot<T extends Pick<BookingRequest, 'requested_time'>>(ite
   return [...items].sort(
     (a, b) => (parseTimeToMinutes(a.requested_time) ?? -1) - (parseTimeToMinutes(b.requested_time) ?? -1),
   );
+}
+
+/**
+ * Why a request awaiting a reply cannot be confirmed as it stands:
+ * it overlaps a confirmed booking, or time marked as unavailable.
+ */
+export function pendingClash(
+  booking: Pick<BookingRequest, 'requested_date' | 'requested_time' | 'end_time'>,
+  confirmed: BusySlot[],
+  unavailable: BusySlot[],
+): 'booking' | 'unavailable' | null {
+  if (findConflict(confirmed, booking.requested_date, booking.requested_time, booking.end_time)) return 'booking';
+  if (findConflict(unavailable, booking.requested_date, booking.requested_time, booking.end_time)) return 'unavailable';
+  return null;
 }

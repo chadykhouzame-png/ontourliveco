@@ -28,8 +28,15 @@ export function getSlotProblem(
   if (!date) return null;
   const clash = findConflict(busySlots, format(date, 'yyyy-MM-dd'), start || null, end || null);
   if (!clash) return null;
-  const verb = busyOwner === 'You' ? 'already have' : 'already has';
-  return `${busyOwner} ${verb} a confirmed booking then (${formatSlot(clash.start_time, clash.end_time)}). Choose a time that doesn't overlap.`;
+  const owner = clash.owner ?? busyOwner;
+  const when = formatSlot(clash.start_time, clash.end_time);
+  if (clash.kind === 'unavailable') {
+    return owner === 'You'
+      ? `You marked that time as unavailable (${when}). Choose a time that doesn't overlap.`
+      : `${owner} is unavailable then (${when}). Choose a time that doesn't overlap.`;
+  }
+  const verb = owner === 'You' ? 'already have' : 'already has';
+  return `${owner} ${verb} a confirmed booking then (${when}). Choose a time that doesn't overlap.`;
 }
 
 const BookingTimeFields = ({ date, start, end, onStartChange, onEndChange, busySlots, busyOwner }: BookingTimeFieldsProps) => {
@@ -51,7 +58,7 @@ const BookingTimeFields = ({ date, start, end, onStartChange, onEndChange, busyS
       </div>
       {dayKey && dayBusy.length > 0 && (
         <p className="text-xs text-muted-foreground">
-          Already booked that day: {dayBusy.map((b) => formatSlot(b.start_time, b.end_time)).join(', ')}.{' '}
+          {dayBusy.some((b) => b.kind === 'unavailable') ? 'Not available that day:' : 'Already booked that day:'} {dayBusy.map((b) => formatSlot(b.start_time, b.end_time)).join(', ')}.{' '}
           {describeFreeTime(dayKey, busySlots)}.
         </p>
       )}

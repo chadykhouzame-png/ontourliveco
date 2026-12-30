@@ -22,6 +22,27 @@
       "when": 1798632720127,
       "tag": "0002_booking_time_slots_and_calendar",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798633422238,
+      "tag": "0003_calendar_unavailable_times",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798633485855,
+      "tag": "0004_calendar_blocks_policy_tuning",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798633685642,
+      "tag": "0005_calendar_blocks_no_signed_out_access",
+      "breakpoints": true
     }
   ]
 }

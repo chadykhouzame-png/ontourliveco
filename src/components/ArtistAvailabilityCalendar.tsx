@@ -188,7 +188,7 @@ const ArtistAvailabilityCalendar = ({
               <div className="mt-3 text-sm" data-testid="artist-booked-times">
                 {selectedBusy.length > 0 && (
                   <p className="font-medium">
-                    Already booked: {selectedBusy.map((b) => formatSlot(b.start_time, b.end_time)).join(', ')}
+                    {selectedBusy.some((b) => b.kind === 'unavailable') ? 'Not available: ' : 'Already booked: '}{selectedBusy.map((b) => formatSlot(b.start_time, b.end_time)).join(', ')}
                   </p>
                 )}
                 {selectedKey && (

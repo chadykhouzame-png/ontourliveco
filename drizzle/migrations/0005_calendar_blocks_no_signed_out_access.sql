@@ -1,0 +1,1 @@
+REVOKE ALL ON public.calendar_blocks FROM anon;
