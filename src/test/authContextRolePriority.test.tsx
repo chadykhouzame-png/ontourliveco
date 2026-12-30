@@ -139,3 +139,25 @@ for (const theme of ["dark", "light"] as const) {
     });
   });
 }
+
+// The admin area redirects anyone whose role is not "admin" once loading ends,
+// so loading must not end before the signed-in user's role is known.
+describe("AuthContext waits for the role before finishing loading", () => {
+  it("never reports loaded with a missing role for an admin", async () => {
+    rolesRows = [{ role: "admin" }, { role: "venue" }];
+    const seen: string[] = [];
+    function Recorder() {
+      const { user, userRole, isLoading } = useAuth();
+      seen.push(`${isLoading ? "loading" : "ready"}:${user ? "user" : "nouser"}:${userRole ?? "none"}`);
+      return <span data-testid="role">{userRole ?? "none"}</span>;
+    }
+    render(
+      <AuthProvider>
+        <Recorder />
+      </AuthProvider>,
+    );
+    await waitFor(() => expect(screen.getByTestId("role").textContent).toBe("admin"));
+    expect(seen).not.toContain("ready:user:none");
+    expect(seen[seen.length - 1]).toBe("ready:user:admin");
+  });
+});

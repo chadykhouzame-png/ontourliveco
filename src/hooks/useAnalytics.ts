@@ -33,39 +33,78 @@ interface AnalyticsData {
 }
 
 export const useAnalytics = () => {
-  const { user, userRole } = useAuth();
+  const { user, userRole, isLoading: authLoading } = useAuth();
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [profileId, setProfileId] = useState<string | null>(null);
+  // Which kind of profile the analytics describe. Admins have no profile of
+  // their own role, so this is found from the profile the account owns.
+  const [profileType, setProfileType] = useState<'artist' | 'venue' | null>(null);
 
-  // Get user's profile ID
+  // Find the user's profile
   useEffect(() => {
-    const fetchProfileId = async () => {
-      if (!user || !userRole) return;
+    let cancelled = false;
 
-      if (userRole === 'artist') {
-        const { data: artist } = await supabase
-          .from('artists')
-          .select('id')
-          .eq('user_id', user.id)
-          .single();
-        setProfileId(artist?.id || null);
-      } else if (userRole === 'venue') {
-        const { data: venue } = await supabase
-          .from('venues')
-          .select('id')
-          .eq('user_id', user.id)
-          .single();
-        setProfileId(venue?.id || null);
+    const findProfile = async (type: 'artist' | 'venue') => {
+      const { data: row, error: lookupError } = await supabase
+        .from(type === 'artist' ? 'artists' : 'venues')
+        .select('id')
+        .eq('user_id', user!.id)
+        .limit(1)
+        .maybeSingle();
+      if (lookupError) throw lookupError;
+      return row?.id ?? null;
+    };
+
+    const fetchProfile = async () => {
+      if (authLoading) return;
+      if (!user || !userRole) {
+        setProfileId(null);
+        setProfileType(null);
+        setLoading(false);
+        return;
+      }
+
+      setLoading(true);
+      setError(null);
+      try {
+        const order: Array<'artist' | 'venue'> =
+          userRole === 'artist' ? ['artist'] : userRole === 'venue' ? ['venue'] : ['venue', 'artist'];
+        let foundId: string | null = null;
+        let foundType: 'artist' | 'venue' | null = null;
+        for (const type of order) {
+          const id = await findProfile(type);
+          if (id) {
+            foundId = id;
+            foundType = type;
+            break;
+          }
+        }
+        if (cancelled) return;
+        setProfileId(foundId);
+        setProfileType(foundType);
+        // With a profile, the analytics fetch below ends the loading state.
+        if (!foundId) {
+          setData(null);
+          setLoading(false);
+        }
+      } catch (err) {
+        if (cancelled) return;
+        console.error('Error finding analytics profile:', err);
+        setError(err instanceof Error ? err.message : 'Failed to load analytics');
+        setLoading(false);
       }
     };
 
-    fetchProfileId();
-  }, [user, userRole]);
+    fetchProfile();
+    return () => {
+      cancelled = true;
+    };
+  }, [user, userRole, authLoading]);
 
   const fetchAnalytics = useCallback(async () => {
-    if (!user || !userRole || !profileId) return;
+    if (!user || !profileType || !profileId) return;
 
     setLoading(true);
     try {
@@ -77,7 +116,7 @@ export const useAnalytics = () => {
       const { data: viewsData, error: viewsError } = await supabase
         .from('profile_views')
         .select('viewed_at')
-        .eq('profile_type', userRole)
+        .eq('profile_type', profileType)
         .eq('profile_id', profileId)
         .gte('viewed_at', thirtyDaysAgo.toISOString());
 
@@ -106,10 +145,10 @@ export const useAnalytics = () => {
       const viewsThisMonth = totalViews;
 
       // Fetch booking stats
-      const bookingColumn = userRole === 'artist' ? 'artist_id' : 'venue_id';
-      const otherColumn = userRole === 'artist' ? 'venue_id' : 'artist_id';
-      const otherTable = userRole === 'artist' ? 'venues' : 'artists';
-      const otherNameField = userRole === 'artist' ? 'venue_name' : 'artist_name';
+      const bookingColumn = profileType === 'artist' ? 'artist_id' : 'venue_id';
+      const otherColumn = profileType === 'artist' ? 'venue_id' : 'artist_id';
+      const otherTable = profileType === 'artist' ? 'venues' : 'artists';
+      const otherNameField = profileType === 'artist' ? 'venue_name' : 'artist_name';
 
       const { data: bookingsData, error: bookingsError } = await supabase
         .from('booking_requests')
@@ -137,13 +176,13 @@ export const useAnalytics = () => {
       // Fetch other party names for recent bookings
       const recentBookings = await Promise.all(
         (bookingsData || []).slice(0, 5).map(async (booking) => {
-          const otherId = userRole === 'artist' 
+          const otherId = profileType === 'artist' 
             ? (booking as { venue_id: string }).venue_id 
             : (booking as { artist_id: string }).artist_id;
           
           let otherName = 'Unknown';
           
-          if (userRole === 'artist') {
+          if (profileType === 'artist') {
             const { data: venueData } = await supabase
               .from('venues')
               .select('venue_name')
@@ -183,7 +222,7 @@ export const useAnalytics = () => {
     } finally {
       setLoading(false);
     }
-  }, [user, userRole, profileId]);
+  }, [user, profileType, profileId]);
 
   useEffect(() => {
     if (profileId) {
@@ -196,7 +235,8 @@ export const useAnalytics = () => {
     loading,
     error,
     profileId,
-    userRole,
+    userRole: profileType,
+    hasProfile: !!profileId,
     refetch: fetchAnalytics,
   };
 };

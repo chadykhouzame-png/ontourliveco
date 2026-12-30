@@ -24,7 +24,7 @@ const pieColors = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--char
 const Analytics = () => {
   const navigate = useNavigate();
   const { user, isLoading: authLoading } = useAuth();
-  const { data, loading, error, userRole } = useAnalytics();
+  const { data, loading, error, userRole, hasProfile } = useAnalytics();
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -54,6 +54,22 @@ const Analytics = () => {
         <Card className="max-w-md">
           <CardContent className="py-8 text-center">
             <p className="text-destructive mb-4">{error}</p>
+            <Button onClick={() => navigate(-1)}>Go Back</Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (user && !hasProfile) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <Card className="max-w-md">
+          <CardContent className="py-8 text-center">
+            <p className="font-medium mb-2">No profile analytics yet</p>
+            <p className="text-sm text-muted-foreground mb-4">
+              This account doesn't have an artist or venue profile, so there are no views or bookings to show.
+            </p>
             <Button onClick={() => navigate(-1)}>Go Back</Button>
           </CardContent>
         </Card>
