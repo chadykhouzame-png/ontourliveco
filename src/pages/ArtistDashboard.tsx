@@ -609,7 +609,7 @@ const ArtistDashboard = () => {
                 </Badge>
               )}
             </Button>
-            <Button onClick={() => navigate('/search/venues')} className="bg-venue hover:bg-venue/90 haptic shadow-lg shadow-venue/20">
+            <Button onClick={() => navigate('/search/venues')} className="haptic">
               <Building2 className="w-4 h-4 mr-2" />
               Browse Venues
             </Button>
@@ -801,7 +801,6 @@ const ArtistDashboard = () => {
                         <div className="flex flex-wrap gap-2">
                           <Button 
                             size="sm"
-                            className="bg-artist hover:bg-artist/90"
                             onClick={() => handleUpdateRequestStatus(request.id, 'accepted')}
                           >
                             Accept
@@ -1037,7 +1036,7 @@ const ArtistDashboard = () => {
                     <Button
                       onClick={handleSubmitCounterOffer}
                       disabled={!counterOfferAmount || isSubmittingCounter}
-                      className="flex-1 bg-artist hover:bg-artist/90 haptic shadow-lg shadow-artist/20"
+                      className="flex-1 haptic"
                     >
                       {isSubmittingCounter ? 'Sending...' : 'Send Counter-Offer'}
                     </Button>

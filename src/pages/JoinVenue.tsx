@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BrandLockup } from '@/components/BrandLockup';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -129,6 +130,7 @@ const JoinVenue = () => {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <div className="w-full max-w-md">
+        <div className="mb-8 flex justify-center"><BrandLockup size="lg" lazy={false} /></div>
         <Link 
           to="/" 
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
@@ -222,7 +224,7 @@ const JoinVenue = () => {
 
               <Button 
                 type="submit" 
-                className="w-full bg-venue hover:bg-venue/90"
+                className="w-full"
                 disabled={isLoading}
               >
                 {isLoading ? 'Loading...' : (isLogin ? 'Sign In' : 'Create Account')}

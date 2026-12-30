@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BrandLockup } from '@/components/BrandLockup';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -173,6 +174,7 @@ const ArtistTravel = () => {
   return (
     <div className="min-h-screen bg-background py-12 px-6">
       <div className="max-w-2xl mx-auto">
+        <BrandLockup size="md" lazy={false} className="mb-8" />
         <div className="flex items-center gap-3 mb-8">
           <div className="w-12 h-12 bg-artist/20 rounded-xl flex items-center justify-center">
             <Music className="w-6 h-6 text-artist" />
@@ -197,7 +199,7 @@ const ArtistTravel = () => {
               <Label htmlFor="city">City</Label>
               <CityAutocomplete
                 id="city"
-                placeholder="e.g., Melbourne, Australia"
+                placeholder="e.g. Sydney, Australia"
                 value={city}
                 onChange={setCity}
               />
@@ -274,7 +276,7 @@ const ArtistTravel = () => {
 
             <Button 
               onClick={handleAddTravelDate}
-              className="w-full bg-artist hover:bg-artist/90"
+              className="w-full"
               disabled={isLoading}
             >
               {isLoading ? 'Adding...' : 'Add Travel Dates'}

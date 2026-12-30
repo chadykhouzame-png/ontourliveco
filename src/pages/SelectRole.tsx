@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BrandLockup } from '@/components/BrandLockup';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -108,7 +109,8 @@ const SelectRole = () => {
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <div className="w-full max-w-lg">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold mb-2">Welcome to On Tour</h1>
+          <div className="mb-8 flex justify-center"><BrandLockup size="lg" lazy={false} /></div>
+          <h1 className="text-3xl font-bold mb-2">Welcome to On Tour Live</h1>
           <p className="text-muted-foreground">How do you want to use the platform?</p>
         </div>
 
@@ -128,7 +130,7 @@ const SelectRole = () => {
             </CardHeader>
             <CardContent>
               <Button 
-                className="w-full bg-artist hover:bg-artist/90"
+                className="w-full"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? 'Setting up...' : 'Join as Artist'}
@@ -151,7 +153,7 @@ const SelectRole = () => {
             </CardHeader>
             <CardContent>
               <Button 
-                className="w-full bg-venue hover:bg-venue/90"
+                className="w-full"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? 'Setting up...' : 'Join as Venue'}

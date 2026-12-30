@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { BrandLockup } from '@/components/BrandLockup';
+import { isValidInternationalPhone, normalizePhone, PHONE_EXAMPLE, PHONE_ERROR, PHONE_HINT } from '@/lib/phone';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -76,6 +78,7 @@ const JoinArtist = () => {
       if (age && (isNaN(Number(age)) || Number(age) < 16 || Number(age) > 100)) {
         newErrors.age = 'Age must be between 16 and 100';
       }
+      if (mobile.trim() && !isValidInternationalPhone(mobile)) newErrors.mobile = PHONE_ERROR;
     }
 
     setErrors(newErrors);
@@ -135,7 +138,7 @@ const JoinArtist = () => {
               last_name: lastName.trim(),
               age: age ? Number(age) : null,
               city: city.trim(),
-              mobile: mobile.trim(),
+              mobile: normalizePhone(mobile),
               preferred_genre: selectedGenre || null,
             }
           });
@@ -169,6 +172,7 @@ const JoinArtist = () => {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <div className="w-full max-w-md">
+        <div className="mb-8 flex justify-center"><BrandLockup size="lg" lazy={false} /></div>
         <Link 
           to="/" 
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
@@ -313,10 +317,18 @@ const JoinArtist = () => {
                       <Input
                         id="mobile"
                         type="tel"
-                        placeholder="+44 7700 900000"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        placeholder={PHONE_EXAMPLE}
                         value={mobile}
                         onChange={(e) => setMobile(e.target.value)}
+                        className={errors.mobile ? 'border-destructive' : ''}
+                        aria-invalid={Boolean(errors.mobile)}
+                        aria-describedby="mobile-help"
                       />
+                      <p id="mobile-help" className={`text-xs ${errors.mobile ? 'text-destructive' : 'text-muted-foreground'}`}>
+                        {errors.mobile || PHONE_HINT}
+                      </p>
                     </div>
                   </div>
 
@@ -324,7 +336,7 @@ const JoinArtist = () => {
                     <Label htmlFor="city">City *</Label>
                     <Input
                       id="city"
-                      placeholder="London"
+                      placeholder="Sydney, Australia"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       className={errors.city ? 'border-destructive' : ''}
@@ -354,7 +366,7 @@ const JoinArtist = () => {
 
               <Button 
                 type="submit" 
-                className="w-full bg-artist hover:bg-artist/90"
+                className="w-full"
                 disabled={isLoading}
               >
                 {isLoading ? 'Loading...' : (isLogin ? 'Sign In' : 'Create Account')}

@@ -23,7 +23,7 @@ export const socialLinks = {
     label: 'Follow us on LinkedIn',
   },
   email: {
-    url: 'mailto:hello@ontour.com',
+    url: 'mailto:hello@ontour.live',
     label: 'Email us',
   },
 } as const;

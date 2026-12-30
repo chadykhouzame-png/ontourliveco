@@ -307,7 +307,7 @@ const SearchArtists = () => {
                 City
               </Label>
               <Input
-                placeholder="e.g., Sydney, Melbourne..."
+                placeholder="e.g. Sydney, Australia"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
               />
@@ -371,7 +371,7 @@ const SearchArtists = () => {
               <Label className="invisible">Search</Label>
               <Button 
                 onClick={handleSearch} 
-                className="w-full bg-venue hover:bg-venue/90"
+                className="w-full"
                 disabled={isLoading}
               >
                 <SearchIcon className="w-4 h-4 mr-2" />

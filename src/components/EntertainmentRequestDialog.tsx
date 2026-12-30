@@ -378,7 +378,7 @@ export default function EntertainmentRequestDialog({
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 bg-venue hover:bg-venue/90 haptic shadow-lg shadow-venue/20"
+                className="flex-1 haptic"
               >
                 {isSubmitting ? 'Sending...' : 'Send Request'}
               </Button>

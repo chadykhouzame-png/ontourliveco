@@ -6,14 +6,8 @@ import { BrandLockup } from "@/components/BrandLockup";
 const nav = {
   Platform: [
     { label: "How it works", href: "#how-it-works" },
-    { label: "For Artists", href: "#for-artists" },
-    { label: "For Venues", href: "#for-venues" },
-    { label: "Browse", href: "/search", isRoute: true },
-  ],
-  House: [
-    { label: "Field Notes", href: "#gallery" },
-    { label: "Upcoming Nights", href: "#events" },
-    { label: "Join the list", href: "#join" },
+    { label: "Inside the app", href: "#app-preview" },
+    { label: "What's ready", href: "#whats-ready" },
     { label: "FAQ", href: "#faq" },
   ],
   Legal: [
@@ -46,118 +40,65 @@ const socials = [
       />
     ),
   },
-  {
-    key: "tiktok",
-    ...socialLinks.tiktok,
-    path: (
-      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
-    ),
-  },
-  {
-    key: "twitter",
-    ...socialLinks.twitter,
-    path: (
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    ),
-  },
-  {
-    key: "linkedin",
-    ...socialLinks.linkedin,
-    path: (
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    ),
-  },
 ] as const;
 
 const Footer = () => {
   const year = new Date().getFullYear();
+  const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
+  const iconClass =
+    "flex h-11 w-11 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-foreground/60 hover:text-foreground";
 
   return (
-    <footer className="relative bg-noir border-t border-border/40 overflow-hidden">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-10">
-        {/* Top: brand + tagline + nav */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10">
-          {/* Brand column */}
-          <div className="md:col-span-5">
-            <BrandLockup size="md" className="mb-6" />
-
-
-            <p className="font-display text-ivory/80 text-xl leading-snug max-w-sm mb-6">
-              The world is your stage.
+    <footer className="mt-24 w-full border-t border-border bg-background text-left">
+      <div className="mx-auto max-w-[1240px] px-5 pb-8 pt-14 sm:px-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <BrandLockup size="md" />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              The world is your stage. Artists share where they are travelling; venues see who is in town.
             </p>
-            <p className="text-smoke text-sm leading-relaxed max-w-sm mb-8">
-              Venues find the artists already in town. Artists turn travel dates
-              into booked nights. Connected directly. Anywhere.
-            </p>
-
-            {/* Socials */}
-            <div className="flex items-center gap-3">
-              {socials.filter((s) => s.key !== "tiktok").map((s) => (
+            <div className="mt-6 flex items-center gap-3">
+              {socials.map((s) => (
                 <a
                   key={s.key}
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="w-10 h-10 rounded-full border border-border/60 flex items-center justify-center text-ivory/70 hover:text-champagne hover:border-champagne/60 transition-all duration-300"
+                  aria-label={`${s.label} (opens in a new tab)`}
+                  className={iconClass}
                 >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     {s.path}
                   </svg>
                 </a>
               ))}
-              <a
-                href={socialLinks.email.url}
-                aria-label={socialLinks.email.label}
-                className="w-10 h-10 rounded-full border border-border/60 flex items-center justify-center text-ivory/70 hover:text-champagne hover:border-champagne/60 transition-all duration-300"
-              >
-                <Mail className="w-4 h-4" />
+              <a href="mailto:hello@ontour.live" aria-label="Email hello@ontour.live" className={iconClass}>
+                <Mail className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Nav columns */}
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 gap-8 md:col-span-6">
             {Object.entries(nav).map(([title, links]) => (
-              <div key={title}>
-                <p className="eyebrow mb-5">{title}</p>
+              <nav key={title} aria-label={title}>
+                <p className="mb-4 text-sm font-semibold text-foreground">{title}</p>
                 <ul className="space-y-3">
                   {links.map((link) => (
                     <li key={link.label}>
                       {"isRoute" in link && link.isRoute ? (
-                        <Link
-                          to={link.href}
-                          className="text-ivory/70 hover:text-champagne text-sm transition-colors"
-                        >
-                          {link.label}
-                        </Link>
+                        <Link to={link.href} className={linkClass}>{link.label}</Link>
                       ) : (
-                        <a
-                          href={link.href}
-                          className="text-ivory/70 hover:text-champagne text-sm transition-colors"
-                        >
-                          {link.label}
-                        </a>
+                        <a href={link.href} className={linkClass}>{link.label}</a>
                       )}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             ))}
           </div>
         </div>
 
-        {/* Divider rule */}
-        <div className="mt-16 mb-8 flex items-center gap-6">
-          <div className="h-px flex-1 bg-border/40" />
-          <span className="font-display uppercase tracking-[0.3em] text-champagne/70 text-xs">
-            ontourlive
-          </span>
-          <div className="h-px flex-1 bg-border/40" />
-        </div>
-
-        {/* Bottom row */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs tracking-normal text-smoke">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row">
           <p>© {year} On Tour Live · All rights reserved</p>
           <p>Sydney first · Built for everywhere</p>
         </div>

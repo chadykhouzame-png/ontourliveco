@@ -10,15 +10,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Primary = champagne on noir. No shadow, hairline edge on hover.
+        // Primary = Digital Violet with obsidian text in both themes.
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/85",
-        // Champagne outline — the editorial call to action
+          "bg-action text-action-foreground hover:bg-action/90 active:bg-action/85",
+        // Violet outline — secondary call to action
         champagne:
           "border border-primary/70 bg-transparent text-primary hover:bg-primary/10 hover:border-primary active:bg-primary/15",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/85",
-        // Hairline ivory outline — the quiet default
+        // Hairline outline — the quiet default
         outline:
           "border border-border bg-transparent text-foreground hover:border-foreground/60 hover:bg-foreground/[0.03] active:bg-foreground/[0.06]",
         secondary:

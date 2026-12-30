@@ -1,3 +1,4 @@
+import { BrandLockup } from '@/components/BrandLockup';
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -180,6 +181,7 @@ const Messages = () => {
                 : 'Messages'}
             </h1>
           </div>
+          <BrandLockup size="sm" className="ml-auto hidden sm:inline-flex" />
         </div>
       </header>
 

@@ -40,6 +40,9 @@
     --border: var(--brand-light-border);
     --input: var(--brand-light-border);
     --ring: var(--brand-light-violet);
+    /* Primary actions: Digital Violet in both themes, with obsidian text (5.4:1). */
+    --action: var(--brand-violet);
+    --action-foreground: var(--brand-obsidian);
     --success: 161 67% 26%;
     --success-foreground: 0 0% 100%;
     --warning: 37 90% 30%;
@@ -337,7 +340,7 @@
   .market-intro h1 { font-family: var(--font-display); font-size: clamp(42px, 5.2vw, 68px); font-weight: 700; letter-spacing: -.055em; line-height: 1.13; text-transform: none; margin: 18px 0; color: hsl(var(--foreground)); }
   .market-intro h1 span { background: var(--brand-gradient); background-clip: text; -webkit-background-clip: text; color: transparent; }
   :root:not(.dark) .market-intro h1 span { color: hsl(var(--primary)); background: none; }
-  .market-subtitle { color: hsl(var(--muted-foreground)); font-size: 16px; line-height: 1.6; }
+  .market-subtitle { color: hsl(var(--muted-foreground)); font-size: 17px; line-height: 1.6; max-width: 46ch; margin: 0 auto; }
   .market-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .market-panel { border: 1px solid hsl(var(--border)); border-radius: 12px; overflow: hidden; background: hsl(var(--card)); }
   .market-panel-photo { height: 260px; position: relative; overflow: hidden; background: hsl(var(--brand-obsidian)); }
@@ -347,13 +350,12 @@
   .market-panel-body { padding: 27px 28px 28px; }
   .market-panel-body h2 { font-size: clamp(22px, 2.5vw, 28px); letter-spacing: -.04em; text-transform: none; line-height: 1.3; color: hsl(var(--foreground)); }
   .market-panel-body p { font-size: 13px; line-height: 1.8; color: hsl(var(--muted-foreground)); max-width: 44ch; min-height: 47px; margin: 12px 0 23px; }
-  .market-role-button { height: 40px; font-size: 12px; gap: 20px; padding: 0 16px; background: hsl(var(--secondary)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); }
-  .market-role-button:hover { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary)); }
-  .market-footnote { display: flex; justify-content: space-between; gap: 16px; padding: 22px 1px 28px; color: hsl(var(--muted-foreground)); font-size: 10px; border-bottom: 1px solid hsl(var(--border)); }
+  .market-role-button { height: 44px; font-size: 13px; gap: 16px; padding: 0 18px; }
+  .market-footnote { display: flex; justify-content: center; gap: 16px; padding: 22px 1px 28px; color: hsl(var(--muted-foreground)); font-size: 10px; border-bottom: 1px solid hsl(var(--border)); }
   .market-footnote span:first-child { display: flex; gap: 7px; align-items: center; }
   .market-page-content { padding: 0 40px; }
   .market-page-content > .market-hero { padding-top: 66px; }
-  .market-skip { position: absolute; top: -60px; left: 20px; z-index: 60; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); padding: 12px; border-radius: 8px; }
+  .market-skip { position: absolute; top: -60px; left: 20px; z-index: 60; background: hsl(var(--action)); color: hsl(var(--action-foreground)); padding: 12px; border-radius: 8px; }
   .market-skip:focus { top: 8px; }
   :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
   @media (max-width: 1080px) {
@@ -390,6 +392,18 @@
     .market-panel-photo img { transition: none; }
     .market-panel:hover .market-panel-photo img { transform: none; }
   }
+}
+
+@layer components {
+  /* Shared homepage sections (holding page and full site). */
+  .home-section { width: 100%; max-width: 1160px; margin: 0 auto; padding-top: clamp(56px, 8vw, 96px); text-align: left; scroll-margin-top: 24px; }
+  .home-section > h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; letter-spacing: -.04em; color: hsl(var(--foreground)); max-width: 24ch; }
+  .home-lead { margin-top: 12px; max-width: 62ch; font-size: 15px; line-height: 1.7; color: hsl(var(--muted-foreground)); }
+  .home-card { border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--card)); padding: 24px; }
+  .home-card h3 { font-size: 16px; line-height: 1.4; letter-spacing: -.02em; color: hsl(var(--foreground)); }
+  .home-card p { margin-top: 8px; font-size: 14px; line-height: 1.7; color: hsl(var(--muted-foreground)); }
+  .home-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid hsl(var(--border)); border-radius: 6px; padding: 4px 8px; font-size: 12px; line-height: 1.4; color: hsl(var(--foreground)); background: hsl(var(--background)); }
+  .home-highlight { color: hsl(var(--info)); }
 }
 
 /* Visibility overrides sit outside utility layers so button display utilities cannot

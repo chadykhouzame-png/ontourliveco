@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BrandLockup } from '@/components/BrandLockup';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -247,10 +248,7 @@ const ArtistProfile = () => {
       {/* iOS Glass Header */}
       <header className="sticky top-0 z-50 glass border-b border-border/50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="text-2xl font-black tracking-tighter">
-            <span className="text-primary">ON</span>
-            <span className="text-foreground">TOUR</span>
-          </Link>
+          <BrandLockup size="md" lazy={false} />
           <div className="flex items-center gap-3">
             {user ? (
               <Button variant="ghost" size="icon" onClick={handleSignOut} className="ios-press">
@@ -507,7 +505,7 @@ const ArtistProfile = () => {
                 </Button>
                 <Dialog open={showBookingDialog} onOpenChange={setShowBookingDialog}>
                   <DialogTrigger asChild>
-                    <Button className="w-full bg-venue hover:bg-venue/90 haptic shadow-lg shadow-venue/20" size="lg" variant="outline">
+                    <Button className="w-full haptic" size="lg">
                       <Send className="w-4 h-4 mr-2" />
                       Send Booking Request
                     </Button>
@@ -603,7 +601,7 @@ const ArtistProfile = () => {
                       Cancel
                     </Button>
                     <Button 
-                      className="flex-1 bg-venue hover:bg-venue/90 ios-press"
+                      className="flex-1 ios-press"
                       onClick={handleSendBookingRequest}
                       disabled={isSubmitting || !bookingDate}
                     >

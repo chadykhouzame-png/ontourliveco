@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { BrandLockup } from '@/components/BrandLockup';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAnalytics } from '@/hooks/useAnalytics';
@@ -97,6 +98,7 @@ const Analytics = () => {
             <BarChart3 className="h-5 w-5 text-primary" />
             <h1 className="text-lg font-semibold">Analytics Dashboard</h1>
           </div>
+          <BrandLockup size="sm" className="ml-auto" />
         </div>
       </header>
 

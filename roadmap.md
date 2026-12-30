@@ -3,3 +3,6 @@
 - [x] Verified a genuine zero-value live Stripe event marked only an isolated temporary booking paid and appeared as processed in Admin → Webhooks; temporary database records were removed.
 - [x] Stripe Tax: Sydney head office and Australian GST registration are active; Professional Services GST-exclusive booking checkout and pre-tax reconciliation are deployed. Configuration was validated with an uncompleted £0 live checkout; no card or real booking was charged.
 - [ ] Verify £100 plus Australian GST calculates as £10 GST and £110 total; live preview declined to avoid Stripe Tax usage fees; waiting for a free test-mode connection.
+- [x] Review refinements: simplified homepage, travel/city/date lead message, logo on all pages, violet primary buttons, First/Last name on venue waitlist, international phone format, branded app previews, working/testing/planned feature status, landing page no longer waits on account start-up.
+- [ ] Publish the refinements to the live site (waiting on the user's go-ahead).
+- [ ] Booking pay button shows £ while examples use Australia — confirm the booking currency before changing it.

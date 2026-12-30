@@ -132,7 +132,7 @@ export const StripeConnectSetup = ({ artistId }: StripeConnectStatusProps) => {
             <p className="text-sm text-muted-foreground">
               Connect your Stripe account to receive payments directly when venues book you. We take a 5% platform fee.
             </p>
-            <Button onClick={handleSetupStripe} disabled={isOnboarding} className="w-full bg-primary">
+            <Button onClick={handleSetupStripe} disabled={isOnboarding} className="w-full">
               {isOnboarding ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <CreditCard className="w-4 h-4 mr-2" />}
               Set Up Payments
             </Button>

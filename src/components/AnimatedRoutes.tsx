@@ -1,6 +1,6 @@
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import { ReactNode } from 'react';
+import { ReactNode, Suspense, lazy } from 'react';
 import PageTransition from './PageTransition';
 import RouteErrorBoundary from './RouteErrorBoundary';
 
@@ -8,30 +8,40 @@ import Index from '@/pages/Index';
 import FirstLight from '@/pages/FirstLight';
 import RootGate from '@/components/RootGate';
 import NotFound from '@/pages/NotFound';
-import JoinArtist from '@/pages/JoinArtist';
-import JoinVenue from '@/pages/JoinVenue';
-import SelectRole from '@/pages/SelectRole';
-import ArtistSetup from '@/pages/ArtistSetup';
-import VenueSetup from '@/pages/VenueSetup';
-import ArtistTravel from '@/pages/ArtistTravel';
-import ArtistDashboard from '@/pages/ArtistDashboard';
-import VenueDashboard from '@/pages/VenueDashboard';
-import SearchArtists from '@/pages/SearchArtists';
-import SearchVenues from '@/pages/SearchVenues';
-import ArtistProfile from '@/pages/ArtistProfile';
-import VenueProfile from '@/pages/VenueProfile';
-import ForgotPassword from '@/pages/ForgotPassword';
-import ResetPassword from '@/pages/ResetPassword';
-import Messages from '@/pages/Messages';
-import Analytics from '@/pages/Analytics';
-import AdminDashboard from '@/pages/AdminDashboard';
-import TermsOfService from '@/pages/TermsOfService';
-import PrivacyPolicy from '@/pages/PrivacyPolicy';
+const JoinArtist = lazy(() => import('@/pages/JoinArtist'));
+const JoinVenue = lazy(() => import('@/pages/JoinVenue'));
+const SelectRole = lazy(() => import('@/pages/SelectRole'));
+const ArtistSetup = lazy(() => import('@/pages/ArtistSetup'));
+const VenueSetup = lazy(() => import('@/pages/VenueSetup'));
+const ArtistTravel = lazy(() => import('@/pages/ArtistTravel'));
+const ArtistDashboard = lazy(() => import('@/pages/ArtistDashboard'));
+const VenueDashboard = lazy(() => import('@/pages/VenueDashboard'));
+const SearchArtists = lazy(() => import('@/pages/SearchArtists'));
+const SearchVenues = lazy(() => import('@/pages/SearchVenues'));
+const ArtistProfile = lazy(() => import('@/pages/ArtistProfile'));
+const VenueProfile = lazy(() => import('@/pages/VenueProfile'));
+const ForgotPassword = lazy(() => import('@/pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('@/pages/ResetPassword'));
+const Messages = lazy(() => import('@/pages/Messages'));
+const Analytics = lazy(() => import('@/pages/Analytics'));
+const AdminDashboard = lazy(() => import('@/pages/AdminDashboard'));
+const TermsOfService = lazy(() => import('@/pages/TermsOfService'));
+const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
 
 // Wrapper that combines PageTransition with RouteErrorBoundary
+// The public landing page ships on its own; every other page is fetched when
+// it is first opened, so visitors do not download the whole app up front.
+const PageLoading = () => (
+  <div className="min-h-screen flex items-center justify-center bg-background" role="status" aria-label="Loading page">
+    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+  </div>
+);
+
 const ProtectedRoute = ({ children }: { children: ReactNode }) => (
   <RouteErrorBoundary>
-    <PageTransition>{children}</PageTransition>
+    <Suspense fallback={<PageLoading />}>
+      <PageTransition>{children}</PageTransition>
+    </Suspense>
   </RouteErrorBoundary>
 );
 
@@ -85,8 +95,8 @@ const AnimatedRoutes = () => {
         <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
         
         {/* Legal */}
-        <Route path="/terms" element={<TermsOfService />} />
-        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<Suspense fallback={<PageLoading />}><TermsOfService /></Suspense>} />
+        <Route path="/privacy" element={<Suspense fallback={<PageLoading />}><PrivacyPolicy /></Suspense>} />
 
         
         {/* Legacy hyphenated redirects — prevent 404s from old Stripe URLs, bookmarks, emails */}

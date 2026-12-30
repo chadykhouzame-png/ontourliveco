@@ -656,7 +656,7 @@ const VenueDashboard = () => {
                 </Badge>
               )}
             </Button>
-            <Button onClick={() => navigate('/search')} className="bg-artist hover:bg-artist/90 haptic shadow-lg shadow-artist/20">
+            <Button onClick={() => navigate('/search')} className="haptic">
               <Search className="w-4 h-4 mr-2" />
               Browse Artists
             </Button>
@@ -841,7 +841,6 @@ const VenueDashboard = () => {
                             <>
                               <Button 
                                 size="sm"
-                                className="bg-venue hover:bg-venue/90"
                                 onClick={() => handleAcceptCounterOffer(request)}
                               >
                                 <CheckCircle className="w-4 h-4 mr-1" />
@@ -869,7 +868,6 @@ const VenueDashboard = () => {
                             <>
                               <Button 
                                 size="sm"
-                                className="bg-venue hover:bg-venue/90"
                                 onClick={() => handleAcceptDeclineRequest(request.id, 'accepted')}
                               >
                                 Accept
@@ -987,7 +985,7 @@ const VenueDashboard = () => {
               <Button 
                 onClick={() => navigate('/search')} 
                 size="lg"
-                className="bg-venue hover:bg-venue/90 haptic shadow-lg shadow-venue/20"
+                className="haptic"
               >
                 <Search className="w-4 h-4 mr-2" />
                 Search Artists
@@ -1126,7 +1124,7 @@ const VenueDashboard = () => {
                     <Button
                       onClick={handleSubmitUpdatedOffer}
                       disabled={!newOfferAmount || isSubmittingOffer}
-                      className="flex-1 bg-venue hover:bg-venue/90 haptic shadow-lg shadow-venue/20"
+                      className="flex-1 haptic"
                     >
                       {isSubmittingOffer ? 'Sending...' : 'Send Updated Offer'}
                     </Button>
