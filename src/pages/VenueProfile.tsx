@@ -20,6 +20,7 @@ import { useRecordProfileView } from '@/hooks/useAnalytics';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
 
 const VenueProfile = () => {
   const { id } = useParams<{ id: string }>();
@@ -105,7 +106,7 @@ const VenueProfile = () => {
       if (user && userRole === 'artist') {
         const { data: artistData } = await supabase
           .from('artists')
-          .select('*')
+          .select(ARTIST_READABLE_COLUMNS)
           .eq('user_id', user.id)
           .maybeSingle();
         

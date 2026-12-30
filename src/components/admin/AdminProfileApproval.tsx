@@ -10,6 +10,7 @@ import { CheckCircle, XCircle, ExternalLink, Music, Building2 } from 'lucide-rea
 import { toast } from 'sonner';
 import { GENRE_LABELS, VENUE_TYPE_LABELS } from '@/types/database';
 import type { Database } from '@/integrations/supabase/types';
+import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
 
 type Artist = Database['public']['Tables']['artists']['Row'];
 type Venue = Database['public']['Tables']['venues']['Row'];
@@ -23,7 +24,7 @@ const AdminProfileApproval = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('artists')
-        .select('*')
+        .select(ARTIST_READABLE_COLUMNS)
         .eq('review_status', 'pending')
         .order('created_at', { ascending: false });
       if (error) throw error;

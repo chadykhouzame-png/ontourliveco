@@ -17,6 +17,7 @@ import ProfileImageUpload from '@/components/ProfileImageUpload';
 import ReviewStatusBadge from '@/components/ReviewStatusBadge';
 import SocialConnectButton, { SocialPlatform } from '@/components/SocialConnectButton';
 import AiBioGenerator from '@/components/AiBioGenerator';
+import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
 
 type SocialConnection = {
   platform: SocialPlatform;
@@ -86,7 +87,7 @@ const ArtistSetup = () => {
       
       const { data } = await supabase
         .from('artists')
-        .select('*')
+        .select(ARTIST_READABLE_COLUMNS)
         .eq('user_id', user.id)
         .maybeSingle();
       

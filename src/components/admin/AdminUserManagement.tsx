@@ -12,6 +12,7 @@ import { Search, Music, Building2, ExternalLink, Filter } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import type { Database } from '@/integrations/supabase/types';
+import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
 
 type Artist = Database['public']['Tables']['artists']['Row'];
 type Venue = Database['public']['Tables']['venues']['Row'];
@@ -25,7 +26,7 @@ const AdminUserManagement = () => {
   const { data: artists, isLoading: loadingArtists } = useQuery({
     queryKey: ['all-artists', statusFilter],
     queryFn: async () => {
-      let query = supabase.from('artists').select('*').order('created_at', { ascending: false });
+      let query = supabase.from('artists').select(ARTIST_READABLE_COLUMNS).order('created_at', { ascending: false });
       if (statusFilter !== 'all') {
         query = query.eq('review_status', statusFilter);
       }

@@ -33,6 +33,7 @@ import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import StripeReturnBanner from '@/components/StripeReturnBanner';
 import { BrandLockup } from '@/components/BrandLockup';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { BOOKING_WITH_ARTIST_SELECT } from '@/lib/artistColumns';
 const VenueDashboard = () => {
   const navigate = useNavigate();
   const { user, signOut, isLoading: authLoading } = useAuth();
@@ -147,7 +148,7 @@ const VenueDashboard = () => {
           executeWithRetry(async () => {
             const { data, error } = await supabase
               .from('booking_requests')
-              .select('*, artist:artists(*)')
+              .select(BOOKING_WITH_ARTIST_SELECT)
               .eq('venue_id', venueData.id)
               .order('created_at', { ascending: false });
             
@@ -214,7 +215,7 @@ const VenueDashboard = () => {
             // Fetch the new request with artist info
             const { data } = await supabase
               .from('booking_requests')
-              .select('*, artist:artists(*)')
+              .select(BOOKING_WITH_ARTIST_SELECT)
               .eq('id', payload.new.id)
               .single();
             
@@ -229,7 +230,7 @@ const VenueDashboard = () => {
             // Fetch the updated request with artist info
             const { data } = await supabase
               .from('booking_requests')
-              .select('*, artist:artists(*)')
+              .select(BOOKING_WITH_ARTIST_SELECT)
               .eq('id', payload.new.id)
               .single();
             

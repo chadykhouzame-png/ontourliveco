@@ -22,6 +22,7 @@ import { computeReachScore } from '@/lib/reachScore';
 import { useErrorHandler } from '@/hooks/useErrorHandler';
 import { BrandLockup } from '@/components/BrandLockup';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { ARTIST_WITH_TRAVEL_SELECT } from '@/lib/artistColumns';
 
 interface SocialReach {
   total_followers: number;
@@ -73,7 +74,7 @@ const SearchArtists = () => {
       const data = await executeWithRetry(async () => {
         const { data, error } = await supabase
           .from('artists')
-          .select('*, travel_dates(*)')
+          .select(ARTIST_WITH_TRAVEL_SELECT)
           .eq('is_profile_complete', true);
 
         if (error) throw error;

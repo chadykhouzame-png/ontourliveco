@@ -36,6 +36,7 @@ import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import StripeReturnBanner from '@/components/StripeReturnBanner';
 import { BrandLockup } from '@/components/BrandLockup';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
 
 const ArtistDashboard = () => {
   const navigate = useNavigate();
@@ -126,7 +127,7 @@ const ArtistDashboard = () => {
         const artistData = await executeWithRetry(async () => {
           const { data, error } = await supabase
             .from('artists')
-            .select('*')
+            .select(ARTIST_READABLE_COLUMNS)
             .eq('user_id', user.id)
             .maybeSingle();
           

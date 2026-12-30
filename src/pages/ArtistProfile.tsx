@@ -25,6 +25,7 @@ import { RatingDisplay } from '@/components/StarRating';
 import { ReviewsList, Review } from '@/components/ReviewsList';
 import ArtistAvailabilityCalendar from '@/components/ArtistAvailabilityCalendar';
 import ArtistEPKGallery from '@/components/ArtistEPKGallery';
+import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
 
 type SocialConnection = {
   platform: SocialPlatform;
@@ -63,7 +64,7 @@ const ArtistProfile = () => {
       // Get artist
       const { data: artistData, error: artistError } = await supabase
         .from('artists')
-        .select('*')
+        .select(ARTIST_READABLE_COLUMNS)
         .eq('id', id)
         .single();
       
