@@ -164,14 +164,14 @@ serve(async (req) => {
             `Payment recorded but the booking is still "${booking.status ?? "unknown"}" rather than confirmed.`,
         });
       } else if (
-        booking.payment_amount != null && s.amount_total != null &&
-        booking.payment_amount !== s.amount_total
+        booking.payment_amount != null && s.amount_subtotal != null &&
+        Math.round(booking.payment_amount * 100) !== s.amount_subtotal
       ) {
         flags.push({
           ...base,
           severity: "info",
           reason:
-            `Amount mismatch: Stripe took ${s.amount_total}, the booking records ${booking.payment_amount}.`,
+            `Pre-tax amount mismatch: Stripe's subtotal was ${s.amount_subtotal} cents, the booking records ${booking.payment_amount} dollars.`,
         });
       }
     }

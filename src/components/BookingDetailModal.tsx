@@ -162,6 +162,9 @@ export default function BookingDetailModal({
                   </div>
                 </div>
               )}
+              {booking.status === 'accepted' && booking.payment_status !== 'paid' && (
+                <p className="mt-2 text-xs text-muted-foreground">GST is added at checkout.</p>
+              )}
               {booking.payment_status && booking.payment_status !== 'unpaid' && (
                 <div className="mt-2">
                   <Badge variant="outline" className="text-xs">

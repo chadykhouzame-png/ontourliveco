@@ -85,13 +85,17 @@ serve(async (req) => {
     // Create Checkout Session with Connect
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      automatic_tax: { enabled: true },
+      billing_address_collection: "required",
       line_items: [
         {
           price_data: {
             currency: "gbp",
+            tax_behavior: "exclusive",
             product_data: {
               name: `Booking: ${artist.artist_name}`,
               description: `${booking.venues.venue_name} - ${booking.requested_date}`,
+              tax_code: "txcd_20060000",
             },
             unit_amount: totalAmountCents,
           },
