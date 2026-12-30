@@ -91,7 +91,8 @@ export interface BookingRequest {
   artist_id: string;
   venue_id: string;
   requested_date: string;
-  requested_time?: string;
+  requested_time?: string | null;
+  end_time?: string | null;
   message?: string;
   offer_amount?: number;
   counter_offer?: number;

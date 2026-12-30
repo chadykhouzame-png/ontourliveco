@@ -176,6 +176,14 @@ function handlePostgrestError(error: PostgrestError): SanitizedError {
 
   // Handle specific error patterns in the message
   const message = error.message.toLowerCase();
+
+  if (message.includes('artist_slot_taken')) {
+    return {
+      userMessage: 'The artist already has a confirmed booking that overlaps this time. Pick a different time or decline this request.',
+      code: 'ARTIST_SLOT_TAKEN',
+      isRetryable: false,
+    };
+  }
   
   if (message.includes('duplicate key') || message.includes('already exists')) {
     return {

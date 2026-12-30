@@ -1,3 +1,4 @@
+import { formatSlot } from '@/lib/bookingSlots';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -85,7 +86,7 @@ export default function BookingDetailModal({
               </DetailRow>
               {booking.requested_time && (
                 <DetailRow icon={<Clock className="w-4 h-4" />} label="Time">
-                  {booking.requested_time}
+                  {formatSlot(booking.requested_time, booking.end_time)}
                 </DetailRow>
               )}
             </div>

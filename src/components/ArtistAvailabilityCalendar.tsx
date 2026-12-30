@@ -6,9 +6,11 @@ import { Calendar as CalendarIcon, MapPin, Check, X } from 'lucide-react';
 import { format, parseISO, isWithinInterval, startOfDay, endOfDay } from 'date-fns';
 import { TravelDate } from '@/types/database';
 import { cn } from '@/lib/utils';
+import { BusySlot, describeFreeTime, formatSlot } from '@/lib/bookingSlots';
 
 interface ArtistAvailabilityCalendarProps {
   travelDates: TravelDate[];
+  busySlots?: BusySlot[];
   artistName: string;
   onDateSelect?: (date: Date) => void;
   selectedDate?: Date;
@@ -16,6 +18,7 @@ interface ArtistAvailabilityCalendarProps {
 
 const ArtistAvailabilityCalendar = ({ 
   travelDates, 
+  busySlots = [],
   artistName,
   onDateSelect,
   selectedDate 
@@ -45,10 +48,20 @@ const ArtistAvailabilityCalendar = ({
     return {
       available: availableDates,
       unavailable: unavailableDates,
+      booked: busySlots.map((b) => parseISO(b.busy_date)),
     };
-  }, [travelDates]);
+  }, [travelDates, busySlots]);
+
+  const selectedKey = selectedDate ? format(selectedDate, 'yyyy-MM-dd') : null;
+  const selectedBusy = selectedKey ? busySlots.filter((b) => b.busy_date === selectedKey) : [];
 
   const modifiersStyles = {
+    booked: {
+      textDecoration: 'underline',
+      textDecorationThickness: '2px',
+      textUnderlineOffset: '4px',
+      fontWeight: 700,
+    },
     available: {
       backgroundColor: 'hsl(var(--artist) / 0.2)',
       border: '2px solid hsl(var(--artist))',
@@ -119,6 +132,10 @@ const ArtistAvailabilityCalendar = ({
               <div className="w-4 h-4 rounded bg-muted opacity-50" />
               <span className="text-xs text-muted-foreground">Busy</span>
             </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold underline decoration-2 underline-offset-4">12</span>
+              <span className="text-xs text-muted-foreground">Has a booking</span>
+            </div>
           </div>
 
           {/* Selected date info */}
@@ -167,6 +184,17 @@ const ArtistAvailabilityCalendar = ({
                   No travel dates listed for this day. Contact the artist to check availability.
                 </p>
               )}
+
+              <div className="mt-3 text-sm" data-testid="artist-booked-times">
+                {selectedBusy.length > 0 && (
+                  <p className="font-medium">
+                    Already booked: {selectedBusy.map((b) => formatSlot(b.start_time, b.end_time)).join(', ')}
+                  </p>
+                )}
+                {selectedKey && (
+                  <p className="text-muted-foreground">{describeFreeTime(selectedKey, busySlots)}</p>
+                )}
+              </div>
             </div>
           )}
 

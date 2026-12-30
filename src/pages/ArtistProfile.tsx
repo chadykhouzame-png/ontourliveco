@@ -1,3 +1,5 @@
+import BookingTimeFields, { getSlotProblem } from '@/components/BookingTimeFields';
+import { useBusySlots } from '@/hooks/useBusySlots';
 import { useState, useEffect } from 'react';
 import { BrandLockup } from '@/components/BrandLockup';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -55,6 +57,9 @@ const ArtistProfile = () => {
   const [showBookingDialog, setShowBookingDialog] = useState(false);
   const [bookingDate, setBookingDate] = useState<Date | undefined>();
   const [bookingTime, setBookingTime] = useState('');
+  const [bookingEndTime, setBookingEndTime] = useState('');
+  const { data: busySlots = [] } = useBusySlots('artist', artist?.id);
+  const slotProblem = getSlotProblem(bookingDate, bookingTime, bookingEndTime, busySlots, 'This artist');
   const [bookingMessage, setBookingMessage] = useState('');
   const [offerAmount, setOfferAmount] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -183,6 +188,7 @@ const ArtistProfile = () => {
           venue_id: venue.id,
           requested_date: format(bookingDate, 'yyyy-MM-dd'),
           requested_time: bookingTime || null,
+          end_time: bookingEndTime || null,
           message: bookingMessage.trim() || null,
           offer_amount: offerAmount ? parseInt(offerAmount) : null,
         })
@@ -216,6 +222,7 @@ const ArtistProfile = () => {
       setShowBookingDialog(false);
       setBookingDate(undefined);
       setBookingTime('');
+      setBookingEndTime('');
       setBookingMessage('');
       setOfferAmount('');
     } catch (error: any) {
@@ -422,9 +429,10 @@ const ArtistProfile = () => {
           {/* Sidebar */}
           <div className="space-y-5">
             {/* Availability Calendar - Show to venue users */}
-            {(userRole === 'venue' || !user) && travelDates.length > 0 && (
+            {(userRole === 'venue' || !user) && (travelDates.length > 0 || busySlots.length > 0) && (
               <ArtistAvailabilityCalendar
                 travelDates={travelDates}
+                busySlots={busySlots}
                 artistName={artist.artist_name}
                 selectedDate={bookingDate}
                 onDateSelect={(date) => {
@@ -558,14 +566,15 @@ const ArtistProfile = () => {
                       </Popover>
                     </div>
                     
-                    <div className="space-y-2">
-                      <Label>Time (optional)</Label>
-                      <Input 
-                        type="time" 
-                        value={bookingTime}
-                        onChange={(e) => setBookingTime(e.target.value)}
-                      />
-                    </div>
+                    <BookingTimeFields
+                      date={bookingDate}
+                      start={bookingTime}
+                      end={bookingEndTime}
+                      onStartChange={setBookingTime}
+                      onEndChange={setBookingEndTime}
+                      busySlots={busySlots}
+                      busyOwner="This artist"
+                    />
                     
                     <div className="space-y-2">
                       <Label>Offer Amount (AUD, optional)</Label>
@@ -603,7 +612,7 @@ const ArtistProfile = () => {
                     <Button 
                       className="flex-1 ios-press"
                       onClick={handleSendBookingRequest}
-                      disabled={isSubmitting || !bookingDate}
+                      disabled={isSubmitting || !bookingDate || !!slotProblem}
                     >
                       {isSubmitting ? 'Sending...' : 'Send Request'}
                     </Button>

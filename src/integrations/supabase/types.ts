@@ -226,6 +226,7 @@ export type Database = {
           completion_notes: string | null
           counter_offer: number | null
           created_at: string
+          end_time: string | null
           id: string
           message: string | null
           offer_amount: number | null
@@ -246,6 +247,7 @@ export type Database = {
           completion_notes?: string | null
           counter_offer?: number | null
           created_at?: string
+          end_time?: string | null
           id?: string
           message?: string | null
           offer_amount?: number | null
@@ -265,6 +267,7 @@ export type Database = {
           completion_notes?: string | null
           counter_offer?: number | null
           created_at?: string
+          end_time?: string | null
           id?: string
           message?: string | null
           offer_amount?: number | null
@@ -1564,6 +1567,10 @@ export type Database = {
       }
     }
     Functions: {
+      booking_slot_range: {
+        Args: { p_date: string; p_end: string; p_start: string }
+        Returns: unknown
+      }
       check_account_lockout: {
         Args: {
           p_email: string
@@ -1579,6 +1586,19 @@ export type Database = {
       cleanup_old_rate_limits: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      get_busy_slots: {
+        Args: {
+          p_from: string
+          p_profile_id: string
+          p_profile_type: string
+          p_to: string
+        }
+        Returns: {
+          busy_date: string
+          end_time: string
+          start_time: string
+        }[]
       }
       get_my_artist_mobile: {
         Args: Record<PropertyKey, never>

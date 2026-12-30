@@ -14,7 +14,8 @@ import { TravelDate, BookingRequest, Artist, BOOKING_STATUS_LABELS, BookingStatu
 import { RatingDisplay } from '@/components/StarRating';
 import ReviewFormDialog from '@/components/ReviewFormDialog';
 import NotificationBell from '@/components/NotificationBell';
-import ArtistCalendar from '@/components/ArtistCalendar';
+import BookingCalendar from '@/components/BookingCalendar';
+import { formatSlot } from '@/lib/bookingSlots';
 import { NotificationSettings } from '@/components/NotificationSettings';
 import { NegotiationHistory, addNegotiationEvent } from '@/components/NegotiationHistory';
 import { useNegotiationLimit, MAX_NEGOTIATION_ROUNDS } from '@/hooks/useNegotiationLimit';
@@ -626,7 +627,12 @@ const ArtistDashboard = () => {
 
         {/* Calendar Overview */}
         <div className="mb-6">
-          <ArtistCalendar travelDates={travelDates} bookingRequests={bookingRequests} />
+          <BookingCalendar
+            role="artist"
+            bookings={bookingRequests}
+            travelDates={travelDates}
+            onOpenBooking={setDetailBooking}
+          />
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
@@ -748,7 +754,7 @@ const ArtistDashboard = () => {
                           <div className="flex items-center gap-3 text-sm text-muted-foreground">
                             <span>
                               {format(new Date(request.requested_date), 'EEEE, MMMM d, yyyy')}
-                              {request.requested_time && ` at ${request.requested_time}`}
+                              {request.requested_time && ` · ${formatSlot(request.requested_time, request.end_time)}`}
                             </span>
                             {request.venue?.capacity_min && request.venue?.capacity_max && (
                               <span className="flex items-center gap-1">

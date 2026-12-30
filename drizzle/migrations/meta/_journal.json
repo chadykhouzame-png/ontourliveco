@@ -15,6 +15,13 @@
       "when": 1798629151495,
       "tag": "0001_allow_admin_profile_viewers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798632720127,
+      "tag": "0002_booking_time_slots_and_calendar",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -49,7 +49,13 @@ const SearchArtists = () => {
   const { showError, executeWithRetry } = useErrorHandler();
   
   const [city, setCity] = useState('');
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+  const [searchParams] = useSearchParams();
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(() => {
+    const param = searchParams.get('date');
+    if (!param || !/^\d{4}-\d{2}-\d{2}$/.test(param)) return undefined;
+    const parsed = new Date(`${param}T00:00:00`);
+    return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+  });
   const [selectedGenres, setSelectedGenres] = useState<Genre[]>([]);
   const [availableOnly, setAvailableOnly] = useState(true);
   const [showFilters, setShowFilters] = useState(false);

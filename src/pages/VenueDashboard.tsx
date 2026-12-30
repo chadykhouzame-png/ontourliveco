@@ -16,6 +16,8 @@ import ReviewFormDialog from '@/components/ReviewFormDialog';
 import EntertainmentRequestDialog from '@/components/EntertainmentRequestDialog';
 import NotificationBell from '@/components/NotificationBell';
 import VisitingArtists from '@/components/VisitingArtists';
+import BookingCalendar from '@/components/BookingCalendar';
+import { formatSlot } from '@/lib/bookingSlots';
 import { NotificationSettings } from '@/components/NotificationSettings';
 import { NegotiationHistory, addNegotiationEvent } from '@/components/NegotiationHistory';
 import { useNegotiationLimit, MAX_NEGOTIATION_ROUNDS } from '@/hooks/useNegotiationLimit';
@@ -675,6 +677,13 @@ const VenueDashboard = () => {
           </div>
         </div>
 
+        <BookingCalendar
+          role="venue"
+          bookings={bookingRequests}
+          openSlots={entertainmentRequests}
+          onOpenBooking={setDetailBooking}
+        />
+
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Upcoming Bookings */}
           <Card className="glass border-border/50 rounded-2xl overflow-hidden">
@@ -710,7 +719,7 @@ const VenueDashboard = () => {
                         <p className="font-medium">{booking.artist?.artist_name || 'Unknown Artist'}</p>
                         <p className="text-sm text-muted-foreground">
                           {format(new Date(booking.requested_date), 'EEEE, MMMM d')}
-                          {booking.requested_time && ` at ${booking.requested_time}`}
+                          {booking.requested_time && ` · ${formatSlot(booking.requested_time, booking.end_time)}`}
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
@@ -791,7 +800,7 @@ const VenueDashboard = () => {
                           </Link>
                           <p className="text-sm text-muted-foreground">
                             {format(new Date(request.requested_date), 'EEEE, MMMM d, yyyy')}
-                            {request.requested_time && ` at ${request.requested_time}`}
+                            {request.requested_time && ` · ${formatSlot(request.requested_time, request.end_time)}`}
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
