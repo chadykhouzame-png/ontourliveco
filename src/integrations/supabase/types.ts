@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           created_at?: string
@@ -87,6 +88,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           artist_name: string
@@ -156,6 +158,7 @@ export type Database = {
           name: string
           organisation: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -188,6 +191,7 @@ export type Database = {
           id: string
           message: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           actor_type: string
@@ -236,6 +240,7 @@ export type Database = {
           updated_at: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           completion_notes?: string | null
@@ -300,6 +305,7 @@ export type Database = {
           updated_at: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           created_at?: string
@@ -351,6 +357,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_request_id?: string | null
           created_at?: string
@@ -425,6 +432,7 @@ export type Database = {
           updated_at: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           budget_max?: number | null
           budget_min?: number | null
@@ -478,6 +486,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           context?: string | null
           created_at?: string
@@ -512,6 +521,7 @@ export type Database = {
           ip_address: string | null
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string
           email: string
@@ -536,6 +546,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -573,6 +584,7 @@ export type Database = {
           sender_id: string
           sender_type: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -626,6 +638,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -658,6 +671,7 @@ export type Database = {
           ip_address: string | null
           requested_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -684,6 +698,7 @@ export type Database = {
           viewer_id: string | null
           viewer_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -714,6 +729,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -749,6 +765,7 @@ export type Database = {
           reviewer_venue_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_request_id: string
           comment?: string | null
@@ -820,19 +837,20 @@ export type Database = {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
           updated_by?: string | null
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -860,6 +878,7 @@ export type Database = {
           token_expires_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token?: string | null
           artist_id: string
@@ -926,6 +945,7 @@ export type Database = {
           platform: Database["public"]["Enums"]["social_platform"]
           snapshot_date: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           created_at?: string
@@ -966,6 +986,7 @@ export type Database = {
           start_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           city: string
@@ -1005,6 +1026,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1044,6 +1066,7 @@ export type Database = {
           venue_name: string
           venue_type: Database["public"]["Enums"]["venue_type"]
         }
+        ComputedFields: never
         Insert: {
           average_rating?: number | null
           booking_nights?: string[] | null
@@ -1106,6 +1129,7 @@ export type Database = {
           role: string
           venue_name: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_name?: string | null
           created_at?: string
@@ -1139,6 +1163,7 @@ export type Database = {
           reason: string
           role: string | null
         }
+        ComputedFields: never
         Insert: {
           client_kind?: string | null
           created_at?: string
@@ -1169,6 +1194,7 @@ export type Database = {
           template: string
           trigger_source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1199,6 +1225,7 @@ export type Database = {
           id: string
           ip: string
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string
           id?: string
@@ -1220,6 +1247,7 @@ export type Database = {
           name: string
           signup_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1254,6 +1282,7 @@ export type Database = {
           updated_at: string
           window_minutes: number
         }
+        ComputedFields: never
         Insert: {
           cooldown_minutes?: number
           created_at?: string
@@ -1297,6 +1326,7 @@ export type Database = {
           processed_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -1336,6 +1366,7 @@ export type Database = {
           source: string
           stage: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -1384,6 +1415,7 @@ export type Database = {
           success: boolean
           webhook_event_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_email?: string | null
           admin_user_id?: string | null
@@ -1442,6 +1474,7 @@ export type Database = {
           shares_count: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id?: string | null
           avg_comments_per_post?: number | null
@@ -1500,6 +1533,7 @@ export type Database = {
           platform: Database["public"]["Enums"]["social_platform"] | null
           snapshot_date: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id?: string | null
           created_at?: string | null
@@ -1538,9 +1572,18 @@ export type Database = {
         }
         Returns: Json
       }
-      cleanup_old_error_logs: { Args: never; Returns: undefined }
-      cleanup_old_rate_limits: { Args: never; Returns: undefined }
-      get_my_artist_mobile: { Args: never; Returns: string }
+      cleanup_old_error_logs: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_rate_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_my_artist_mobile: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_user_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
