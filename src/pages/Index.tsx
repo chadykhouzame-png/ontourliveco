@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { BrandLockup } from "@/components/BrandLockup";
-import { DiscoverySection, HowItWorksSection, AppPreviewSection, FeatureStatusSection, HomeFaqSection } from "@/components/home/HomeSections";
+import { HowItWorksSection, AppPreviewSection, FeatureStatusSection, HomeFaqSection } from "@/components/home/HomeSections";
 import SiteFooter from "@/components/SiteFooter";
 import PageSeo from "@/components/PageSeo";
 import MarketplaceHeader from "@/components/MarketplaceHeader";
@@ -77,7 +77,6 @@ const Index = () => {
       <MarketplaceHeader />
       <main id="market-main" className="market-page-content" tabIndex={-1}>
         <MarketplaceHero />
-        <DiscoverySection />
         <HowItWorksSection />
         <AppPreviewSection />
         <FeatureStatusSection />

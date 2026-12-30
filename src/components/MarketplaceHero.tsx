@@ -12,19 +12,20 @@ export default function MarketplaceHero({ onJoin }: Props) {
       <div className="market-intro">
         <h1 id="market-headline">The world is<br className="sm:hidden" /> your <span>stage.</span></h1>
         <p className="market-subtitle">
-          Artists share the cities and dates they are travelling to. Venues search by city and date to see who is in town.
+          Connecting artists and venues through location, availability and travel.
         </p>
+        {onJoin && <Button className="market-hero-cta" onClick={() => onJoin("artist")}>Get early access<ArrowRight aria-hidden="true" /></Button>}
       </div>
       <div className="market-panels">
         {([
-          { role: "artist", label: "For artists", title: "Turn travel into bookings.", description: "Add each city you are visiting and the dates you are there. Venues in that city can find you and get in touch directly.", image: artistImage.url, alt: "Editorial photograph of a DJ performing an intimate evening set", Icon: Music2 },
-          { role: "venue", label: "For venues", title: "See who's in town.", description: "Choose a city and a date to see artists who have marked themselves available, then message them directly.", image: venueImage.url, alt: "Editorial photograph of a sophisticated rooftop hospitality venue at dusk", Icon: Building2 },
+          { role: "artist", label: "For artists", title: "Turn travel into bookings.", description: "Share your availability, showcase your talent and connect with venues wherever you go.", image: artistImage.url, alt: "Editorial photograph of a DJ performing an intimate evening set", Icon: Music2 },
+          { role: "venue", label: "For venues", title: "See who's in town.", description: "Discover available performers and find the right talent for your entertainment calendar.", image: venueImage.url, alt: "Editorial photograph of a sophisticated rooftop hospitality venue at dusk", Icon: Building2 },
         ] as const).map(({ role, label, title, description, image, alt, Icon }) => (
           <article key={role} className="market-panel" aria-label={label}>
-            <div className="market-panel-photo"><img src={image} alt={alt} width={1472} height={1104} /><span className="market-photo-label"><Icon size={13} aria-hidden="true" />{label}</span></div>
+            <div className="market-panel-photo"><img src={image} alt={alt} width={1472} height={1104} decoding="async" /><span className="market-photo-label"><Icon size={13} aria-hidden="true" />{label}</span></div>
             <div className="market-panel-body">
               <h2>{title}</h2><p>{description}</p>
-              {onJoin ? <Button className="market-role-button" onClick={() => onJoin(role)}>Join as {role === "artist" ? "an artist" : "a venue"}<ArrowRight aria-hidden="true" /></Button> : <Button asChild className="market-role-button"><Link to={`/join/${role}`}>Join as {role === "artist" ? "an artist" : "a venue"}<ArrowRight aria-hidden="true" /></Link></Button>}
+              {!onJoin && <Button asChild className="market-role-button"><Link to={`/join/${role}`}>Join as {role === "artist" ? "an artist" : "a venue"}<ArrowRight aria-hidden="true" /></Link></Button>}
             </div>
           </article>
         ))}

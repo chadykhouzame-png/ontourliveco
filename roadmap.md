@@ -9,3 +9,5 @@
 - [x] Calendars: monthly calendar on artist and venue dashboards, start/end times on bookings, overlap prevention in the database, booked times on artist profiles; verified with temporary bookings that were removed.
 - [x] Send branded booking-accepted emails to both artist and venue with date, time and calendar links; preserve acceptance logic and email opt-outs.
 - [x] Calendar management: mark days/times unavailable (private note, visible to others as unavailable only), act on bookings from the calendar, clash warnings on waiting requests, calendar-file download, post/fill/withdraw open slots from a day; checked in the preview with temporary bookings that were removed.
+
+- [x] Landing-page creative refinement: minimal sticky early-access header, preserved split photos, concise explanation, labeled conceptual search/travel/calendar previews, accessible Artist/Venue form and final CTA; 281 tests passed and desktop/tablet/mobile browser checks. Signup outcomes used isolated responses; live records unchanged and no real confirmation emails sent.

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, FormEvent } from "react";
 import { socialLinks } from "@/config/social";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import PageSeo from "@/components/PageSeo";
 import LaunchCountdown from "@/components/LaunchCountdown";
@@ -8,7 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import MarketplaceHeader from "@/components/MarketplaceHeader";
 import MarketplaceHero from "@/components/MarketplaceHero";
 import SiteFooter from "@/components/SiteFooter";
-import { DiscoverySection, HowItWorksSection, AppPreviewSection, FeatureStatusSection, HomeFaqSection } from "@/components/home/HomeSections";
+import { HowItWorksSection, AppPreviewSection, FeatureStatusSection, HomeFaqSection, FinalAccessSection } from "@/components/home/HomeSections";
 
 /**
  * Public marketplace presentation retaining the existing founding-list flow.
@@ -141,15 +141,14 @@ export default function FirstLight() {
 
     const form = formRef.current;
     if (form) {
-      form.scrollIntoView({ behavior: "smooth", block: "center" });
-      window.setTimeout(() => {
-        form.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
-      }, 450);
+      form.querySelector<HTMLInputElement>(".cl-input")?.focus({ preventScroll: true });
+      form.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
     }
   }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (submitting) return;
 
     const nextErrors: Partial<Record<FieldName, string>> = {};
     activeFields.forEach((name) => {
@@ -187,6 +186,13 @@ export default function FirstLight() {
     const last = lastName.trim();
     const artist = artistName.trim();
     const venue = venueName.trim();
+
+    // Do not display a saved state for requests the existing bot gate will discard.
+    if ((honeypotRef.current?.value ?? "").trim() || Date.now() - startedAtRef.current < 1500) {
+      setHint("We couldn't save your place yet. Please try again in a moment.");
+      setHintTone("ox");
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -234,7 +240,7 @@ export default function FirstLight() {
   async function onShare() {
     const data = {
       title: "On Tour Live",
-      text: "Join the founding list. Members book first — launching soon, Sydney first.",
+      text: "Join the founding list. Be among the first artists and venues to access On Tour Live.",
       url: typeof window !== "undefined" ? window.location.href : "",
     };
     try {
@@ -323,16 +329,15 @@ export default function FirstLight() {
 
       <main className="cl-main" id="cl-main" tabIndex={-1}>
         <MarketplaceHero onJoin={joinAs} />
-        <DiscoverySection />
         <section className="cl-signup-intro" aria-labelledby="cl-signup-heading">
           <h2 id="cl-signup-heading">Join the founding list.</h2>
-          <p>Free to join. We&rsquo;ll email you when On Tour Live opens in your city.</p>
+          <p>Be among the first artists and venues to access On Tour Live.</p>
         </section>
 
         <LaunchCountdown />
 
         {position === null ? (
-          <form className="cl-form" id="cl-signup" ref={formRef} onSubmit={onSubmit} noValidate>
+          <form className="cl-form" id="cl-signup" aria-labelledby="cl-signup-heading" ref={formRef} onSubmit={onSubmit} noValidate>
             <div className="cl-seg" role="group" aria-label="Sign up as">
               <button
                 type="button"
@@ -407,13 +412,14 @@ export default function FirstLight() {
             </div>
 
             <button className="cl-cta" type="submit" disabled={submitting}>
-              {submitting ? "Holding your place…" : "Take your place"}
+              {submitting ? "Saving your place…" : "Get early access"}
             </button>
             <p className="cl-hint" data-tone={hintTone} role="status" aria-live="polite">{hint}</p>
+            <p className="cl-registration-note">Early access list only — this does not create an app account.</p>
             <p className="cl-privacy">
               We&rsquo;ll only email you about the launch and your place on the list. No spam, no sharing
               or selling your details, and you can ask us to remove you any time. See our{" "}
-              <a className="cl-link" href="/privacy">privacy policy</a>.
+              <Link className="cl-link" to="/privacy">privacy policy</Link>.
             </p>
 
           </form>
@@ -438,7 +444,7 @@ export default function FirstLight() {
               .
             </p>
             <button className="cl-ghost" onClick={onShare}>
-              Move up the list — share your invite
+              Share On Tour Live
             </button>
             <p className="cl-hint">{shareHint}</p>
             <button
@@ -460,6 +466,7 @@ export default function FirstLight() {
         <AppPreviewSection />
         <FeatureStatusSection />
         <HomeFaqSection />
+        <FinalAccessSection onJoin={() => joinAs(role)} />
       </main>
 
       <SiteFooter />
@@ -609,7 +616,7 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 }
 .cl-ghost:hover{background:var(--pine);color:var(--bone)}
 
-/* Countdown restyled to club aesthetic (uses fl-* class hooks in LaunchCountdown) */
+/* Countdown using shared brand styling (uses fl-* class hooks in LaunchCountdown) */
 .fl-countdown{margin-top:clamp(24px,4vh,32px);display:flex;flex-direction:column;align-items:center;gap:8px}
 .fl-cd-grid{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,1.6vw,16px)}
 .fl-cd-unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(46px,7vw,60px)}
@@ -662,6 +669,10 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
   .fl-cd-unit{min-width:54px}
 }
 
+@media (prefers-reduced-motion: reduce){
+  .cl-root .cl-seg button,.cl-root .cl-input,.cl-root .cl-cta{transition:none}
+}
+
 @media (prefers-reduced-motion: no-preference){
   .cl-form,.cl-held,.fl-countdown{
     opacity:0;transform:translateY(8px);animation:cl-rise .7s ease-out forwards
@@ -674,6 +685,18 @@ button:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-rad
 .cl-signup-intro{margin-top:76px;max-width:580px}
 .cl-signup-intro h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:12px 0;line-height:1.2;font-weight:700;text-transform:none}
 .cl-signup-intro>p:last-child{color:var(--sand-ink);font-size:14px;line-height:1.8}
+.cl-registration-note{font-size:12px;color:var(--sand-ink);line-height:1.6;margin-top:16px}
+.cl-root .cl-form{scroll-margin-top:110px}
+.cl-root .cl-label{font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.cl-root .cl-seg{border:1px solid hsl(var(--border));padding:4px;gap:4px;background:var(--bone)}
+.cl-root .cl-seg button{font-size:14px;letter-spacing:0;text-transform:none;border-radius:6px;padding:12px 0;color:var(--ink)}
+.cl-root .cl-seg button[aria-pressed="true"]{color:hsl(var(--action-foreground));background:hsl(var(--action))}
+.cl-root .cl-cta{font-size:14px;letter-spacing:0;text-transform:none;min-height:48px}
+.cl-root .cl-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cl-root .cl-field:nth-child(n+3){grid-column:1/-1}
+.cl-root .cl-error{text-align:left;justify-content:flex-start}
+.cl-root .cl-form input.cl-input:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:3px}
+@media(max-width:440px){.cl-root .cl-fields{grid-template-columns:1fr}}
 .cl-root h2,.cl-root h3{text-transform:none;letter-spacing:-.025em}
 .cl-main>.cl-form{padding:26px;border:1px solid hsl(var(--border));border-radius:12px;background:var(--bone-lift);margin-top:26px;width:min(500px,100%)}
 .cl-main>.cl-form .cl-input{background:var(--bone)}

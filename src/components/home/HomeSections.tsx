@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { CalendarDays, Globe2, MapPin, Music2, Building2, Search, Plus } from "lucide-react";
 import { ContinuumMark } from "@/components/ContinuumMark";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -54,65 +55,27 @@ export function DiscoverySection() {
 
 /** One combined explanation for both sides. */
 export function HowItWorksSection() {
-  const columns = [
-    {
-      id: "for-artists",
-      Icon: Music2,
-      title: "For artists",
-      steps: [
-        ["Build your profile", "Bio, genres, fee range, music and a media kit."],
-        ["Add your travel", "Each city you are visiting and the dates you are there."],
-        ["Answer venues", "Accept, counter or decline requests, and message directly."],
-      ],
-    },
-    {
-      id: "for-venues",
-      Icon: Building2,
-      title: "For venues",
-      steps: [
-        ["Set up your venue", "Your room, capacity, equipment and the nights you run."],
-        ["Search a city and date", "See who is in town and available, or post an open slot."],
-        ["Send a request", "Agree the fee in writing and message directly."],
-      ],
-    },
+  const steps = [
+    { Icon: Music2, title: "Create your profile.", text: "Showcase your talent as an artist, or introduce your venue and the entertainment you need." },
+    { Icon: Globe2, title: "Share or discover availability.", text: "Artists share local and international travel dates. Venues discover who's available by city and date." },
+    { Icon: CalendarDays, title: "Connect and arrange bookings.", text: "Message directly, agree the details and manage accepted bookings in your entertainment calendar." },
   ];
-  return (
-    <section className="home-section" id="how-it-works" aria-labelledby="how-title">
-      <h2 id="how-title">How it works</h2>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {columns.map(({ id, Icon, title, steps }) => (
-          <div key={id} id={id} className="home-card scroll-mt-6">
-            <h3 className="flex items-center gap-2">
-              <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-              {title}
-            </h3>
-            <ol className="mt-5 space-y-5">
-              {steps.map(([stepTitle, stepText], index) => (
-                <li key={stepTitle} className="flex gap-4">
-                  <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md border border-border text-xs font-semibold text-foreground" aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <p className="!mt-0 !text-[15px] font-semibold !text-foreground">{stepTitle}</p>
-                    <p className="!mt-1">{stepText}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-        On Tour Live is software for artists and venues to make their own arrangements. We are not an agency and
-        we do not book on anyone&rsquo;s behalf.
-      </p>
-    </section>
-  );
+  return <section className="home-section" id="how-it-works" aria-labelledby="how-title">
+    <h2 id="how-title">A city. A date. A connection.</h2>
+    <p className="home-lead">How it works — from your next destination to your next opportunity.</p>
+    <ol className="mt-8 grid gap-4 md:grid-cols-3">
+      {steps.map(({ Icon, title, text }, index) => <li key={title} className="home-card">
+        <div className="flex items-center justify-between"><Icon className="h-5 w-5 text-primary" aria-hidden="true" /><span className="text-xs text-muted-foreground" aria-hidden="true">0{index + 1}</span></div>
+        <h3 className="mt-6">{title}</h3><p>{text}</p>
+      </li>)}
+    </ol>
+    <p className="mt-5 text-xs leading-relaxed text-muted-foreground">On Tour Live is software, not an agency. Artists and venues make their own arrangements.</p>
+  </section>;
 }
 
 const SampleTag = () => (
   <span className="rounded-md border border-border bg-background px-2 py-1 text-[11px] font-medium text-muted-foreground">
-    Sample data
+    Concept preview · Sample data
   </span>
 );
 
@@ -176,8 +139,7 @@ export function AppPreviewSection() {
     <section className="home-section" id="app-preview" aria-labelledby="preview-title">
       <h2 id="preview-title">Inside the app</h2>
       <p className="home-lead">
-        Two screens that exist in the app today, simplified for this page. The names, cities, dates and fees are
-        sample data — not real members.
+        Conceptual illustrations of existing artist and venue tools, not screenshots. Names, dates and fees are sample data, not real members.
       </p>
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <PreviewFrame
@@ -242,6 +204,21 @@ export function AppPreviewSection() {
             ))}
           </ul>
         </PreviewFrame>
+        <div className="lg:col-span-2">
+          <PreviewFrame title="Artists & venues: one calendar for bookings and availability." description="Conceptual calendar illustration with sample accepted booking on March 14 from 12 to 3 pm and an unavailable time on March 16. Other time slots remain open.">
+            <div className="flex items-center justify-between gap-3"><p className="font-display text-xl text-foreground">Your calendar</p><span className="text-sm text-muted-foreground">March · Sample month</span></div>
+            <div className="mt-5 grid grid-cols-7 gap-1.5 sm:gap-3">
+              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, index) => <div key={day} className="min-w-0 rounded-lg border border-border p-2 text-center sm:p-4">
+                <p className="text-[11px] text-muted-foreground">{day}</p><p className="mt-1 text-sm font-semibold text-foreground">{9 + index}</p>
+                <span className={`mt-2 block h-1 rounded-full ${index === 5 ? "bg-action" : "bg-border"}`} />
+              </div>)}
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-lg border border-border bg-background p-4"><p className="text-sm font-semibold text-foreground">14 Mar · Accepted booking</p><p className="mt-1 text-sm text-muted-foreground">12:00–15:00 · Example Artist</p><p className="mt-2 text-xs text-primary">16:00–19:00 remains available</p></div>
+              <div className="rounded-lg border border-border bg-background p-4"><p className="text-sm font-semibold text-foreground">16 Mar · Unavailable</p><p className="mt-1 text-sm text-muted-foreground">18:00–22:00 · Time blocked by you</p><p className="mt-2 text-xs text-muted-foreground">Manage availability alongside your bookings.</p></div>
+            </div>
+          </PreviewFrame>
+        </div>
       </div>
     </section>
   );
@@ -258,9 +235,9 @@ const STATUS_DOT: Record<FeatureStatus, string> = {
 export function FeatureStatusSection() {
   return (
     <section className="home-section" id="whats-ready" aria-labelledby="ready-title">
-      <h2 id="ready-title">What&rsquo;s ready, and what isn&rsquo;t yet</h2>
-      <p className="home-lead">We would rather be clear than impressive. Here is where each part of On Tour Live stands.</p>
-      <div className="mt-8 grid gap-4 lg:grid-cols-3">
+      <h2 id="ready-title">Built with clarity.</h2>
+      <p className="home-lead">Early access is a pre-launch waitlist. Explore what is built, what is in testing and what comes next.</p>
+      <details className="home-readiness mt-6"><summary className="cursor-pointer text-sm font-semibold text-primary">View feature availability</summary><div className="mt-6 grid gap-4 lg:grid-cols-3">
         {STATUS_ORDER.map((status) => (
           <div key={status} className="home-card">
             <h3 className="flex items-center gap-2">
@@ -278,7 +255,7 @@ export function FeatureStatusSection() {
             </ul>
           </div>
         ))}
-      </div>
+      </div></details>
     </section>
   );
 }
@@ -297,4 +274,12 @@ export function HomeFaqSection() {
       </Accordion>
     </section>
   );
+}
+
+export function FinalAccessSection({ onJoin }: { onJoin: () => void }) {
+  return <section className="home-section home-final" aria-labelledby="final-access-title">
+    <h2 id="final-access-title">Your next opportunity starts here.</h2>
+    <Button onClick={onJoin} className="mt-6 h-12 px-7">Get early access</Button>
+    <p className="mt-5 text-sm text-muted-foreground">Sydney first. Built for everywhere.</p>
+  </section>;
 }
