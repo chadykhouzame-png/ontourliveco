@@ -26,13 +26,14 @@ const VenueProfile = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user, userRole, signOut } = useAuth();
-  const { recordView } = useRecordProfileView();
   const { toast } = useToast();
   
   const [venue, setVenue] = useState<Venue | null>(null);
   const [artistProfile, setArtistProfile] = useState<Artist | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  useRecordProfileView('venue', id, venue?.user_id);
   
   // Booking form state
   const [showBookingDialog, setShowBookingDialog] = useState(false);
@@ -118,13 +119,6 @@ const VenueProfile = () => {
     
     fetchVenue();
   }, [id, navigate, user, userRole]);
-
-  // Record profile view
-  useEffect(() => {
-    if (id && venue && user?.id !== venue.user_id) {
-      recordView('venue', id);
-    }
-  }, [id, venue, user, recordView]);
 
   const handleSignOut = async () => {
     await signOut();

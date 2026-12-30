@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { startOfDay, subDays, format } from 'date-fns';
@@ -201,33 +201,49 @@ export const useAnalytics = () => {
   };
 };
 
-// Hook to record a profile view
-export const useRecordProfileView = () => {
-  const { user, userRole } = useAuth();
+// Record one view each time a profile is opened, excluding its owner.
+export const useRecordProfileView = (
+  profileType: 'artist' | 'venue',
+  profileId: string | undefined,
+  profileOwnerId: string | undefined,
+) => {
+  const { user, userRole, isLoading } = useAuth();
+  const lastRecordedView = useRef<string | null>(null);
 
-  const recordView = async (profileType: 'artist' | 'venue', profileId: string) => {
-    // Don't record views of own profile
-    if (!profileId) return;
-
-    let viewerId: string | null = null;
-    let viewerType: 'artist' | 'venue' | 'anonymous' = 'anonymous';
-
-    if (user && userRole) {
-      viewerId = user.id;
-      viewerType = userRole as 'artist' | 'venue';
+  useEffect(() => {
+    // Wait for authentication so a signed-in view is not first logged as anonymous.
+    if (
+      !profileId ||
+      !profileOwnerId ||
+      isLoading ||
+      (user && !userRole) ||
+      user?.id === profileOwnerId
+    ) {
+      return;
     }
 
-    try {
-      await supabase.from('profile_views').insert({
-        profile_type: profileType,
-        profile_id: profileId,
-        viewer_id: viewerId,
-        viewer_type: viewerType,
-      });
-    } catch (err) {
-      console.error('Failed to record profile view:', err);
-    }
-  };
+    const viewKey = `${profileType}:${profileId}`;
+    if (lastRecordedView.current === viewKey) return;
+    lastRecordedView.current = viewKey;
 
-  return { recordView };
+    const recordView = async () => {
+      try {
+        const { error } = await supabase.from('profile_views').insert({
+          profile_type: profileType,
+          profile_id: profileId,
+          viewer_id: user?.id ?? null,
+          viewer_type: userRole ?? 'anonymous',
+        });
+
+        if (error) throw error;
+      } catch (err) {
+        if (lastRecordedView.current === viewKey) {
+          lastRecordedView.current = null;
+        }
+        console.error('Failed to record profile view:', err);
+      }
+    };
+
+    void recordView();
+  }, [profileType, profileId, profileOwnerId, isLoading, user?.id, userRole]);
 };

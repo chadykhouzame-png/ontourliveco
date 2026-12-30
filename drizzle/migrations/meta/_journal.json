@@ -8,6 +8,13 @@
       "when": 1798626005445,
       "tag": "0000_restrict_artist_venue_profile_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798629151495,
+      "tag": "0001_allow_admin_profile_viewers",
+      "breakpoints": true
     }
   ]
 }

@@ -40,7 +40,6 @@ const ArtistProfile = () => {
   const navigate = useNavigate();
   const { user, userRole, signOut } = useAuth();
   const { toast } = useToast();
-  const { recordView } = useRecordProfileView();
   
   const [artist, setArtist] = useState<Artist | null>(null);
   const [travelDates, setTravelDates] = useState<TravelDate[]>([]);
@@ -48,6 +47,8 @@ const ArtistProfile = () => {
   const [socialConnections, setSocialConnections] = useState<SocialConnection[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  useRecordProfileView('artist', id, artist?.user_id);
   
   // Booking form
   const [showBookingDialog, setShowBookingDialog] = useState(false);
@@ -160,13 +161,6 @@ const ArtistProfile = () => {
     
     fetchData();
   }, [id, user, userRole, navigate]);
-
-  // Record profile view
-  useEffect(() => {
-    if (id && artist && user?.id !== artist.user_id) {
-      recordView('artist', id);
-    }
-  }, [id, artist, user, recordView]);
 
   const handleSendBookingRequest = async () => {
     if (!venue || !artist || !bookingDate) {
