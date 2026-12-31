@@ -1,4 +1,7 @@
 import BookingTimeFields, { getSlotProblem } from '@/components/BookingTimeFields';
+import BookingConditions from '@/components/BookingConditions';
+import { Checkbox } from '@/components/ui/checkbox';
+import { hasTerms, termsFromArtist } from '@/lib/bookingTerms';
 import { useBusySlots } from '@/hooks/useBusySlots';
 import { useUnavailableTimes } from '@/hooks/useCalendarBlocks';
 import { useState, useEffect, useMemo } from 'react';
@@ -66,6 +69,9 @@ const ArtistProfile = () => {
   const [bookingMessage, setBookingMessage] = useState('');
   const [offerAmount, setOfferAmount] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const artistTerms = useMemo(() => termsFromArtist(artist), [artist]);
+  const mustAgree = hasTerms(artistTerms);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -223,6 +229,7 @@ const ArtistProfile = () => {
       });
       
       setShowBookingDialog(false);
+      setAgreedToTerms(false);
       setBookingDate(undefined);
       setBookingTime('');
       setBookingEndTime('');
@@ -351,6 +358,9 @@ const ArtistProfile = () => {
                 </CardContent>
               </Card>
             )}
+
+            {/* Booking conditions, shown before a venue sends a request */}
+            {artist && user && <BookingConditions terms={artistTerms} className="rounded-2xl" />}
 
             {/* Venue-facing audience summary */}
             {artist && <ArtistReachCard artistId={artist.id} />}
@@ -521,7 +531,7 @@ const ArtistProfile = () => {
                       Send Booking Request
                     </Button>
                   </DialogTrigger>
-                <DialogContent className="glass border-border/50 rounded-2xl">
+                <DialogContent className="glass border-border/50 rounded-2xl max-h-[90vh] overflow-y-auto">
                   <DialogHeader>
                     <DialogTitle>Book {artist.artist_name}</DialogTitle>
                     <DialogDescription>
@@ -602,6 +612,20 @@ const ArtistProfile = () => {
                         rows={3}
                       />
                     </div>
+                    <BookingConditions terms={artistTerms} title={`${artist.artist_name}'s booking conditions`} />
+                    {mustAgree && (
+                      <div className="flex items-start gap-2">
+                        <Checkbox
+                          id="agree-booking-conditions"
+                          checked={agreedToTerms}
+                          onCheckedChange={(v) => setAgreedToTerms(v === true)}
+                          className="mt-0.5"
+                        />
+                        <Label htmlFor="agree-booking-conditions" className="text-sm font-normal leading-snug">
+                          I've read these booking conditions and agree to them for this request.
+                        </Label>
+                      </div>
+                    )}
                   </div>
                   
                   <div className="flex gap-3 pt-2">
@@ -615,7 +639,7 @@ const ArtistProfile = () => {
                     <Button 
                       className="flex-1 ios-press"
                       onClick={handleSendBookingRequest}
-                      disabled={isSubmitting || !bookingDate || !!slotProblem}
+                      disabled={isSubmitting || !bookingDate || !!slotProblem || (mustAgree && !agreedToTerms)}
                     >
                       {isSubmitting ? 'Sending...' : 'Send Request'}
                     </Button>

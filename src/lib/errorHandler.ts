@@ -185,6 +185,22 @@ function handlePostgrestError(error: PostgrestError): SanitizedError {
     };
   }
 
+  if (message.includes('booking_terms_locked')) {
+    return {
+      userMessage: 'Only the artist can change booking conditions, and only while the request is still waiting.',
+      code: 'BOOKING_TERMS_LOCKED',
+      isRetryable: false,
+    };
+  }
+
+  if (message.includes('booking_payment_fields_locked')) {
+    return {
+      userMessage: 'Payment details are updated automatically and cannot be edited.',
+      code: 'BOOKING_PAYMENT_FIELDS_LOCKED',
+      isRetryable: false,
+    };
+  }
+
   if (message.includes('booking_offerer_cannot_accept')) {
     return {
       userMessage: 'You made the latest offer. Only the other party can accept it.',

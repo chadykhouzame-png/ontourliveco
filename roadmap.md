@@ -11,3 +11,8 @@
 - [x] Calendar management: mark days/times unavailable (private note, visible to others as unavailable only), act on bookings from the calendar, clash warnings on waiting requests, calendar-file download, post/fill/withdraw open slots from a day; checked in the preview with temporary bookings that were removed.
 
 - [x] Landing-page creative refinement: minimal sticky early-access header, preserved split photos, concise explanation, labeled conceptual search/travel/calendar previews, accessible Artist/Venue form and final CTA; 281 tests passed and desktop/tablet/mobile browser checks. Signup outcomes used isolated responses; live records unchanged and no real confirmation emails sent.
+
+- [x] Artist booking conditions (cancellation notice, deposit, refundable, late-cancellation choice), private business details with ABN, conditions shown to venues before booking and on each request, automatic invoice with PDF on acceptance; checked in the preview with a temporary booking that was removed.
+- [x] Deposit-then-balance payment step built and deployed; button and recording checked with a simulated deposit, no real card payment run.
+- [ ] Decide how GST is charged: checkout adds GST to every booking, invoices only for GST-registered artists (waiting on the user / their accountant).
+- [ ] Automatic refunds on cancellation and balance reminders (not built; waiting on the user).

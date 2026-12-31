@@ -64,6 +64,20 @@
       "when": 1798669722069,
       "tag": "0008_latest_offer_default",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798699497227,
+      "tag": "0009_artist_booking_conditions_and_invoices",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798699580625,
+      "tag": "0010_late_cancellation_choice_and_deposit_payments",
+      "breakpoints": true
     }
   ]
 }

@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Switch } from '@/components/ui/switch';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
-import { Music, ArrowRight, DollarSign } from 'lucide-react';
+import { Music, ArrowRight, DollarSign, ShieldCheck, ReceiptText } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useErrorHandler } from '@/hooks/useErrorHandler';
 import { Genre, GENRE_LABELS } from '@/types/database';
@@ -19,6 +19,9 @@ import ReviewStatusBadge from '@/components/ReviewStatusBadge';
 import SocialConnectButton, { SocialPlatform } from '@/components/SocialConnectButton';
 import AiBioGenerator from '@/components/AiBioGenerator';
 import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
+import BookingConditionsFields from '@/components/BookingConditionsFields';
+import { EMPTY_TERMS, termsFromArtist, termsToArtistColumns, type BookingTerms } from '@/lib/bookingTerms';
+import { formatAbn, isValidAbn, normalizeAbn } from '@/lib/abn';
 
 type SocialConnection = {
   platform: SocialPlatform;
@@ -57,6 +60,11 @@ const ArtistSetup = () => {
   const [socialConnections, setSocialConnections] = useState<SocialConnection[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [existingArtist, setExistingArtist] = useState(false);
+  const [terms, setTerms] = useState<BookingTerms>(EMPTY_TERMS);
+  const [legalName, setLegalName] = useState('');
+  const [abn, setAbn] = useState('');
+  const [gstRegistered, setGstRegistered] = useState(false);
+  const [businessAddress, setBusinessAddress] = useState('');
 
   // Fetch social connections - use base table for owner (needs to see all connections, not just connected)
   const fetchSocialConnections = async (artistIdParam: string) => {
@@ -107,6 +115,18 @@ const ArtistSetup = () => {
         setFeeRangeMax(data.fee_range_max?.toString() || '');
         setShowFeeRange(data.show_fee_range || false);
         setArtistAge((data as any).age?.toString() || '');
+        setTerms(termsFromArtist(data));
+        const { data: business } = await supabase
+          .from('artist_business_details')
+          .select('legal_name, abn, gst_registered, business_address')
+          .eq('artist_id', data.id)
+          .maybeSingle();
+        if (business) {
+          setLegalName(business.legal_name);
+          setAbn(formatAbn(business.abn));
+          setGstRegistered(business.gst_registered);
+          setBusinessAddress(business.business_address || '');
+        }
         // Mobile is stored on artists but not exposed via the Data API for privacy.
         // Fetch it through a security-definer RPC that only returns the caller's own value.
         try {
@@ -164,6 +184,18 @@ const ArtistSetup = () => {
       return;
     }
     
+    const wantsBusinessDetails = !!(legalName.trim() || abn.trim() || businessAddress.trim() || gstRegistered);
+    if (wantsBusinessDetails && (!legalName.trim() || !isValidAbn(abn))) {
+      toast({
+        variant: "destructive",
+        title: "Check your business details",
+        description: !legalName.trim()
+          ? "Add the name your ABN is registered under."
+          : "That ABN doesn't look right. It should be 11 digits, e.g. 51 824 753 556.",
+      });
+      return;
+    }
+
     setIsLoading(true);
 
     try {
@@ -182,7 +214,10 @@ const ArtistSetup = () => {
         is_profile_complete: true,
         age: artistAge ? parseInt(artistAge) : null,
         mobile: artistMobile.trim() || null,
+        ...termsToArtistColumns(terms),
       };
+
+      let savedArtistId = artistId;
 
       if (existingArtist) {
         const { error } = await supabase
@@ -192,11 +227,27 @@ const ArtistSetup = () => {
         
         if (error) throw error;
       } else {
-        const { error } = await supabase
+        const { data: created, error } = await supabase
           .from('artists')
-          .insert(artistData as any);
+          .insert(artistData as any)
+          .select('id')
+          .single();
         
         if (error) throw error;
+        savedArtistId = created.id;
+      }
+
+      if (wantsBusinessDetails && savedArtistId) {
+        const { error: businessError } = await supabase
+          .from('artist_business_details')
+          .upsert({
+            artist_id: savedArtistId,
+            legal_name: legalName.trim(),
+            abn: normalizeAbn(abn),
+            gst_registered: gstRegistered,
+            business_address: businessAddress.trim() || null,
+          }, { onConflict: 'artist_id' });
+        if (businessError) throw businessError;
       }
 
       toast({
@@ -394,6 +445,84 @@ const ArtistSetup = () => {
                   checked={showFeeRange}
                   onCheckedChange={setShowFeeRange}
                 />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-artist" />
+                Booking conditions
+              </CardTitle>
+              <CardDescription>
+                Venues see these on your profile and agree to them when they send a request. Each request keeps the conditions it was made under.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <BookingConditionsFields value={terms} onChange={setTerms} idPrefix="artist-terms" />
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ReceiptText className="w-5 h-5 text-artist" />
+                Business details for invoices
+              </CardTitle>
+              <CardDescription>
+                When a booking is accepted, an invoice is created for you automatically using these details. They stay private until then; only the venue on an accepted booking sees them on its invoice.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="legalName">Name on your ABN</Label>
+                  <Input
+                    id="legalName"
+                    placeholder="Your name or business name"
+                    value={legalName}
+                    onChange={(e) => setLegalName(e.target.value)}
+                    maxLength={200}
+                    autoComplete="organization"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="abn">ABN</Label>
+                  <Input
+                    id="abn"
+                    inputMode="numeric"
+                    placeholder="51 824 753 556"
+                    value={abn}
+                    onChange={(e) => setAbn(e.target.value)}
+                    onBlur={() => setAbn((v) => formatAbn(v))}
+                    aria-invalid={!!abn.trim() && !isValidAbn(abn)}
+                    aria-describedby="abn-help"
+                  />
+                  <p id="abn-help" className={`text-xs ${abn.trim() && !isValidAbn(abn) ? 'text-destructive' : 'text-muted-foreground'}`}>
+                    {abn.trim() && !isValidAbn(abn) ? "That ABN doesn't look right. It should be 11 digits." : 'Your 11-digit Australian Business Number.'}
+                  </p>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="businessAddress">Business address (optional)</Label>
+                <Input
+                  id="businessAddress"
+                  placeholder="Street, suburb, state and postcode"
+                  value={businessAddress}
+                  onChange={(e) => setBusinessAddress(e.target.value)}
+                  maxLength={300}
+                  autoComplete="street-address"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-secondary/30 border border-border/50">
+                <div>
+                  <Label htmlFor="gstRegistered" className="font-medium">I'm registered for GST</Label>
+                  <p className="text-sm text-muted-foreground">
+                    Your invoices then show 10% GST on top of your fee and are titled "Tax invoice".
+                  </p>
+                </div>
+                <Switch id="gstRegistered" checked={gstRegistered} onCheckedChange={setGstRegistered} />
               </div>
             </CardContent>
           </Card>

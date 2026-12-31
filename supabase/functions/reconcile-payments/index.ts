@@ -87,7 +87,7 @@ serve(async (req) => {
       ? await supabase
         .from("booking_requests")
         .select(
-          "id, status, payment_status, payment_amount, requested_date, stripe_checkout_session_id, payment_intent_id",
+          "id, status, payment_status, payment_amount, requested_date, stripe_checkout_session_id, payment_intent_id, deposit_checkout_session_id, deposit_paid_cents",
         )
         .in("stripe_checkout_session_id", sessionIds)
       : { data: [] as any[] };
@@ -96,10 +96,24 @@ serve(async (req) => {
       ? await supabase
         .from("booking_requests")
         .select(
-          "id, status, payment_status, payment_amount, requested_date, stripe_checkout_session_id, payment_intent_id",
+          "id, status, payment_status, payment_amount, requested_date, stripe_checkout_session_id, payment_intent_id, deposit_checkout_session_id, deposit_paid_cents",
         )
         .in("payment_intent_id", intentIds)
       : { data: [] as any[] };
+
+    const { data: bookingsByDeposit } = sessionIds.length
+      ? await supabase
+        .from("booking_requests")
+        .select(
+          "id, status, payment_status, payment_amount, requested_date, stripe_checkout_session_id, payment_intent_id, deposit_checkout_session_id, deposit_paid_cents",
+        )
+        .in("deposit_checkout_session_id", sessionIds)
+      : { data: [] as any[] };
+
+    const byDepositSession = new Map<string, any>();
+    for (const b of bookingsByDeposit ?? []) {
+      if (b.deposit_checkout_session_id) byDepositSession.set(b.deposit_checkout_session_id, b);
+    }
 
     const bySession = new Map<string, any>();
     const byIntent = new Map<string, any>();
@@ -109,6 +123,8 @@ serve(async (req) => {
     }
 
     const CONFIRMED_PAYMENT = new Set(["paid", "succeeded", "captured"]);
+    // A deposit checkout is confirmed once the deposit, or the whole booking, shows as paid.
+    const CONFIRMED_DEPOSIT = new Set(["deposit_paid", ...CONFIRMED_PAYMENT]);
     const CONFIRMED_STATUS = new Set(["accepted", "completed"]);
 
     const flags: Flag[] = [];
@@ -117,7 +133,14 @@ serve(async (req) => {
       const intentId = typeof s.payment_intent === "string"
         ? s.payment_intent
         : s.payment_intent?.id ?? null;
-      const booking = bySession.get(s.id) ?? (intentId ? byIntent.get(intentId) : null);
+      const depositBooking = byDepositSession.get(s.id) ?? null;
+      const booking = depositBooking ?? bySession.get(s.id) ?? (intentId ? byIntent.get(intentId) : null);
+      // Pre-tax amount this checkout should have collected, in cents.
+      const expectedSubtotal = !booking || booking.payment_amount == null
+        ? null
+        : depositBooking
+        ? booking.deposit_paid_cents
+        : Math.round(booking.payment_amount * 100) - (booking.deposit_paid_cents ?? 0);
 
       const base = {
         stripe_session_id: s.id,
@@ -142,7 +165,7 @@ serve(async (req) => {
         continue;
       }
 
-      const paymentConfirmed = CONFIRMED_PAYMENT.has(
+      const paymentConfirmed = (depositBooking ? CONFIRMED_DEPOSIT : CONFIRMED_PAYMENT).has(
         String(booking.payment_status ?? "").toLowerCase(),
       );
       const statusConfirmed = CONFIRMED_STATUS.has(
@@ -164,14 +187,14 @@ serve(async (req) => {
             `Payment recorded but the booking is still "${booking.status ?? "unknown"}" rather than confirmed.`,
         });
       } else if (
-        booking.payment_amount != null && s.amount_subtotal != null &&
-        Math.round(booking.payment_amount * 100) !== s.amount_subtotal
+        expectedSubtotal != null && s.amount_subtotal != null &&
+        expectedSubtotal !== s.amount_subtotal
       ) {
         flags.push({
           ...base,
           severity: "info",
           reason:
-            `Pre-tax amount mismatch: Stripe's subtotal was ${s.amount_subtotal} cents, the booking records A$${booking.payment_amount}.`,
+            `Pre-tax amount mismatch: Stripe's subtotal was ${s.amount_subtotal} cents, the booking expected ${expectedSubtotal} cents for this ${depositBooking ? "deposit" : "payment"} (agreed fee A$${booking.payment_amount}).`,
         });
       }
     }

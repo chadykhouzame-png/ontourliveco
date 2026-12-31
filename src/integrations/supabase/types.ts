@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      artist_business_details: {
+        Row: {
+          abn: string
+          artist_id: string
+          business_address: string | null
+          created_at: string
+          gst_registered: boolean
+          legal_name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          abn: string
+          artist_id: string
+          business_address?: string | null
+          created_at?: string
+          gst_registered?: boolean
+          legal_name: string
+          updated_at?: string
+        }
+        Update: {
+          abn?: string
+          artist_id?: string
+          business_address?: string | null
+          created_at?: string
+          gst_registered?: boolean
+          legal_name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "artist_business_details_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: true
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       artist_media: {
         Row: {
           artist_id: string
@@ -65,7 +104,11 @@ export type Database = {
           artist_name: string
           average_rating: number | null
           bio: string | null
+          booking_terms_note: string | null
+          cancellation_notice_days: number | null
           created_at: string
+          deposit_percent: number
+          deposit_refundable: boolean
           fee_range_max: number | null
           fee_range_min: number | null
           first_name: string | null
@@ -74,6 +117,7 @@ export type Database = {
           instagram_url: string | null
           is_profile_complete: boolean | null
           last_name: string | null
+          late_cancellation_policy: string
           mobile: string | null
           primary_city: string
           profile_image_url: string | null
@@ -94,7 +138,11 @@ export type Database = {
           artist_name: string
           average_rating?: number | null
           bio?: string | null
+          booking_terms_note?: string | null
+          cancellation_notice_days?: number | null
           created_at?: string
+          deposit_percent?: number
+          deposit_refundable?: boolean
           fee_range_max?: number | null
           fee_range_min?: number | null
           first_name?: string | null
@@ -103,6 +151,7 @@ export type Database = {
           instagram_url?: string | null
           is_profile_complete?: boolean | null
           last_name?: string | null
+          late_cancellation_policy?: string
           mobile?: string | null
           primary_city: string
           profile_image_url?: string | null
@@ -122,7 +171,11 @@ export type Database = {
           artist_name?: string
           average_rating?: number | null
           bio?: string | null
+          booking_terms_note?: string | null
+          cancellation_notice_days?: number | null
           created_at?: string
+          deposit_percent?: number
+          deposit_refundable?: boolean
           fee_range_max?: number | null
           fee_range_min?: number | null
           first_name?: string | null
@@ -131,6 +184,7 @@ export type Database = {
           instagram_url?: string | null
           is_profile_complete?: boolean | null
           last_name?: string | null
+          late_cancellation_policy?: string
           mobile?: string | null
           primary_city?: string
           profile_image_url?: string | null
@@ -181,6 +235,116 @@ export type Database = {
         }
         Relationships: []
       }
+      booking_invoices: {
+        Row: {
+          amount: number
+          artist_id: string
+          artist_name: string
+          booking_request_id: string
+          cancellation_days: number | null
+          created_at: string
+          deposit_amount: number
+          deposit_percent: number
+          deposit_refundable: boolean
+          end_time: string | null
+          gst_amount: number
+          id: string
+          invoice_number: string
+          issued_at: string
+          late_cancellation: string
+          recipient_city: string | null
+          recipient_name: string
+          service_date: string
+          start_time: string | null
+          supplier_abn: string | null
+          supplier_address: string | null
+          supplier_gst_registered: boolean
+          supplier_name: string
+          terms_note: string | null
+          total_amount: number
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          artist_id: string
+          artist_name: string
+          booking_request_id: string
+          cancellation_days?: number | null
+          created_at?: string
+          deposit_amount?: number
+          deposit_percent?: number
+          deposit_refundable?: boolean
+          end_time?: string | null
+          gst_amount?: number
+          id?: string
+          invoice_number: string
+          issued_at?: string
+          late_cancellation?: string
+          recipient_city?: string | null
+          recipient_name: string
+          service_date: string
+          start_time?: string | null
+          supplier_abn?: string | null
+          supplier_address?: string | null
+          supplier_gst_registered?: boolean
+          supplier_name: string
+          terms_note?: string | null
+          total_amount: number
+          venue_id: string
+        }
+        Update: {
+          amount?: number
+          artist_id?: string
+          artist_name?: string
+          booking_request_id?: string
+          cancellation_days?: number | null
+          created_at?: string
+          deposit_amount?: number
+          deposit_percent?: number
+          deposit_refundable?: boolean
+          end_time?: string | null
+          gst_amount?: number
+          id?: string
+          invoice_number?: string
+          issued_at?: string
+          late_cancellation?: string
+          recipient_city?: string | null
+          recipient_name?: string
+          service_date?: string
+          start_time?: string | null
+          supplier_abn?: string | null
+          supplier_address?: string | null
+          supplier_gst_registered?: boolean
+          supplier_name?: string
+          terms_note?: string | null
+          total_amount?: number
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_invoices_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "booking_invoices_booking_request_id_fkey"
+            columns: ["booking_request_id"]
+            isOneToOne: true
+            referencedRelation: "booking_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "booking_invoices_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       booking_negotiations: {
         Row: {
           action_type: string
@@ -226,6 +390,8 @@ export type Database = {
           completion_notes: string | null
           counter_offer: number | null
           created_at: string
+          deposit_checkout_session_id: string | null
+          deposit_paid_cents: number | null
           end_time: string | null
           id: string
           last_offer_by_user_id: string
@@ -240,6 +406,11 @@ export type Database = {
           requested_time: string | null
           status: Database["public"]["Enums"]["booking_status"] | null
           stripe_checkout_session_id: string | null
+          terms_cancellation_days: number | null
+          terms_deposit_percent: number
+          terms_deposit_refundable: boolean
+          terms_late_cancellation: string
+          terms_note: string | null
           updated_at: string
           venue_id: string
         }
@@ -249,6 +420,8 @@ export type Database = {
           completion_notes?: string | null
           counter_offer?: number | null
           created_at?: string
+          deposit_checkout_session_id?: string | null
+          deposit_paid_cents?: number | null
           end_time?: string | null
           id?: string
           last_offer_by_user_id?: string
@@ -263,6 +436,11 @@ export type Database = {
           requested_time?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
           stripe_checkout_session_id?: string | null
+          terms_cancellation_days?: number | null
+          terms_deposit_percent?: number
+          terms_deposit_refundable?: boolean
+          terms_late_cancellation?: string
+          terms_note?: string | null
           updated_at?: string
           venue_id: string
         }
@@ -271,6 +449,8 @@ export type Database = {
           completion_notes?: string | null
           counter_offer?: number | null
           created_at?: string
+          deposit_checkout_session_id?: string | null
+          deposit_paid_cents?: number | null
           end_time?: string | null
           id?: string
           last_offer_by_user_id?: string
@@ -285,6 +465,11 @@ export type Database = {
           requested_time?: string | null
           status?: Database["public"]["Enums"]["booking_status"] | null
           stripe_checkout_session_id?: string | null
+          terms_cancellation_days?: number | null
+          terms_deposit_percent?: number
+          terms_deposit_refundable?: boolean
+          terms_late_cancellation?: string
+          terms_note?: string | null
           updated_at?: string
           venue_id?: string
         }

@@ -137,15 +137,25 @@ serve(async (req) => {
         const bookingId = session.metadata?.booking_id;
 
         if (bookingId && session.payment_status === "paid") {
+          const isDeposit = session.metadata?.payment_part === "deposit";
           await supabase
             .from("booking_requests")
-            .update({
-              payment_status: "paid",
-              payment_intent_id: session.payment_intent as string,
-            })
+            .update(
+              isDeposit
+                ? {
+                  payment_status: "deposit_paid",
+                  // Deposit before GST, in cents; the balance is charged later.
+                  deposit_paid_cents: session.amount_subtotal ?? 0,
+                  deposit_checkout_session_id: session.id,
+                }
+                : {
+                  payment_status: "paid",
+                  payment_intent_id: session.payment_intent as string,
+                },
+            )
             .eq("id", bookingId);
 
-          console.log(`Payment completed for booking ${bookingId}`);
+          console.log(`${isDeposit ? "Deposit" : "Payment"} completed for booking ${bookingId}`);
 
           const { data: booking } = await supabase
             .from("booking_requests")
@@ -156,8 +166,10 @@ serve(async (req) => {
           if (booking?.artists?.user_id) {
             await supabase.from("notifications").insert({
               user_id: booking.artists.user_id,
-              title: "Payment Received",
-              message: "Payment for your booking has been received!",
+              title: isDeposit ? "Deposit Received" : "Payment Received",
+              message: isDeposit
+                ? "The deposit for your booking has been received."
+                : "Payment for your booking has been received!",
               type: "payment",
               reference_id: bookingId,
               reference_type: "booking",

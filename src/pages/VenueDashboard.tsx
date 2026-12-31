@@ -778,6 +778,8 @@ const VenueDashboard = () => {
                             bookingId={booking.id}
                             amount={booking.counter_offer || booking.offer_amount || 0}
                             paymentStatus={booking.payment_status}
+                            depositPercent={booking.terms_deposit_percent}
+                            depositPaidCents={booking.deposit_paid_cents}
                           />
                         )}
                         <Badge className="bg-venue text-venue-foreground">Confirmed</Badge>
@@ -964,6 +966,8 @@ const VenueDashboard = () => {
                             bookingId={request.id}
                             amount={request.counter_offer || request.offer_amount || 0}
                             paymentStatus={(request as any).payment_status}
+                            depositPercent={request.terms_deposit_percent}
+                            depositPaidCents={request.deposit_paid_cents}
                           />
                           {new Date(request.requested_date) < new Date() && (
                             <Button 

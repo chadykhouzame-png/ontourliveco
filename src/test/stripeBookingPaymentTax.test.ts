@@ -34,7 +34,8 @@ describe('booking checkout GST rules', () => {
   });
 
   it('reconciles the booking fee against the pre-tax subtotal in matching units', () => {
-    expect(reconciliationSource).toContain('Math.round(booking.payment_amount * 100) !== s.amount_subtotal');
+    expect(reconciliationSource).toContain('Math.round(booking.payment_amount * 100) - (booking.deposit_paid_cents ?? 0)');
+    expect(reconciliationSource).toContain('expectedSubtotal !== s.amount_subtotal');
     expect(reconciliationSource).not.toContain('booking.payment_amount !== s.amount_total');
   });
 });

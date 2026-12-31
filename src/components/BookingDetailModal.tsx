@@ -1,4 +1,9 @@
+import { useState } from 'react';
 import { formatSlot } from '@/lib/bookingSlots';
+import BookingConditions from '@/components/BookingConditions';
+import BookingConditionsEditor from '@/components/BookingConditionsEditor';
+import BookingInvoiceDialog from '@/components/BookingInvoiceDialog';
+import { formatAud, isInsideNoticePeriod, termsFromBooking } from '@/lib/bookingTerms';
 import { buildBookingIcs, downloadIcs } from '@/lib/calendarExport';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -8,7 +13,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { NegotiationHistory } from '@/components/NegotiationHistory';
 import { BOOKING_STATUS_LABELS, type BookingRequest, type BookingStatus } from '@/types/database';
 import { format } from 'date-fns';
-import { CalendarPlus, Calendar, DollarSign, MapPin, Users, Clock, FileText, MessageSquare, CheckCircle } from 'lucide-react';
+import { ReceiptText, CalendarPlus, Calendar, DollarSign, MapPin, Users, Clock, FileText, MessageSquare, CheckCircle } from 'lucide-react';
 
 interface BookingDetailModalProps {
   open: boolean;
@@ -37,7 +42,10 @@ export default function BookingDetailModal({
   currentUserType,
   actions,
 }: BookingDetailModalProps) {
+  const [showInvoice, setShowInvoice] = useState(false);
   if (!booking) return null;
+  const terms = termsFromBooking(booking);
+  const hasInvoice = booking.status === 'accepted' || booking.status === 'completed';
 
   const isArtist = currentUserType === 'artist';
   const otherPartyName = isArtist
@@ -190,10 +198,25 @@ export default function BookingDetailModal({
               {booking.payment_status && booking.payment_status !== 'unpaid' && (
                 <div className="mt-2">
                   <Badge variant="outline" className="text-xs">
-                    Payment: {booking.payment_status}
+                    {booking.payment_status === 'deposit_paid' && booking.deposit_paid_cents != null
+                      ? `Deposit paid: ${formatAud(booking.deposit_paid_cents)} + GST`
+                      : `Payment: ${booking.payment_status}`}
                   </Badge>
                 </div>
               )}
+            </div>
+
+            <Separator />
+
+            {/* Conditions this request was made under */}
+            <div className="space-y-3">
+              <BookingConditions terms={terms} />
+              {booking.status === 'accepted' && isInsideNoticePeriod(booking.requested_date, terms.cancellationDays) && (
+                <p className="text-xs text-muted-foreground">
+                  This gig is now inside the {terms.cancellationDays}-day cancellation period.
+                </p>
+              )}
+              {isArtist && booking.status === 'pending' && <BookingConditionsEditor booking={booking} />}
             </div>
 
             {/* Completion Notes */}
@@ -236,9 +259,15 @@ export default function BookingDetailModal({
             </div>
           </div>
         </ScrollArea>
-        {(actions || booking.status === 'accepted') && (
+        {(actions || hasInvoice) && (
           <div className="flex flex-wrap gap-2 pt-3 border-t border-border/50" data-testid="booking-detail-actions">
             {actions}
+            {hasInvoice && (
+              <Button size="sm" variant="outline" onClick={() => setShowInvoice(true)}>
+                <ReceiptText className="w-4 h-4 mr-1" aria-hidden="true" />
+                View invoice
+              </Button>
+            )}
             {booking.status === 'accepted' && (
               <Button size="sm" variant="outline" onClick={handleAddToCalendar}>
                 <CalendarPlus className="w-4 h-4 mr-1" aria-hidden="true" />
@@ -248,6 +277,12 @@ export default function BookingDetailModal({
           </div>
         )}
       </DialogContent>
+      <BookingInvoiceDialog
+        open={showInvoice}
+        onOpenChange={setShowInvoice}
+        bookingId={booking.id}
+        viewer={currentUserType}
+      />
     </Dialog>
   );
 }

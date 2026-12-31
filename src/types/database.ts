@@ -50,6 +50,11 @@ export interface Artist {
   fee_range_max?: number;
   show_fee_range: boolean;
   is_profile_complete: boolean;
+  cancellation_notice_days?: number | null;
+  deposit_percent?: number;
+  deposit_refundable?: boolean;
+  late_cancellation_policy?: string;
+  booking_terms_note?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -104,6 +109,12 @@ export interface BookingRequest {
   payment_intent_id?: string;
   platform_fee?: number;
   completion_notes?: string;
+  terms_cancellation_days?: number | null;
+  terms_deposit_percent?: number;
+  terms_deposit_refundable?: boolean;
+  terms_late_cancellation?: string;
+  terms_note?: string | null;
+  deposit_paid_cents?: number | null;
   created_at: string;
   updated_at: string;
   artist?: Artist;

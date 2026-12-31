@@ -32,7 +32,17 @@ describe("artist details the app reads", () => {
     const grants = [
       ...sql.matchAll(/GRANT\s+SELECT\s*\(([^)]+)\)\s+ON\s+public\.artists\s+TO\s+[^;]*authenticated[^;]*;/gi),
     ];
-    const granted = grants[grants.length - 1][1].split(",").map((c) => c.trim());
+    // Later database changes add columns to that grant rather than replacing it.
+    const laterDir = join(process.cwd(), "drizzle", "migrations");
+    const laterSql = readdirSync(laterDir)
+      .filter((f) => f.endsWith(".sql"))
+      .sort()
+      .map((f) => readFileSync(join(laterDir, f), "utf8"))
+      .join("\n");
+    const added = [
+      ...laterSql.matchAll(/GRANT\s+SELECT\s*\(([^)]+)\)\s+ON\s+public\.artists\s+TO\s+[^;]*authenticated[^;]*;/gi),
+    ].flatMap((m) => m[1].split(","));
+    const granted = [...grants[grants.length - 1][1].split(","), ...added].map((c) => c.trim());
     expect([...columns].sort()).toEqual([...granted].sort());
   });
 
