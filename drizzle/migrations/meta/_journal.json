@@ -78,6 +78,13 @@
       "when": 1798699580625,
       "tag": "0010_late_cancellation_choice_and_deposit_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798777290378,
+      "tag": "0011_venue_directory_listings_and_claims",
+      "breakpoints": true
     }
   ]
 }

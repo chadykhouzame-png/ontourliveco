@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Shield, Users, CheckCircle, AlertTriangle, Webhook, Rocket, Settings, Mail } from 'lucide-react';
+import { Shield, Users, CheckCircle, AlertTriangle, Webhook, Rocket, Settings, Mail, Building2 } from 'lucide-react';
 import AdminUserManagement from '@/components/admin/AdminUserManagement';
 import AdminProfileApproval from '@/components/admin/AdminProfileApproval';
 import AdminDisputes from '@/components/admin/AdminDisputes';
@@ -19,6 +19,7 @@ import RunStripeTestCheckout from '@/components/admin/RunStripeTestCheckout';
 import { WebhookTestProvider } from '@/components/admin/WebhookTestContext';
 import PrePublishChecklist from '@/components/admin/PrePublishChecklist';
 import AdminDomainChecklist from '@/components/admin/AdminDomainChecklist';
+import AdminVenueDirectory from '@/components/admin/AdminVenueDirectory';
 import AdminSiteMode from '@/components/admin/AdminSiteMode';
 import AdminWaitlist from '@/components/admin/AdminWaitlist';
 import AdminBlockedAttempts from '@/components/admin/AdminBlockedAttempts';
@@ -70,7 +71,7 @@ const AdminDashboard = () => {
         <AdminStats />
 
         <Tabs defaultValue="approval" className="mt-8">
-          <TabsList className="grid w-full grid-cols-7 lg:w-[880px]">
+          <TabsList className="grid w-full grid-cols-8 lg:w-[1000px]">
             <TabsTrigger value="approval" className="flex items-center gap-2">
               <CheckCircle className="h-4 w-4" />
               <span className="hidden sm:inline">Approvals</span>
@@ -78,6 +79,10 @@ const AdminDashboard = () => {
             <TabsTrigger value="users" className="flex items-center gap-2">
               <Users className="h-4 w-4" />
               <span className="hidden sm:inline">Users</span>
+            </TabsTrigger>
+            <TabsTrigger value="directory" className="flex items-center gap-2">
+              <Building2 className="h-4 w-4" />
+              <span className="hidden sm:inline">Directory</span>
             </TabsTrigger>
             <TabsTrigger value="waitlist" className="flex items-center gap-2">
               <Mail className="h-4 w-4" />
@@ -107,6 +112,10 @@ const AdminDashboard = () => {
 
           <TabsContent value="users" className="mt-6">
             <AdminUserManagement />
+          </TabsContent>
+
+          <TabsContent value="directory" className="mt-6">
+            <AdminVenueDirectory />
           </TabsContent>
 
           <TabsContent value="waitlist" className="mt-6 space-y-6">

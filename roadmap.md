@@ -19,3 +19,6 @@
 - [x] Deposit-then-balance payment step built and deployed; button and recording checked with a simulated deposit, no real card payment run.
 - [ ] Decide how GST is charged: checkout adds GST to every booking, invoices only for GST-registered artists (waiting on the user / their accountant).
 - [ ] Automatic refunds on cancellation and balance reminders (not built; waiting on the user).
+
+- [x] Sydney CBD venue directory at /directory: unclaimed/claimed labels, claim-request form for signed-in people, admin Directory tab to add/hide/remove listings and approve or decline claims; checked in the preview with a temporary listing that was removed.
+- [ ] Fill the directory with real venues (waiting on the user's choice of source) and link it from the homepage once it has listings. Claim decisions are not emailed to claimants yet.

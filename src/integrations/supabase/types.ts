@@ -1284,6 +1284,123 @@ export type Database = {
         }
         Relationships: []
       }
+      venue_listing_claims: {
+        Row: {
+          admin_note: string | null
+          contact_name: string
+          created_at: string
+          evidence: string
+          id: string
+          listing_id: string
+          phone: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          role_at_venue: string
+          status: string
+          user_id: string
+          work_email: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          contact_name: string
+          created_at?: string
+          evidence: string
+          id?: string
+          listing_id: string
+          phone?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          role_at_venue: string
+          status?: string
+          user_id: string
+          work_email: string
+        }
+        Update: {
+          admin_note?: string | null
+          contact_name?: string
+          created_at?: string
+          evidence?: string
+          id?: string
+          listing_id?: string
+          phone?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          role_at_venue?: string
+          status?: string
+          user_id?: string
+          work_email?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venue_listing_claims_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "venue_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      venue_listings: {
+        Row: {
+          address: string
+          area: string
+          city: string
+          claim_status: string
+          claimed_at: string | null
+          claimed_venue_id: string | null
+          created_at: string
+          id: string
+          is_published: boolean
+          name: string
+          source_note: string | null
+          updated_at: string
+          venue_type: Database["public"]["Enums"]["venue_type"]
+          website_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          area?: string
+          city?: string
+          claim_status?: string
+          claimed_at?: string | null
+          claimed_venue_id?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          name: string
+          source_note?: string | null
+          updated_at?: string
+          venue_type?: Database["public"]["Enums"]["venue_type"]
+          website_url?: string | null
+        }
+        Update: {
+          address?: string
+          area?: string
+          city?: string
+          claim_status?: string
+          claimed_at?: string | null
+          claimed_venue_id?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          name?: string
+          source_note?: string | null
+          updated_at?: string
+          venue_type?: Database["public"]["Enums"]["venue_type"]
+          website_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venue_listings_claimed_venue_id_fkey"
+            columns: ["claimed_venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       venues: {
         Row: {
           average_rating: number | null
@@ -1870,6 +1987,10 @@ export type Database = {
       }
       record_login_attempt: {
         Args: { p_email: string; p_ip_address?: string; p_success: boolean }
+        Returns: undefined
+      }
+      review_venue_listing_claim: {
+        Args: { p_approve: boolean; p_claim_id: string; p_note?: string }
         Returns: undefined
       }
       user_in_conversation: { Args: { conv_id: string }; Returns: boolean }
