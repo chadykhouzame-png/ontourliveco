@@ -21,4 +21,4 @@
 - [ ] Automatic refunds on cancellation and balance reminders (not built; waiting on the user).
 
 - [x] Sydney CBD venue directory at /directory: unclaimed/claimed labels, claim-request form for signed-in people, admin Directory tab to add/hide/remove listings and approve or decline claims; checked in the preview with a temporary listing that was removed.
-- [ ] Fill the directory with real venues (waiting on the user's choice of source) and link it from the homepage once it has listings. Claim decisions are not emailed to claimants yet.
+- [ ] Fill the directory with real venues: review list of 274 Sydney CBD licensed venues (NSW Government premises list, 1 Dec 2026) is in Files as sydney-cbd-venues-for-review.xlsx; load only the rows the user approves, then link the directory from the homepage. Claim decisions are not emailed to claimants yet.
