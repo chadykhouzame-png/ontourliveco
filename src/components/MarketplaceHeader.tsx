@@ -14,6 +14,7 @@ export default function MarketplaceHeader({ onJoin }: Props) {
   const [accountAction, setAccountAction] = useState<"join" | "login" | null>(null);
   // Both the holding page and the full-site home share these section ids.
   const links = [
+    { label: 'What’s on', to: '/gigs' },
     { label: "How it works", to: "#how-it-works" },
     { label: "Inside the app", to: "#app-preview" },
     { label: "What's ready", to: "#whats-ready" },

@@ -30,6 +30,7 @@ import { BookingStatusFilter, StatusFilter } from '@/components/BookingStatusFil
 import CancelBookingDialog from '@/components/CancelBookingDialog';
 import CompleteBookingDialog from '@/components/CompleteBookingDialog';
 import BookingDetailModal from '@/components/BookingDetailModal';
+import AddedGigManager from '@/components/gigs/AddedGigManager';
 import { useBookingNotifications } from '@/hooks/useBookingNotifications';
 import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import StripeReturnBanner from '@/components/StripeReturnBanner';
@@ -731,6 +732,8 @@ const VenueDashboard = () => {
           onPostOpenSlot={(date) => { setEntertainmentDefaultDate(date); setEntertainmentDialogOpen(true); }}
           onUpdateOpenSlot={handleUpdateOpenSlot}
         />
+
+        <AddedGigManager ownerId={venue?.id} role="venue" />
 
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Upcoming Bookings */}

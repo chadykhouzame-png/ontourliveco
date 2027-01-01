@@ -33,6 +33,7 @@ import { ReviewsList, Review } from '@/components/ReviewsList';
 import ArtistAvailabilityCalendar from '@/components/ArtistAvailabilityCalendar';
 import ArtistEPKGallery from '@/components/ArtistEPKGallery';
 import { ARTIST_READABLE_COLUMNS } from '@/lib/artistColumns';
+import ArtistUpcomingGigs from '@/components/gigs/ArtistUpcomingGigs';
 
 type SocialConnection = {
   platform: SocialPlatform;
@@ -442,6 +443,7 @@ const ArtistProfile = () => {
           {/* Sidebar */}
           <div className="space-y-5">
             {/* Availability Calendar - Show to venue users */}
+            <ArtistUpcomingGigs artistId={artist.id} />
             {(userRole === 'venue' || !user) && (travelDates.length > 0 || busySlots.length > 0) && (
               <ArtistAvailabilityCalendar
                 travelDates={travelDates}

@@ -22,3 +22,7 @@
 
 - [x] Sydney CBD venue directory at /directory: unclaimed/claimed labels, claim-request form for signed-in people, admin Directory tab to add/hide/remove listings and approve or decline claims; checked in the preview with a temporary listing that was removed.
 - [ ] Fill the directory with real venues: review list of 274 Sydney CBD licensed venues (NSW Government premises list, 1 Dec 2026) is in Files as sydney-cbd-venues-for-review.xlsx; load only the rows the user approves, then link the directory from the homepage. Claim decisions are not emailed to claimants yet.
+
+- [x] Approved public gigs: both booking participants control sharing; expose only date/time, artist, venue and city, hide cancelled gigs and revoke on withdrawal.
+- [x] In-app What's on page with city/date/artist filters, approved upcoming gigs on artist profiles, and artist-added shows requiring venue approval.
+- [x] Check privacy, approval, withdrawal, filtering and artist-added shows in tests and the running app: 337 tests passed; signed-in artist/venue and signed-out mobile checks passed, temporary booking and show removed. Frontend remains preview-only until published.

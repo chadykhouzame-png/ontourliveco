@@ -1,5 +1,7 @@
 # Project decisions
 
+- Public gig discovery reads only the explicit `approved_upcoming_gigs` projection; approval writes verify participant ownership in database functions, because booking records and private messages must never become public.
+
 - Payout functions share error classification in `supabase/functions/_shared/payout-errors.ts`; permission and missing-account errors never authorize clearing or replacing a saved account, because inaccessible accounts may still hold funds.
 
 - Rebranding must use shared semantic tokens and reusable presentation components while preserving existing routes, data, authentication and booking logic; this is a visual update, not a rebuild.

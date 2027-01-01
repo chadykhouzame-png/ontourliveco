@@ -27,6 +27,7 @@ const Analytics = lazy(() => import('@/pages/Analytics'));
 const AdminDashboard = lazy(() => import('@/pages/AdminDashboard'));
 const TermsOfService = lazy(() => import('@/pages/TermsOfService'));
 const VenueDirectory = lazy(() => import('@/pages/VenueDirectory'));
+const WhatsOn = lazy(() => import('@/pages/WhatsOn'));
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
 
 // Wrapper that combines PageTransition with RouteErrorBoundary
@@ -87,6 +88,7 @@ const AnimatedRoutes = () => {
         <Route path="/search/venues" element={<ProtectedRoute><SearchVenues /></ProtectedRoute>} />
         
         <Route path="/directory" element={<ProtectedRoute><VenueDirectory /></ProtectedRoute>} />
+        <Route path="/gigs" element={<ProtectedRoute><WhatsOn /></ProtectedRoute>} />
 
         {/* Messaging */}
         <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />

@@ -3,6 +3,7 @@ import { formatSlot } from '@/lib/bookingSlots';
 import BookingConditions from '@/components/BookingConditions';
 import BookingConditionsEditor from '@/components/BookingConditionsEditor';
 import BookingInvoiceDialog from '@/components/BookingInvoiceDialog';
+import BookingGigSharing from '@/components/gigs/BookingGigSharing';
 import { formatAud, isInsideNoticePeriod, termsFromBooking } from '@/lib/bookingTerms';
 import { buildBookingIcs, downloadIcs } from '@/lib/calendarExport';
 import { Button } from '@/components/ui/button';
@@ -209,6 +210,7 @@ export default function BookingDetailModal({
             <Separator />
 
             {/* Conditions this request was made under */}
+            {booking.status === 'accepted' && <BookingGigSharing bookingId={booking.id} role={currentUserType} />}
             <div className="space-y-3">
               <BookingConditions terms={terms} />
               {booking.status === 'accepted' && isInsideNoticePeriod(booking.requested_date, terms.cancellationDays) && (

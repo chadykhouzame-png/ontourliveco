@@ -32,6 +32,7 @@ import { BookingStatusFilter, StatusFilter } from '@/components/BookingStatusFil
 import CancelBookingDialog from '@/components/CancelBookingDialog';
 import CompleteBookingDialog from '@/components/CompleteBookingDialog';
 import BookingDetailModal from '@/components/BookingDetailModal';
+import AddedGigManager from '@/components/gigs/AddedGigManager';
 import { useBookingNotifications } from '@/hooks/useBookingNotifications';
 import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import StripeReturnBanner from '@/components/StripeReturnBanner';
@@ -644,6 +645,7 @@ const ArtistDashboard = () => {
         </div>
 
         {/* Calendar Overview */}
+        <AddedGigManager ownerId={artist?.id} role="artist" />
         <div className="mb-6">
           <BookingCalendar
             role="artist"

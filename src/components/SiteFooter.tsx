@@ -5,6 +5,7 @@ import { BrandLockup } from "@/components/BrandLockup";
 
 const nav = {
   Platform: [
+    { label: 'What’s on', href: '/gigs', isRoute: true },
     { label: "How it works", href: "#how-it-works" },
     { label: "Inside the app", href: "#app-preview" },
     { label: "What's ready", href: "#whats-ready" },

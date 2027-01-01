@@ -14,6 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
+      artist_added_gigs: {
+        Row: {
+          artist_approved: boolean
+          artist_id: string
+          created_at: string
+          end_time: string | null
+          event_date: string
+          id: string
+          start_time: string
+          ticket_url: string | null
+          venue_approved: boolean
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          artist_approved?: boolean
+          artist_id: string
+          created_at?: string
+          end_time?: string | null
+          event_date: string
+          id?: string
+          start_time: string
+          ticket_url?: string | null
+          venue_approved?: boolean
+          venue_id: string
+        }
+        Update: {
+          artist_approved?: boolean
+          artist_id?: string
+          created_at?: string
+          end_time?: string | null
+          event_date?: string
+          id?: string
+          start_time?: string
+          ticket_url?: string | null
+          venue_approved?: boolean
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "artist_added_gigs_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "artist_added_gigs_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       artist_business_details: {
         Row: {
           abn: string
@@ -386,6 +441,7 @@ export type Database = {
       }
       booking_requests: {
         Row: {
+          artist_gig_approved: boolean
           artist_id: string
           completion_notes: string | null
           counter_offer: number | null
@@ -412,10 +468,12 @@ export type Database = {
           terms_late_cancellation: string
           terms_note: string | null
           updated_at: string
+          venue_gig_approved: boolean
           venue_id: string
         }
         ComputedFields: never
         Insert: {
+          artist_gig_approved?: boolean
           artist_id: string
           completion_notes?: string | null
           counter_offer?: number | null
@@ -442,9 +500,11 @@ export type Database = {
           terms_late_cancellation?: string
           terms_note?: string | null
           updated_at?: string
+          venue_gig_approved?: boolean
           venue_id: string
         }
         Update: {
+          artist_gig_approved?: boolean
           artist_id?: string
           completion_notes?: string | null
           counter_offer?: number | null
@@ -471,6 +531,7 @@ export type Database = {
           terms_late_cancellation?: string
           terms_note?: string | null
           updated_at?: string
+          venue_gig_approved?: boolean
           venue_id?: string
         }
         Relationships: [
@@ -1814,6 +1875,23 @@ export type Database = {
       }
     }
     Views: {
+      approved_upcoming_gigs: {
+        Row: {
+          artist_id: string | null
+          artist_name: string | null
+          city: string | null
+          end_time: string | null
+          event_date: string | null
+          id: string | null
+          source: string | null
+          start_time: string | null
+          ticket_url: string | null
+          venue_id: string | null
+          venue_name: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       social_connections_public: {
         Row: {
           artist_id: string | null
@@ -1992,6 +2070,25 @@ export type Database = {
       review_venue_listing_claim: {
         Args: { p_approve: boolean; p_claim_id: string; p_note?: string }
         Returns: undefined
+      }
+      set_added_gig_approval: {
+        Args: { p_approved: boolean; p_gig_id: string; p_role: string }
+        Returns: undefined
+      }
+      set_booking_gig_approval: {
+        Args: { p_approved: boolean; p_booking_id: string; p_role: string }
+        Returns: undefined
+      }
+      submit_artist_gig: {
+        Args: {
+          p_artist_id: string
+          p_date: string
+          p_end?: string
+          p_start: string
+          p_ticket_url?: string
+          p_venue_id: string
+        }
+        Returns: string
       }
       user_in_conversation: { Args: { conv_id: string }; Returns: boolean }
       user_owns_artist: { Args: { artist_uuid: string }; Returns: boolean }
