@@ -15,8 +15,9 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
+import { PayoutRecoveryNotice, type PayoutRecoveryState } from './PayoutRecoveryNotice';
 
-interface ChecklistState {
+interface ChecklistState extends PayoutRecoveryState {
   account_created: boolean;
   details_submitted: boolean;
   charges_enabled: boolean;
@@ -53,6 +54,7 @@ export const PayoutSetupChecklist = ({ onComplete }: Props) => {
         const { data, error } = await supabase.functions.invoke('verify-payout-setup');
         if (error) throw error;
         setState(data);
+        if (data.error) return;
         if (!opts?.silent) {
           if (data.onboarding_complete && data.webhook_received) {
             toast({
@@ -75,9 +77,14 @@ export const PayoutSetupChecklist = ({ onComplete }: Props) => {
           }
         }
       } catch (err) {
+        setState({ account_created: false, details_submitted: false, charges_enabled: false,
+          payouts_enabled: false, webhook_received: false, webhook_event_id: null,
+          webhook_received_at: null, webhook_status: null, stripe_account_id: null,
+          onboarding_complete: false, code: 'stripe_unavailable',
+          error: 'Payout setup could not be checked right now. Your saved account has not been changed. Please retry.' });
         toast({
           title: 'Verification failed',
-          description: (err as Error).message,
+          description: 'Payout setup could not be checked right now. Please retry.',
           variant: 'destructive',
         });
       } finally {
@@ -96,6 +103,7 @@ export const PayoutSetupChecklist = ({ onComplete }: Props) => {
     try {
       const { data, error } = await supabase.functions.invoke('create-connect-account');
       if (error) throw error;
+      if (data?.error) { setState((current) => current ? { ...current, ...data } : data); return; }
       if (data?.url) window.open(data.url, '_blank');
     } catch (err) {
       toast({
@@ -115,7 +123,7 @@ export const PayoutSetupChecklist = ({ onComplete }: Props) => {
       <Circle className="w-5 h-5 text-muted-foreground shrink-0" />
     );
 
-  const allDone = state?.onboarding_complete && state?.webhook_received;
+  const allDone = !state?.error && state?.onboarding_complete && state?.webhook_received;
 
   return (
     <Card className="glass border-border/50 rounded-2xl overflow-hidden">
@@ -171,7 +179,7 @@ export const PayoutSetupChecklist = ({ onComplete }: Props) => {
           </li>
         </ul>
 
-        {allDone ? (
+        {state?.error ? <PayoutRecoveryNotice {...state} /> : allDone ? (
           <div className="flex items-center gap-2 p-3 rounded-xl bg-success/10 border border-success/20">
             <CheckCircle2 className="w-5 h-5 text-success" />
             <div>
@@ -199,8 +207,8 @@ export const PayoutSetupChecklist = ({ onComplete }: Props) => {
         )}
 
         <div className="flex gap-2 flex-wrap">
-          {!state?.account_created && (
-            <Button onClick={startOnboarding} disabled={starting} className="flex-1">
+          {!state?.error && !state?.account_created && (
+            <Button onClick={startOnboarding} disabled={starting || verifying} className="flex-1">
               {starting ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
               ) : (
@@ -209,7 +217,7 @@ export const PayoutSetupChecklist = ({ onComplete }: Props) => {
               Start Stripe onboarding
             </Button>
           )}
-          {state?.account_created && !allDone && (
+          {!state?.error && state?.account_created && !allDone && (
             <Button onClick={startOnboarding} disabled={starting} variant="outline" className="flex-1">
               {starting ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -230,7 +238,7 @@ export const PayoutSetupChecklist = ({ onComplete }: Props) => {
             ) : (
               <RefreshCw className="w-4 h-4 mr-2" />
             )}
-            {allDone ? 'Re-verify' : 'Verify setup'}
+            {state?.error ? 'Retry payout check' : allDone ? 'Re-verify' : 'Verify setup'}
           </Button>
         </div>
       </CardContent>

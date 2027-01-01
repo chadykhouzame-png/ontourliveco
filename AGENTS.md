@@ -1,5 +1,7 @@
 # Project decisions
 
+- Payout functions share error classification in `supabase/functions/_shared/payout-errors.ts`; permission and missing-account errors never authorize clearing or replacing a saved account, because inaccessible accounts may still hold funds.
+
 - Rebranding must use shared semantic tokens and reusable presentation components while preserving existing routes, data, authentication and booking logic; this is a visual update, not a rebuild.
 
 - Primary buttons use the `action` token pair (not `primary`, and never per-role `bg-artist`/`bg-venue`), so one colour passes contrast in both themes.

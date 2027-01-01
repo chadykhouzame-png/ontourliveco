@@ -1,5 +1,8 @@
 # Current work
 
+- [x] Add safe, actionable payout-connection failures and retry checks across artist payout panels and all four payout functions; never clear or replace a saved account after a permission error.
+- [ ] Complete payout recovery verification and resolve the open Project monitoring finding: waiting for Stripe Connect account-read permission on the current connection. Any account replacement must wait until account ownership and existing funds/payment history can be verified.
+
 - [x] Verified a genuine zero-value live Stripe event marked only an isolated temporary booking paid and appeared as processed in Admin → Webhooks; temporary database records were removed.
 - [x] Stripe Tax: Sydney head office and Australian GST registration are active; Professional Services GST-exclusive booking checkout and pre-tax reconciliation are deployed. Configuration was validated with an uncompleted £0 live checkout; no card or real booking was charged.
 - [ ] Verify A$100 plus Australian GST calculates as A$10 GST and A$110 total; live preview declined to avoid Stripe Tax usage fees; waiting for a free test-mode connection.

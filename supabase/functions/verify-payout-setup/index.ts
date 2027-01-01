@@ -1,12 +1,9 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { payoutFailure } from "../_shared/payout-errors.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -21,17 +18,19 @@ serve(async (req) => {
     );
 
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) throw new Error("No authorization header");
+    if (!authHeader) return new Response(JSON.stringify({ error: "Sign in to manage payouts." }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     const token = authHeader.replace("Bearer ", "");
     const { data: userData, error: userError } =
       await supabase.auth.getUser(token);
-    if (userError || !userData.user) throw new Error("Not authenticated");
+    if (userError || !userData.user) return new Response(JSON.stringify({ error: "Sign in to manage payouts." }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
-    const { data: artist } = await supabase
+    const { data: artist, error: artistError } = await supabase
       .from("artists")
       .select("id, stripe_account_id, stripe_onboarding_complete")
       .eq("user_id", userData.user.id)
       .single();
+
+    if (artistError || !artist) throw new Error("Artist profile not found");
 
     const checklist = {
       account_created: false,
@@ -95,11 +94,12 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    console.error("verify-payout-setup error:", error);
+    const failure = payoutFailure(error);
+    console.error("verify-payout-setup failed:", { code: failure.code });
     return new Response(
-      JSON.stringify({ error: (error as Error).message }),
+      JSON.stringify({ ...failure, account_created: false, onboarding_complete: false, charges_enabled: false, payouts_enabled: false }),
       {
-        status: 500,
+        status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       },
     );

@@ -5,12 +5,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { CreditCard, ExternalLink, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { PayoutRecoveryNotice, type PayoutRecoveryState } from './PayoutRecoveryNotice';
 
 interface StripeConnectStatusProps {
   artistId: string;
 }
 
-interface ConnectStatus {
+interface ConnectStatus extends PayoutRecoveryState {
   has_account: boolean;
   onboarding_complete: boolean;
   charges_enabled: boolean;
@@ -24,12 +25,15 @@ export const StripeConnectSetup = ({ artistId }: StripeConnectStatusProps) => {
   const { toast } = useToast();
 
   const checkStatus = useCallback(async () => {
+    setIsLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('check-connect-status');
       if (error) throw error;
       setStatus(data);
     } catch (err) {
-      console.error('Error checking connect status:', err);
+      setStatus({ has_account: false, onboarding_complete: false, charges_enabled: false,
+        payouts_enabled: false, code: 'stripe_unavailable',
+        error: 'Payout setup could not be checked right now. Your saved account has not been changed. Please retry.' });
     } finally {
       setIsLoading(false);
     }
@@ -55,6 +59,7 @@ export const StripeConnectSetup = ({ artistId }: StripeConnectStatusProps) => {
     try {
       const { data, error } = await supabase.functions.invoke('create-connect-account');
       if (error) throw error;
+      if (data?.error) { setStatus(data); return; }
       if (data?.url) {
         window.open(data.url, '_blank');
       }
@@ -69,6 +74,7 @@ export const StripeConnectSetup = ({ artistId }: StripeConnectStatusProps) => {
     try {
       const { data, error } = await supabase.functions.invoke('stripe-connect-dashboard');
       if (error) throw error;
+      if (data?.error) { setStatus(data); return; }
       if (data?.url) {
         window.open(data.url, '_blank');
       }
@@ -99,7 +105,12 @@ export const StripeConnectSetup = ({ artistId }: StripeConnectStatusProps) => {
         </CardDescription>
       </CardHeader>
       <CardContent className="pt-4">
-        {status?.onboarding_complete ? (
+        {status?.error ? (
+          <div className="space-y-3">
+            <PayoutRecoveryNotice {...status} />
+            <Button onClick={checkStatus} variant="outline" className="w-full">Retry payout check</Button>
+          </div>
+        ) : status?.onboarding_complete ? (
           <div className="space-y-3">
             <div className="flex items-center gap-2 p-3 rounded-xl bg-success/10 border border-success/20">
               <CheckCircle className="w-5 h-5 text-success" />

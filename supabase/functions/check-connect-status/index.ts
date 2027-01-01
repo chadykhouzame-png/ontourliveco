@@ -1,11 +1,9 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { payoutFailure } from "../_shared/payout-errors.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -20,17 +18,19 @@ serve(async (req) => {
     );
 
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) throw new Error("No authorization header");
+    if (!authHeader) return new Response(JSON.stringify({ error: "Sign in to manage payouts." }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
     const token = authHeader.replace("Bearer ", "");
     const { data: userData, error: userError } = await supabase.auth.getUser(token);
-    if (userError || !userData.user) throw new Error("Not authenticated");
+    if (userError || !userData.user) return new Response(JSON.stringify({ error: "Sign in to manage payouts." }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
-    const { data: artist } = await supabase
+    const { data: artist, error: artistError } = await supabase
       .from("artists")
       .select("id, stripe_account_id, stripe_onboarding_complete")
       .eq("user_id", userData.user.id)
       .single();
+
+    if (artistError || !artist) throw new Error("Artist profile not found");
 
     if (!artist?.stripe_account_id) {
       return new Response(JSON.stringify({ 
@@ -67,10 +67,11 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    console.error("Error:", error);
-    return new Response(JSON.stringify({ error: error.message }), {
+    const failure = payoutFailure(error);
+    console.error("check-connect-status failed:", { code: failure.code });
+    return new Response(JSON.stringify({ ...failure, has_account: false, onboarding_complete: false, charges_enabled: false, payouts_enabled: false }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 500,
+      status: 200,
     });
   }
 });
